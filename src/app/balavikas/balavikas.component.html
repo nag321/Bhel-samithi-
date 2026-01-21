@@ -1,0 +1,128 @@
+<!-- <section class="hero-section1">
+  <div class="hero-viewport1">
+    <img [src]="images[0]" class="hero-img" alt="Balavikas Movement">
+    <div class="hero-overlay1">
+      <div class="hero-content1">
+        <span class="modern-badge1">Bal Vikas Movement</span>
+        <h1>Spreading Light & Dharma</h1>
+        <p>Guided by Bhagawan Sri Sathya Sai Baba</p>
+        <button class="modern-btn1">Watch More</button>
+      </div>
+    </div>
+  </div>
+</section> -->
+
+<app-navbar></app-navbar>
+<app-sliders></app-sliders>
+<app-updates></app-updates>
+<section class="about-section">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text">
+        <h2 class="section-title">About Bal Vikas</h2>
+        <p class="description">
+          Throughout the early 1950s and early 60s, Bhagawan repeatedly motivated parents to fulfill the spiritual needs of children, insisting that moulding their character shapes the destiny of the nation.
+        </p>
+        
+        <div class="feature-card">
+          <ul class="benefit-list">
+            <li><i class="fas fa-check-circle"></i> Run a Bala Vihar with Sacred Scriptures</li>
+            <li><i class="fas fa-check-circle"></i> Restore Dharma through clean conscience</li>
+            <li><i class="fas fa-check-circle"></i> Duty, Devotion, and Discipline</li>
+          </ul>
+          <blockquote class="modern-quote">
+            "Education must aim at providing the child not livelihood, but, a life worth living."
+          </blockquote>
+        </div>
+      </div>
+
+      <div class="about-sidebar">
+        <div class="image-wrapper">
+          <img src="assets/images/N1.png" alt="Bhagawan Sri Sathya Sai Baba">
+          <div class="caption">Bhagawan Sri Sathya Sai Baba</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery-section">
+  <div class="container">
+    <div class="gallery-header">
+      <span class="modern-badge">Visual Gallery</span>
+      <h2>Glimpses of Samithi Activities</h2>
+      <p>Capturing moments of devotion, service, and spiritual growth.</p>
+    </div>
+    
+    <div class="slider-box">
+      <div class="slider-track" [style.transform]="'translateX(' + (galleryIndex * -100) + '%)'">
+        <div class="slider-item" *ngFor="let img of [1,2,3,4,5]">
+          <img [src]="'assets/images/N' + img + '.png'" alt="Activity">
+        </div>
+      </div>
+      
+      <div class="nav-controls">
+        <button class="nav-btn prev" (click)="moveGallery(-1)"><i class="fas fa-chevron-left"></i></button>
+        <button class="nav-btn next" (click)="moveGallery(1)"><i class="fas fa-chevron-right"></i></button>
+      </div>
+
+      <div class="slide-counter">
+        {{ galleryIndex + 1 }} / 5
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="centers-section">
+  <div class="container">
+    <div class="gallery-header">
+      <span class="modern-badge">May 2023 Schedule</span>
+      <h2>Bal Vikas Centre Locations</h2>
+      <p>Sri Sathya Sai Seva Samithi, BHEL Township, Sangareddy District</p>
+    </div>
+
+    <div class="map-container-card">
+       <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d60897.10000000000!2d78.29!3d17.50!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1sBHEL%20Township%20Sathya%20Sai!5e0!3m2!1sen!2sin!4v1710000000000" 
+          width="100%" height="400" style="border:0; border-radius: 15px;" allowfullscreen="" loading="lazy">
+       </iframe>
+    </div>
+
+    <div class="centers-grid">
+      <div class="center-card" *ngFor="let center of centersList">
+        <div class="card-header-top">
+          <span class="sno">#{{center.sNo}}</span>
+          <span class="loc-tag">{{center.location}}</span>
+        </div>
+        <div class="card-content">
+          <h3>{{center.centreName}}</h3>
+          <p><i class="fas fa-chalkboard-teacher"></i> <strong>Guru:</strong> {{center.guru}}</p>
+          <p><i class="fas fa-calendar-alt"></i> <strong>Timing:</strong> {{center.timings}}</p>
+        </div>
+        <div class="card-footer-action">
+          <a [href]="'tel:' + center.mobile" class="call-link"><i class="fas fa-phone"></i> Call Guru</a>
+          <button (click)="locateOnMap(center)" class="icon-btn"><i class="fas fa-map-marker-alt"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="gallery-header" style="margin-top: 60px;">
+      <span class="modern-badge">Vidya Jyothi Schools</span>
+      <h2>Bal Vikas at Schools</h2>
+    </div>
+
+    <div class="schools-grid">
+      <div class="school-row" *ngFor="let s of schoolsList">
+        <div class="school-info">
+          <strong>{{s.location}} - {{s.school}}</strong>
+          <span><i class="fas fa-user"></i> {{s.guru}} | <i class="fas fa-clock"></i> {{s.timings}}</span>
+        </div>
+        <button (click)="locateOnMap(s)" class="map-link">View Map</button>
+      </div>
+    </div>
+
+    <div class="contact-footer-info">
+      <p>For more details, contact: <strong>9030026700 / 9000002549</strong></p>
+    </div>
+  </div>
+</section>

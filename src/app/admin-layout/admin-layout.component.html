@@ -1,0 +1,97 @@
+<div class="app-shell" [class.sidebar-collapsed]="isSidebarCollapsed">
+  
+  <nav class="top-navbar">
+    <div class="nav-left">
+      <button class="menu-toggle" (click)="toggleSidebar()">
+        <span class="material-icons">menu</span>
+      </button>
+      <div class="brand">
+        <span class="material-icons brand-icon">inventory</span>
+        <span>BHEL Samithi</span>
+      </div>
+    </div>
+
+    <div class="nav-right">
+      <div class="user-profile" (click)="toggleUserMenu($event)">
+        <div class="user-info">
+          <span class="user-name">Admin User</span>
+          <span class="user-role">Super Admin</span>
+        </div>
+        <div class="user-avatar">
+          <span class="material-icons">account_circle</span>
+        </div>
+
+        <div class="profile-dropdown" *ngIf="isUserMenuOpen">
+          <button (click)="resetPassword()">
+            <span class="material-icons">lock_reset</span> Reset Password
+          </button>
+          <hr>
+          <button class="logout-btn" (click)="logout()">
+            <span class="material-icons">logout</span> Logout
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <aside class="sidebar">
+    <div class="sidebar-content">
+      <ul class="nav-links">
+        <li (click)="navTo('dashboard')" [class.active]="currentRoute === 'dashboard'">
+          <span class="material-icons">dashboard</span>
+          <span class="link-text">Dashboard</span>
+        </li>
+  
+        <div class="nav-section-label" *ngIf="!isSidebarCollapsed">Inventory & Provisions</div>
+        
+        <li (click)="navTo('provisions')" [class.active]="currentRoute === 'provisions'">
+          <span class="material-icons">shopping_basket</span>
+          <span class="link-text">Provisions Entry</span>
+        </li>
+        <li (click)="navTo('provision-history')" [class.active]="currentRoute === 'provision-history'">
+          <span class="material-icons">history</span>
+          <span class="link-text">Provision History</span>
+        </li>
+        <li (click)="navTo('stock-audit')" [class.active]="currentRoute === 'stock-audit'">
+          <span class="material-icons">history_toggle_off</span>
+          <span class="link-text">Stock Audit</span>
+        </li>
+  
+        <div class="nav-section-label" *ngIf="!isSidebarCollapsed">Breakfast & Catering</div>
+  
+        <li (click)="navTo('breakfast-entry')" [class.active]="currentRoute === 'breakfast-entry'">
+          <span class="material-icons">restaurant</span>
+          <span class="link-text">Daily Breakfast</span>
+        </li>
+        <li (click)="navTo('master-breakfast')" [class.active]="currentRoute === 'master-breakfast'">
+          <span class="material-icons">menu_book</span>
+          <span class="link-text">Master Breakfast</span>
+        </li>
+  
+        <div class="nav-section-label" *ngIf="!isSidebarCollapsed">Master Data</div>
+  
+        <li (click)="navTo('master')" [class.active]="currentRoute === 'master'">
+          <span class="material-icons">inventory</span>
+          <span class="link-text">Master Items</span>
+        </li>
+        <li (click)="navTo('programs')" [class.active]="currentRoute === 'programs'">
+          <span class="material-icons">event_note</span>
+          <span class="link-text">Programs</span>
+        </li>
+        <li (click)="navTo('decoration')" [class.active]="currentRoute === 'decoration'">
+          <span class="material-icons">auto_awesome</span>
+          <span class="link-text">Decoration</span>
+        </li>
+  
+        <li (click)="navTo('user-management')" [class.active]="currentRoute === 'user-management'">
+          <span class="material-icons">manage_accounts</span>
+          <span class="link-text">User Management</span>
+        </li>
+      </ul>
+    </div>
+  </aside>
+  
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

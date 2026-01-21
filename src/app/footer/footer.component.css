@@ -1,0 +1,111 @@
+/* Base Footer Style */
+.modern-footer {
+    /* Beautiful Gradient background */
+    background: linear-gradient(135deg, #1a1a1a 0%, #3d0101 100%);
+    color: #ffffff;
+    padding: 60px 0 20px 0;
+    /* Applying Arial Sans-Serif as requested */
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  
+  .footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+  
+  /* Responsive Grid */
+  .footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+  }
+  
+  .footer-section {
+    flex: 1;
+    min-width: 280px;
+  }
+  
+  .samithi-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #ff4d4d; /* Highlighting title with a red tone */
+  }
+  
+  .location-text {
+    font-size: 1rem;
+    color: #cccccc;
+    line-height: 1.5;
+  }
+  
+  /* Social Icons */
+  .social-wrapper {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+  }
+  
+  .social-icon {
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: white;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+  
+  .social-icon:hover {
+    background: #d32f2f;
+    transform: translateY(-5px);
+  }
+  
+  /* Contact Styling */
+  .contact-info h4 {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #d32f2f;
+    display: inline-block;
+  }
+  
+  .contact-info p {
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #e0e0e0;
+  }
+  
+  /* Bottom Bar */
+  .footer-divider {
+    border: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin: 40px 0 20px 0;
+  }
+  
+  .footer-bottom {
+    text-align: center;
+    font-size: 0.9rem;
+    color: #888888;
+  }
+  
+  /* Mobile Responsiveness */
+  @media (max-width: 768px) {
+    .footer-content {
+      flex-direction: column;
+      text-align: center;
+    }
+    
+    .social-wrapper {
+      justify-content: center;
+    }
+    
+    .contact-info p {
+      justify-content: center;
+    }
+  }

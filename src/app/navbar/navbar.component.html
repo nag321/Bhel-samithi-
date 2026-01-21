@@ -1,0 +1,39 @@
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="nav-brand">
+      <img src="assets/images/logo.jpg" alt="Logo" class="logo-img">
+      <span class="nav-title">BHEL Samithi</span>
+    </div>
+
+    <div class="nav-right">
+      <ul class="nav-links" [class.active]="isMenuOpen">
+        <li>
+          <a routerLink="/home" [skipLocationChange]="true" routerLinkActive="active" (click)="closeMenu()">Home</a>
+        </li>
+        <li>
+          <a routerLink="/balvikas" [skipLocationChange]="true" routerLinkActive="active" (click)="closeMenu()">Balavikas</a>
+        </li>
+        <li>
+          <a routerLink="/aboutus" [skipLocationChange]="true" routerLinkActive="active" (click)="closeMenu()">About Us</a>
+        </li>
+        <li>
+          <a routerLink="/contactus" [skipLocationChange]="true" routerLinkActive="active" (click)="closeMenu()">Contact Us</a>
+        </li>
+        <li>
+          <a routerLink="/login" [skipLocationChange]="true" routerLinkActive="active" (click)="closeMenu()">Login</a>
+        </li>
+      </ul>
+
+      <button class="nav-bell-btn" (click)="toggleUpdates()">
+        <i class="fas fa-bell"></i>
+        <span class="nav-badge" *ngIf="updates.length > 0 && showBadge">
+          {{ updates.length }}
+        </span>
+      </button>
+
+      <button class="menu-toggle" (click)="isMenuOpen = !isMenuOpen">
+        <i class="fas" [ngClass]="isMenuOpen ? 'fa-times' : 'fa-bars'"></i>
+      </button>
+    </div>
+  </div>
+</nav>

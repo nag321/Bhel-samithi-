@@ -1,0 +1,179 @@
+/* --- MODERN AUTH DESIGN --- */
+:root {
+    --primary-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    --accent-blue: #3b82f6;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --glass-bg: rgba(255, 255, 255, 0.95);
+  }
+  
+  .auth-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary-gradient);
+    padding: 20px;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+  
+  /* Glassmorphism Card Effect */
+  .login-card {
+    background: var(--glass-bg);
+    width: 100%;
+    max-width: 420px;
+    border-radius: 28px;
+    padding: 45px 40px;
+    position: relative;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    animation: slideUp 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  /* Close Button - More Integrated */
+  .close-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #f1f5f9;
+    border: none;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  
+  .close-btn:hover {
+    background: #fee2e2;
+    color: #ef4444;
+    transform: rotate(90deg);
+  }
+  
+  /* Header & Logo Section */
+  .login-header {
+    text-align: center;
+    margin-bottom: 35px;
+  }
+  
+  .logo-circle {
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    color: white;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    margin: 0 auto 20px;
+    box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+  }
+  
+  .login-header h2 {
+    font-weight: 800;
+    color: var(--text-main);
+    font-size: 1.75rem;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+  }
+  
+  .login-header p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+  
+  /* Modern Floating-Style Inputs */
+  .input-group {
+    margin-bottom: 20px;
+    position: relative;
+  }
+  
+  .input-group-text {
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    border-right: none;
+    color: #94a3b8;
+    border-radius: 14px 0 0 14px;
+    padding: 0 18px;
+  }
+  
+  .form-control {
+    border: 1.5px solid #e2e8f0;
+    background: #f8fafc;
+    height: 52px;
+    border-radius: 0 14px 14px 0;
+    font-size: 15px;
+    color: var(--text-main);
+    transition: all 0.2s ease;
+  }
+  
+  .form-control:focus {
+    border-color: var(--accent-blue);
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+  }
+  
+  /* Action Links */
+  .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 25px;
+  }
+  
+  .forgot-link {
+    color: var(--accent-blue);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: opacity 0.2s;
+  }
+  
+  .forgot-link:hover { opacity: 0.8; }
+  
+  /* Primary Button */
+  .btn-login {
+    width: 100%;
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    color: white;
+    height: 52px;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 1rem;
+    border: none;
+    box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.4);
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+  
+  .btn-login:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 30px -5px rgba(37, 99, 235, 0.5);
+  }
+  
+  .btn-login:active { transform: translateY(0); }
+  
+  /* --- RESPONSIVENESS FIXES --- */
+  @media (max-width: 480px) {
+    .login-card {
+      padding: 35px 24px;
+      border-radius: 24px; /* Keeps rounded look on mobile */
+    }
+  
+    .login-header h2 { font-size: 1.5rem; }
+    
+    .form-control {
+      font-size: 16px; /* Prevents iOS Zoom */
+    }
+  }

@@ -1,0 +1,31 @@
+<div class="container mt-5">
+    <div class="card border-0 shadow-lg" style="border-radius: 20px; max-width: 500px; margin: auto;">
+      <div class="card-body p-5 text-center">
+        <div class="mb-4">
+          <div class="bg-light d-inline-block p-4 rounded-circle mb-3">
+            <i class="fas fa-bell-on fa-3x text-primary animate__animated animate__swing animate__infinite"></i>
+          </div>
+          <h3 class="fw-bold">Inventory Email Test</h3>
+          <p class="text-muted">Manually trigger a low-stock notification to the administrator to verify the SMTP connection.</p>
+        </div>
+  
+        <button 
+          (click)="triggerTestEmail()" 
+          [disabled]="loading" 
+          class="btn btn-primary btn-lg w-100 rounded-pill shadow-sm transition-all">
+          <span *ngIf="!loading">
+            <i class="fas fa-paper-plane me-2"></i> Send Test Notification
+          </span>
+          <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+          <span *ngIf="loading">Sending...</span>
+        </button>
+  
+        <div *ngIf="message" 
+             class="mt-4 p-3 rounded-3 animate__animated animate__fadeIn"
+             [ngClass]="message.includes('Success') ? 'bg-success-light text-success' : 'bg-danger-light text-danger'">
+          <i class="fas" [ngClass]="message.includes('Success') ? 'fa-check-circle' : 'fa-times-circle'"></i>
+          {{ message }}
+        </div>
+      </div>
+    </div>
+  </div>

@@ -1,0 +1,141 @@
+.ledger-container {
+    padding: 2.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    font-family: 'Segoe UI', Roboto, sans-serif;
+  }
+  
+  /* Header Styles */
+  .ledger-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+  }
+  
+  .header-main { display: flex; align-items: center; gap: 1.5rem; }
+  
+  .back-circle {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: 1px solid #e2e8f0;
+    background: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+  }
+  
+  .back-circle:hover { background: #f8fafc; color: #3b82f6; transform: scale(1.1); }
+  
+  .title-stack h1 { font-size: 1.8rem; margin: 0; color: #1e293b; font-weight: 800; }
+  .item-name { font-size: 1.1rem; color: #3b82f6; font-weight: 600; display: block; }
+  .item-id { font-size: 0.75rem; color: #94a3b8; }
+  
+  /* Buttons */
+  .button-group { display: flex; gap: 10px; }
+  .button-group button {
+    padding: 10px 20px;
+    border-radius: 12px;
+    border: none;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  
+  .btn-secondary { background: #f1f5f9; color: #475569; }
+  .btn-pdf { background: #fee2e2; color: #dc2626; }
+  .btn-excel { background: #dcfce7; color: #166534; }
+  .button-group button:hover { transform: translateY(-2px); filter: brightness(0.95); }
+  
+  /* Table and Card */
+  .card { background: white; border-radius: 16px; border: 1px solid #f1f5f9; overflow: hidden; }
+  .shadow-sm { box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05); }
+  
+  .modern-table { width: 100%; border-collapse: collapse; }
+  .modern-table th { background: #f8fafc; padding: 16px; text-align: left; color: #64748b; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; }
+  .modern-table td { padding: 18px 16px; border-top: 1px solid #f1f5f9; }
+  
+  /* Badges */
+  .status-badge {
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .INITIAL_ENTRY { background: #eff6ff; color: #2563eb; }
+  .STOCK_IN { background: #ecfdf5; color: #059669; }
+  .UPDATE { background: #fffbeb; color: #d97706; }
+  
+  /* Pagination Footer */
+  .pagination-footer {
+    padding: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f8fafc;
+    border-top: 1px solid #f1f5f9;
+  }
+  
+  .results-count { color: #64748b; font-size: 0.9rem; }
+  .page-controls { display: flex; gap: 6px; }
+  
+  .page-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    background: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.2s;
+  }
+  
+  .page-btn.num.active { background: #3b82f6; color: white; border-color: #3b82f6; }
+  .page-btn:hover:not(:disabled) { border-color: #3b82f6; color: #3b82f6; }
+  .page-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+  
+  .summary-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    border: 1px solid #f1f5f9;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  }
+  
+  .card-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .card-icon.blue { background: #eff6ff; color: #2563eb; }
+  .card-icon.green { background: #ecfdf5; color: #059669; }
+  .card-icon.amber { background: #fffbeb; color: #d97706; }
+  
+  .card-data { display: flex; direction: column; flex-direction: column; }
+  .card-data .label { font-size: 0.85rem; color: #64748b; font-weight: 500; }
+  .card-data .value { font-size: 1.25rem; color: #1e293b; font-weight: 700; }

@@ -1,0 +1,416 @@
+/* --- Variables & Core Layout --- */
+:root {
+  --drawer-width: 400px;
+  --primary-blue: #0044cc;
+  --accent-blue: #2563eb;
+  --status-green: #22c55e;
+  --text-main: #334155;
+  --text-muted: #64748b;
+  --bg-light: #f8fafc;
+}
+
+/* --- Background Dimmer Overlay --- */
+.drawer-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(2px);
+  z-index: 9998; /* Just below the drawer */
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+.drawer-overlay.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* --- Main Drawer Container (Fixed Right-Side Logic) --- */
+.updates-drawer {
+  position: fixed;
+  top: 0;
+  /* CRITICAL: Force anchor to right and disable left anchoring */
+  left: auto !important; 
+  right: calc(var(--drawer-width) * -1.1); 
+  
+  width: var(--drawer-width);
+  max-width: 95%; /* Prevents overflow on tiny screens */
+  height: 100vh;
+  background: #ffffff;
+  z-index: 9999;
+  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.15);
+  
+  /* Smooth Slide Animation using Cubic-Bezier for a premium feel */
+  transition: right 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  
+  display: flex;
+  flex-direction: column;
+}
+
+/* The Active State - Slides it in */
+.updates-drawer.open {
+  right: 0 !important;
+}
+
+/* --- Header & Live Status --- */
+.drawer-header {
+  padding: 20px 25px;
+  background: #ffffff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.drawer-header h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #1e293b;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pulse-status {
+  width: 10px;
+  height: 10px;
+  background: var(--status-green);
+  border-radius: 50%;
+  position: relative;
+}
+
+/* Pulsing effect for 'Live Updates' */
+.pulse-status::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: inherit;
+  border-radius: 50%;
+  animation: pulse-ring 1.5s infinite;
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(3); opacity: 0; }
+}
+
+.close-btn {
+  background: #f1f5f9;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.close-btn:hover {
+  background: #fee2e2;
+  color: #ef4444;
+  transform: rotate(90deg);
+}
+
+/* --- Content & Scrollable Cards --- */
+.drawer-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  background: var(--bg-light);
+  /* Custom Scrollbar for Chrome/Safari */
+}
+
+.drawer-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.drawer-content::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+
+.update-card {
+  position: relative;
+  background: #ffffff;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.update-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+}
+
+.card-banner img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+}
+
+.card-body {
+  padding: 16px;
+}
+
+.new-tag {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--accent-blue);
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+  z-index: 10;
+  text-transform: uppercase;
+}
+
+.category-tag {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.card-body h4 {
+  color: var(--primary-blue);
+  margin: 0 0 8px 0;
+  font-size: 1.1rem;
+}
+
+.update-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 12px;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* --- Responsive Polish --- */
+
+/* For Small Mobile Screens */
+@media (max-width: 576px) {
+  .updates-drawer {
+    width: 100%; /* Take full screen on mobile */
+    right: -100%;
+  }
+  
+  .card-banner img {
+    height: 160px;
+  }
+}
+
+/* For Landscape/Short Height screens (like some tablets) */
+@media (max-height: 500px) and (orientation: landscape) {
+  .card-banner { display: none; } /* Hide image to prioritize text readability */
+}
+
+/* Empty State Styling */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-muted);
+}
+
+.empty-state i {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+  opacity: 0.4;
+}
+
+
+
+
+
+
+/* 1. Ensure the overlay covers the whole screen properly */
+.drawer-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 9998;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease;
+}
+
+.drawer-overlay.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* 2. Strict Right-Side Drawer Logic */
+.updates-drawer {
+  position: fixed;
+  top: 0;
+  /* Reset left to ensure it never anchors there */
+  left: auto !important; 
+  /* Initial state: Hidden off-screen to the right */
+  right: -450px; 
+  
+  width: 400px;
+  max-width: 100%;
+  height: 100vh;
+  background: #ffffff;
+  z-index: 9999;
+  box-shadow: -5px 0 25px rgba(0,0,0,0.15);
+  
+  /* Use 'right' for the transition property */
+  transition: right 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  display: flex;
+  flex-direction: column;
+}
+
+/* 3. Open state: Slides into view from the right */
+.updates-drawer.open {
+  right: 0 !important;
+}
+
+/* 4. Responsive Fix: Ensure it stays right-aligned on mobile */
+@media (max-width: 576px) {
+  .updates-drawer {
+    width: 100%;
+    right: -100%; /* Fully off-screen right */
+  }
+  .updates-drawer.open {
+    right: 0 !important;
+  }
+}
+
+
+
+
+
+
+
+
+/* --- Header Title & Pulse --- */
+.header-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pulse-status {
+  display: inline-block; /* MUST have this to show up */
+  width: 10px;
+  height: 10px;
+  background-color: #22c55e;
+  border-radius: 50%;
+  position: relative;
+}
+
+.pulse-status::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background-color: inherit;
+  animation: pulse-animation 1.5s infinite ease-out;
+}
+
+@keyframes pulse-animation {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(3.5); opacity: 0; }
+}
+
+/* --- Card & New Tag Fixes --- */
+.update-card {
+  position: relative; /* REQUIRED so the .new-tag stays inside the card */
+  background: #fff;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  border: 1px solid #eef2f6;
+  overflow: hidden; /* Clips the banner image edges */
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.new-tag {
+  position: absolute; /* Anchors it to the top-right of the CARD */
+  top: 12px;
+  right: 12px;
+  background: #2563eb;
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+  z-index: 20; /* Ensures it is above the image and overlay */
+  text-transform: uppercase;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.category-tag {
+  font-size: 11px;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+/* Ensure images don't hide tags */
+.card-banner {
+  position: relative;
+  width: 100%;
+  height: 180px;
+}
+
+.card-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+
+.card-header-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 15px 0;
+}
+
+.time-ago {
+  font-size: 11px;
+  color: #94a3b8; /* Subtle gray */
+  font-weight: 500;
+  margin-left: auto; /* Pushes it to the right */
+}
+
+/* Enhancing the "New" badge pulse to draw attention to time */
+.new-tag {
+  animation: gentle-shimmer 2s infinite;
+}
+
+@keyframes gentle-shimmer {
+  0% { opacity: 0.8; }
+  50% { opacity: 1; }
+  100% { opacity: 0.8; }
+}

@@ -1,0 +1,218 @@
+<div class="management-container">
+  <header class="dashboard-header">
+    <div class="brand">
+      <h2 class="title"><i class="fas fa-layer-group"></i> Breakfast Portal</h2>
+      <p class="subtitle">BHEL Samithi Inventory Management</p>
+    </div>
+    <div class="export-group">
+      <button class="btn-export pdf" (click)="exportToPDF()"><i class="fas fa-file-pdf"></i> Download PDF</button>
+      <button class="btn-export excel" (click)="exportToExcel()"><i class="fas fa-file-excel"></i> Export Excel</button>
+    </div>
+  </header>
+
+  <div class="stats-container">
+    <div class="stat-card luxury-blue">
+      <div class="card-icon">
+        <span class="material-icons">account_balance_wallet</span>
+      </div>
+      <div class="card-content">
+        <small>Monthly Expenditure</small>
+        <div class="value-row">
+          <h3>₹{{ monthlyReport?.totalSpend || 0 | number:'1.0-0' }}</h3>
+          <span class="trend up">
+            <span class="material-icons">analytics</span>
+            {{ monthlyReport?.entryCount || 0 }} Logs
+          </span>
+        </div>
+        <div class="card-footer">
+          <span>Targeting: {{ currentMonthName }} {{ currentYear }}</span>
+          <button class="pdf-btn" (click)="downloadMonthlyPDF()" [disabled]="!monthlyReport">
+            <span class="material-icons">download</span>
+            PDF
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+
+
+
+
+
+
+
+  <div class="stats-row" *ngIf="filteredTotalCost > 0">
+    <div class="stat-card">
+      <small>Total Students Served</small>
+      <span>{{ totalStudentsCount }}</span>
+    </div>
+    <div class="stat-card highlight">
+      <small>Avg. Cost Per Student</small>
+      <span>₹{{ avgCostPerStudent | number:'1.2-2' }}</span>
+    </div>
+    <div class="stat-card cost">
+      <small>Total Expenditure</small>
+      <span>₹{{ filteredTotalCost | number:'1.2-2' }}</span>
+    </div>
+  </div>
+
+  <div class="admin-card entry-card">
+    <div class="card-title"><i class="fas fa-plus-circle"></i> New Daily Entry</div>
+    <form (ngSubmit)="submitIngredients()" class="modern-form">
+      <div class="form-grid">
+        <div class="input-box">
+          <label>Menu Item</label>
+          <select [(ngModel)]="newEntry.itemName" name="itemName">
+            <option value="" disabled>Select Breakfast</option>
+            <option *ngFor="let b of breakfastNamesFromDB" [value]="b.itemName">{{ b.itemName }}</option>
+          </select>
+        </div>
+        <div class="input-box">
+          <label>Date</label>
+          <input type="date" [(ngModel)]="newEntry.entryDate" name="date">
+        </div>
+        <div class="input-box">
+          <label>Program Name</label>
+          <select [(ngModel)]="newEntry.programId" name="prog">
+            <option value="" disabled>Select Program</option>
+            <option *ngFor="let p of programList" [value]="p.programName">{{ p.programName }}</option>
+          </select>
+        </div>
+        <div class="input-box">
+          <label>Student Count</label>
+          <input type="number" [(ngModel)]="newEntry.totalStudents" name="students" placeholder="0">
+        </div>
+      </div>
+      <div class="button-row">
+        <button type="button" class="btn-outline" (click)="openPopup()">
+          <i class="fas fa-mortar-pestle"></i> Ingredients
+        </button>
+        <button type="submit" class="btn-save">Confirm & Save <i class="fas fa-check-double"></i></button>
+      </div>
+    </form>
+  </div>
+
+  <div class="admin-card table-card">
+    <div class="table-controls">
+      <div class="search-bar">
+        <i class="fas fa-search"></i>
+        <input type="text" [(ngModel)]="searchText" placeholder="Filter by program or item...">
+      </div>
+      <div class="range-picker">
+        <input type="date" [(ngModel)]="reportStartDate">
+        <span>to</span>
+        <input type="date" [(ngModel)]="reportEndDate">
+        <button (click)="generateReport()" class="btn-go">Generate</button>
+      </div>
+    </div>
+
+    <div class="table-wrapper">
+      <table class="modern-table" id="reportTable">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Menu Item</th>
+            <th>Program Center</th>
+            <th>Students</th>
+            <th>Total Cost</th>
+            <th class="text-success">Cost/Student</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let entry of paginatedList">
+            <td class="date-col">{{ entry.entryDate | date:'dd-MM-yyyy' }}</td>
+            <td class="bold-text">{{ entry.itemName || 'N/A' }}</td>
+            <td><span class="chip">{{ entry.programId || 'General' }}</span></td>
+            <td>{{ entry.totalStudents }}</td>
+            <td class="cost-text">₹{{ entry.totalPrice | number:'1.2-2' }}</td>
+            <td class="avg-text">
+              <strong>₹{{ (entry.totalPrice / (entry.totalStudents || 1)) | number:'1.2-2' }}</strong>
+            </td>
+          </tr>
+        </tbody>
+        <tfoot *ngIf="filteredTotalCost > 0">
+          <tr class="grand-total-row">
+            <td colspan="4"></td>
+            <td class="total-label">Grand Total</td>
+            <td class="total-value">₹{{ filteredTotalCost | number:'1.2-2' }}</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" *ngIf="showIngredientPopup">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3><i class="fas fa-list-check"></i> Select Ingredients</h3>
+      <button class="modal-close-x" (click)="closePopup()">&times;</button>
+    </div>
+
+    <div class="popup-search-container">
+      <div class="search-wrapper">
+        <i class="fas fa-search search-icon"></i>
+        <input 
+          type="text" 
+          [(ngModel)]="popupSearchText" 
+          placeholder="Search ingredients (e.g. Rava, Onion...)"
+          class="popup-search-input"
+        >
+        <button *ngIf="popupSearchText" (click)="popupSearchText = ''" class="clear-search">
+          &times;
+        </button>
+      </div>
+    </div>
+
+    <div class="modal-body">
+      <div class="category-section" *ngIf="getFilteredIngredients(vegetables).length > 0">
+        <div class="category-header">
+          <span class="category-title">Vegetables</span>
+        </div>
+        <div class="ingredient-grid">
+          <div class="ingredient-card" *ngFor="let item of getFilteredIngredients(vegetables)">
+            <input type="checkbox" [(ngModel)]="item.selected" (change)="calculateRunningTotal()">
+            <div class="item-details">
+              <span class="item-name">{{ item.name }}</span>
+              <div class="input-row">
+                <input type="number" [(ngModel)]="item.quantity" (input)="calculateRunningTotal()" [disabled]="!item.selected">
+                <span class="unit-tag">kg (₹{{ item.unitPrice }}/kg)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="category-section" *ngIf="getFilteredIngredients(provisions).length > 0">
+        <div class="category-header">
+          <span class="category-title">Provisions</span>
+        </div>
+        <div class="ingredient-grid">
+          <div class="ingredient-card" *ngFor="let item of getFilteredIngredients(provisions)">
+            <input type="checkbox" [(ngModel)]="item.selected" (change)="calculateRunningTotal()">
+            <div class="item-details">
+              <span class="item-name">{{ item.name }}</span>
+              <div class="input-row">
+                <input type="number" [(ngModel)]="item.quantity" (input)="calculateRunningTotal()" [disabled]="!item.selected">
+                <span class="unit-tag">unit (₹{{ item.unitPrice }})</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <div class="summary-details">
+        <div class="grand-total">
+          <span class="label">Running Total:</span>
+          <span class="total-val">₹{{ (vegSubTotal + provSubTotal) | number:'1.2-2' }}</span>
+        </div>
+      </div>
+      <button class="btn-save-modal" (click)="closePopup()">Save & Close</button>
+    </div>
+  </div>
+</div>

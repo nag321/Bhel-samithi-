@@ -1,0 +1,163 @@
+/* Container and Background */
+.container {
+    max-width: 700px;
+    padding-top: 50px;
+}
+
+/* Card Styling: Glassmorphism effect */
+.card {
+    background: #ffffff;
+    border-radius: 20px;
+    border: none;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease;
+}
+
+/* Header with Gradient */
+.card-header {
+    background: linear-gradient(135deg, #1a237e 0%, #3949ab 100%);
+    padding: 25px;
+    border-bottom: none;
+}
+
+.card-header h4 {
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: #ffffff;
+}
+
+/* Input Fields */
+.form-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #455a64;
+    margin-bottom: 8px;
+}
+
+.form-control, .form-select {
+    padding: 12px 15px;
+    border-radius: 12px;
+    border: 1px solid #e0e0e0;
+    background-color: #f8f9fa;
+    transition: all 0.2s ease;
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: #ffffff;
+    border-color: #3949ab;
+    box-shadow: 0 0 0 4px rgba(57, 73, 171, 0.1);
+    outline: none;
+}
+
+/* Button Styling */
+.btn-success {
+    background: linear-gradient(135deg, #43a047 0%, #2e7d32 100%);
+    border: none;
+    padding: 14px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 1rem;
+    margin-top: 10px;
+    box-shadow: 0 4px 15px rgba(46, 125, 50, 0.2);
+    transition: all 0.3s ease;
+}
+
+.btn-success:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(46, 125, 50, 0.3);
+    background: linear-gradient(135deg, #4caf50 0%, #388e3c 100%);
+}
+
+.btn-success:disabled {
+    background: #bdc3c7;
+    transform: none;
+}
+
+/* Custom Alerts */
+.alert {
+    border-radius: 12px;
+    border: none;
+    font-weight: 500;
+    padding: 15px;
+}
+
+/* Animation for focus */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* --- FORM CARD RESPONSIVENESS --- */
+
+/* 1. Large Screens & Desktop */
+@media (min-width: 1200px) {
+    .container {
+        padding-top: 80px; /* More top clearance for large screens */
+    }
+}
+
+/* 2. Tablet & Smaller Laptops (Under 992px) */
+@media (max-width: 992px) {
+    .container {
+        max-width: 90%; /* Let the card breathe on tablets */
+        padding-top: 30px;
+    }
+    
+    .card-header {
+        padding: 20px;
+    }
+}
+
+/* 3. Mobile Phones (Under 576px) */
+@media (max-width: 576px) {
+    .container {
+        padding-top: 15px;
+        padding-left: 10px;
+        padding-right: 10px;
+        max-width: 100%; /* Full width on small phones */
+    }
+
+    .card {
+        border-radius: 15px; /* Slightly softer corners for mobile */
+    }
+
+    .card-header {
+        padding: 15px;
+        text-align: center; /* Better balance for small screens */
+    }
+
+    .card-header h4 {
+        font-size: 1.1rem;
+    }
+
+    .card-body {
+        padding: 20px 15px; /* Reduce internal padding */
+    }
+
+    .form-control, .form-select {
+        padding: 10px 12px;
+        font-size: 16px; /* Critical: Prevents iOS auto-zoom on focus */
+    }
+
+    .btn-success {
+        padding: 12px;
+        font-size: 0.95rem;
+        width: 100%; /* Ensure button is easy to tap */
+    }
+}
+
+/* 4. Landscape Mode on Mobile */
+@media (max-height: 500px) and (orientation: landscape) {
+    .container {
+        padding-top: 10px;
+    }
+    
+    .card-header {
+        padding: 10px 20px;
+    }
+}

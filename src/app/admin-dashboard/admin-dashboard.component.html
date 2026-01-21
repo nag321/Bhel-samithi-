@@ -1,0 +1,91 @@
+<div class="admin-main">
+    <div class="stats-grid">
+      <div class="stat-card blue">
+        <div class="stat-icon"><i class="fas fa-users"></i></div>
+        <div class="stat-content">
+          <p class="label">Students Today</p>
+          <h3 class="value">{{ stats.students }}</h3>
+        </div>
+      </div>
+  
+      <div class="stat-card pink">
+        <div class="stat-icon"><i class="fas fa-rupee-sign"></i></div>
+        <div class="stat-content">
+          <p class="label">Total Cost</p>
+          <h3 class="value">₹{{ stats.cost }}</h3>
+        </div>
+      </div>
+  
+      <div class="stat-card white">
+        <div class="stat-icon"><i class="fas fa-utensils"></i></div>
+        <div class="stat-content">
+          <p class="label">Today's Menu</p>
+          <h3 class="value">{{ stats.menu }}</h3>
+        </div>
+      </div>
+    </div>
+  
+    <div class="dashboard-grid">
+      <div class="chart-box card">
+        <div class="card-header">
+          <h4><i class="fas fa-chart-area"></i> Expenditure Trend</h4>
+          <small class="text-muted">Last 7 entries</small>
+        </div>
+        <div class="canvas-wrapper">
+          <canvas #costChart></canvas>
+        </div>
+      </div>
+  
+      <div class="details-box card">
+        <div class="card-header">
+          <h4><i class="fas fa-list"></i> Recent Entries</h4>
+          <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" 
+                   [(ngModel)]="searchTerm" 
+                   (input)="applyFilters()" 
+                   placeholder="Search date or menu...">
+          </div>
+        </div>
+  
+        <div class="table-responsive">
+          <table class="modern-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Menu</th>
+                <th>Students</th>
+                <th>Cost</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let entry of paginatedData">
+                <td>{{ entry.entryDate | date: 'dd-MM-yyyy' }}</td>
+                <td><span class="badge-menu">{{ entry.itemName }}</span></td>
+                <td>{{ entry.totalStudents }}</td>
+                <td class="text-bold">₹{{ entry.totalPrice }}</td>
+              </tr>
+              <tr *ngIf="paginatedData.length === 0">
+                <td colspan="4" class="no-data">
+                  <i class="fas fa-folder-open"></i>
+                  <p>No records found matching "{{searchTerm}}"</p>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+  
+        <div class="pagination-container" *ngIf="totalPages > 1">
+          <button class="page-btn" [disabled]="currentPage === 1" (click)="setPage(currentPage - 1)">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+          
+          <span class="page-info">Page <b>{{currentPage}}</b> of {{totalPages}}</span>
+      
+          <button class="page-btn" [disabled]="currentPage === totalPages" (click)="setPage(currentPage + 1)">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>

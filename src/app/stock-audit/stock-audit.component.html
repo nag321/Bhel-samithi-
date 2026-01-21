@@ -1,0 +1,94 @@
+<div class="audit-container">
+    <div class="summary-grid">
+      <div class="s-card inward">
+        <div class="s-icon"><span class="material-icons">add_circle</span></div>
+        <div class="s-info">
+          <small>Stock Inward (Today)</small>
+          <h3>+{{ stats.addedToday }} <span class="unit">kg</span></h3>
+        </div>
+      </div>
+  
+      <div class="s-card outward">
+        <div class="s-icon"><span class="material-icons">remove_circle</span></div>
+        <div class="s-info">
+          <small>Stock Outward (Today)</small>
+          <h3>-{{ stats.usedToday }} <span class="unit">kg</span></h3>
+        </div>
+      </div>
+    </div>
+  
+    <div class="audit-header">
+      <h2><span class="material-icons">history_toggle_off</span> Stock Audit Trail</h2>
+      <button class="refresh-btn" (click)="loadLogs()" title="Refresh Logs">
+        <span class="material-icons">refresh</span>
+      </button>
+    </div>
+  
+    <div class="filter-bar">
+      <div class="search-input">
+        <span class="material-icons">search</span>
+        <input type="text" [(ngModel)]="searchTerm" (ngModelChange)="currentPage = 1" placeholder="Search item name...">
+      </div>
+  
+      <div class="filter-controls">
+        <select [(ngModel)]="selectedReason" (change)="currentPage = 1" class="filter-select">
+          <option value="">All Activities</option>
+          <option value="PROVISION_ENTRY">Provision Entry</option>
+          <option value="BREAKFAST_CONSUMPTION">Consumption</option>
+          <option value="UPDATE_REVERSAL">Correction/Reversal</option>
+        </select>
+        <input type="date" [(ngModel)]="selectedDate" (change)="currentPage = 1" class="filter-date">
+        <button class="export-btn pdf-style" (click)="exportToPDF()">
+          <span class="material-icons">picture_as_pdf</span> Export PDF
+        </button>
+      </div>
+    </div>
+  
+    <div class="table-card">
+      <div class="table-responsive">
+        <table class="audit-table">
+          <thead>
+            <tr>
+              <th>Date & Time</th>
+              <th>Item Name</th>
+              <th>Activity</th>
+              <th>Change</th>
+              <th>New Balance</th>
+              <th>Reference ID</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let log of pagedLogs">
+              <td class="time-cell">
+                <strong>{{ log.timestamp | date:'shortDate' }}</strong>
+                <small>{{ log.timestamp | date:'shortTime' }}</small>
+              </td>
+              <td class="item-cell">{{ log.itemName }}</td>
+              <td><span class="reason-badge" [ngClass]="log.reason">{{ formatReason(log.reason) }}</span></td>
+              <td [ngClass]="log.quantityChanged >= 0 ? 'text-success' : 'text-danger'">
+                <div class="change-val">
+                  <span class="material-icons">{{ log.quantityChanged >= 0 ? 'arrow_upward' : 'arrow_downward' }}</span>
+                  {{ log.quantityChanged }} kg
+                </div>
+              </td>
+              <td class="bold">{{ log.resultingBalance }} kg</td>
+              <td class="ref-cell">#{{ log.relatedReferenceId?.substring(0,8) }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+  
+      <div class="pagination-footer">
+        <span class="page-info">Showing {{pagedLogs.length}} of {{filteredLogs.length}} results</span>
+        <div class="pagination-buttons">
+          <button [disabled]="currentPage === 1" (click)="setPage(currentPage - 1)">Previous</button>
+          <button *ngFor="let p of [].constructor(totalPages); let i = index" 
+                  [class.active]="currentPage === i + 1"
+                  (click)="setPage(i + 1)">
+            {{ i + 1 }}
+          </button>
+          <button [disabled]="currentPage === totalPages" (click)="setPage(currentPage + 1)">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>

@@ -1,0 +1,354 @@
+/* --- Base Styles --- */
+.admin-container {
+    background: #f0f2f5;
+    padding: 40px 20px;
+    min-height: 100vh;
+    font-family: 'Segoe UI', Roboto, sans-serif;
+  }
+  
+  .admin-card {
+    max-width: 850px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+    overflow: hidden;
+  }
+  
+  /* --- Header --- */
+  .header {
+    background: #1a202c;
+    padding: 40px;
+    text-align: center;
+    color: white;
+  }
+  
+  .header h2 { font-size: 1.8rem; margin-bottom: 5px; }
+  .header p { opacity: 0.7; font-weight: 300; }
+  
+  /* --- Modern Input Fields --- */
+  .entry-form { padding: 40px; }
+  
+  .input-field {
+    position: relative;
+    margin-bottom: 20px;
+  }
+  
+  .icon-label {
+    position: absolute;
+    left: 15px;
+    top: 15px;
+    color: #a0aec0;
+    transition: 0.3s;
+  }
+  
+  .modern-input {
+    width: 100%;
+    padding: 14px 15px 14px 45px;
+    border: 2px solid #edf2f7;
+    border-radius: 12px;
+    background: #f7fafc;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+  }
+  
+  .modern-input:focus {
+    outline: none;
+    border-color: #4299e1;
+    background: white;
+    box-shadow: 0 4px 12px rgba(66, 153, 225, 0.15);
+  }
+  
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  
+  /* --- Specific Image Thumbnails (90x60) --- */
+  .table-thumb {
+    width: 60px !important;
+    height: 90px !important;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 2px solid #fff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  }
+  
+  /* --- Buttons --- */
+  .btn-primary-gradient {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #4299e1 0%, #3182ce 100%);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    transition: 0.3s;
+  }
+  
+  .btn-primary-gradient:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(49, 130, 206, 0.3);
+  }
+  
+  /* --- Table Styles --- */
+  .manage-list { padding: 40px; background: #fafbfc; }
+  
+  .modern-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 15px;
+  }
+  
+  .modern-table tr {
+    background: white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    transition: 0.2s;
+  }
+  
+  .modern-table td {
+    padding: 15px;
+    vertical-align: middle;
+  }
+  
+  .modern-table td:first-child { border-radius: 15px 0 0 15px; }
+  .modern-table td:last-child { border-radius: 0 15px 15px 0; }
+  
+  .action-btn {
+    width: 35px;
+    height: 35px;
+    border: none;
+    border-radius: 10px;
+    margin-right: 5px;
+    cursor: pointer;
+  }
+  
+  .action-btn.edit { background: #ebf8ff; color: #3182ce; }
+  .action-btn.delete { background: #fff5f5; color: #e53e3e; }
+  
+  /* --- Responsiveness --- */
+  @media (max-width: 650px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .header { padding: 30px 20px; }
+    .entry-form, .manage-list { padding: 25px; }
+    .table-thumb { width: 45px !important; height: 65px !important; }
+  }
+
+  /* Container for the entire upload section */
+.upload-section {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 10px;
+  }
+  
+  /* Hide the default browser "Choose File" button */
+  .hidden-input {
+    display: none;
+  }
+  
+  /* The modern replacement button */
+  .modern-file-label {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    background: #f0f7ff; /* Very light blue */
+    border: 2px dashed #4299e1;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    gap: 15px;
+  }
+  
+  .modern-file-label:hover {
+    background: #ebf8ff;
+    border-color: #3182ce;
+    transform: translateY(-2px);
+  }
+  
+  /* Icon styling */
+  .upload-icon-wrapper {
+    width: 45px;
+    height: 45px;
+    background: #ffffff;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  }
+  
+  .upload-icon-wrapper i {
+    font-size: 1.2rem;
+    color: #4299e1;
+  }
+  
+  /* Text styling */
+  .upload-text {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .primary-text {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #2d3748;
+  }
+  
+  .secondary-text {
+    font-size: 0.75rem;
+    color: #718096;
+  }
+  
+  /* --- Fixed Preview Size (90x60) --- */
+  .table-thumb {
+    width: 60px !important;
+    height: 90px !important;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 3px solid #fff;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    margin-top: 10px;
+  }
+  
+  .image-preview-container {
+    position: relative;
+    width: 60px;
+  }
+  
+  .remove-btn {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #e53e3e;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+  }
+
+
+
+
+  /* --- Admin Form & List Responsiveness --- */
+
+/* 1. Large Laptops & Desktops (1200px+) */
+@media (min-width: 1200px) {
+  .admin-card {
+    max-width: 950px; /* Allow a bit more width on large screens */
+  }
+}
+
+/* 2. Tablets & Small Laptops (768px to 1024px) */
+@media (max-width: 1024px) {
+  .admin-container {
+    padding: 20px 15px;
+  }
+  
+  .header {
+    padding: 30px;
+  }
+}
+
+/* 3. Mobile Phones (Large) (Up to 767px) */
+@media (max-width: 767px) {
+  .admin-card {
+    border-radius: 0; /* Remove rounding to use full screen width */
+    margin: -20px;    /* Pull to edges if container has padding */
+  }
+
+  /* Stack the form grid (Name, Email, etc.) */
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .entry-form, .manage-list {
+    padding: 20px;
+  }
+
+  .header h2 {
+    font-size: 1.5rem;
+  }
+
+  /* --- Mobile Table Fix --- */
+  /* We convert the table into "Blocks" because horizontal tables fail on small screens */
+  .modern-table, .modern-table thead, .modern-table tbody, .modern-table th, .modern-table td, .modern-table tr {
+    display: block;
+  }
+
+  .modern-table thead {
+    display: none; /* Hide headers */
+  }
+
+  .modern-table tr {
+    margin-bottom: 20px;
+    border: 1px solid #edf2f7;
+    border-radius: 15px;
+    padding: 10px;
+  }
+
+  .modern-table td {
+    text-align: right;
+    padding-left: 50%;
+    position: relative;
+    border-bottom: 1px solid #f7fafc;
+  }
+
+  .modern-table td:last-child {
+    border-bottom: 0;
+    text-align: center;
+    padding-left: 15px;
+  }
+
+  /* Label the data on mobile using data-attributes if available, 
+     otherwise, just stack them neatly */
+  .modern-table td::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 15px;
+    width: 45%;
+    font-weight: 700;
+    text-align: left;
+    color: #4a5568;
+  }
+
+  .table-thumb {
+    margin: 0 auto; /* Center image on mobile */
+  }
+}
+
+/* 4. Small Mobile Phones (Under 480px) */
+@media (max-width: 480px) {
+  .modern-file-label {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .primary-text {
+    font-size: 0.85rem;
+  }
+
+  .btn-primary-gradient {
+    padding: 14px;
+    font-size: 0.95rem;
+  }
+  
+  .action-btn {
+    width: 45px; /* Larger tap targets for fingers */
+    height: 45px;
+    margin: 5px;
+  }
+}

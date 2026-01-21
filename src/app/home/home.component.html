@@ -1,0 +1,147 @@
+<!-- about us section -->
+<app-navbar></app-navbar>
+
+
+    <app-sliders></app-sliders>
+    <app-updates></app-updates>
+    <section class="programs-section">
+        <div class="container">
+          <div class="section-header text-center">
+            <h2 class="text-blue">Divine Programs</h2>
+            <p class="text-muted">Join us in our journey of devotion and service</p>
+          </div>
+      
+          <div class="program-grid">
+            <div class="program-card">
+              <div class="card-icon pink-bg">
+                <i class="fas fa-calendar-week"></i>
+              </div>
+              <h3 class="text-blue">Weekly Schedule</h3>
+              <ul class="program-list">
+                <li><strong>Daily (05:30 - 06:00):</strong> Omkaram, Suprabhatam & Nagaraseva</li>
+                <li><strong>Daily (18:30 - 19:00):</strong> Bhajan & Mangala Harathi</li>
+                <li><strong>Thursday (18:30 - 20:00):</strong> Vedam Chanting (18:30) & Bhajan (19:00)</li>
+                <li><strong>Sunday (18:00 - 19:30):</strong> Vedam (18:00) & Bhajan (18:30)</li>
+              </ul>
+            </div>
+      
+            <div class="program-card shadow-accent">
+              <div class="card-icon blue-bg">
+                <i class="fas fa-moon"></i>
+              </div>
+              <h3 class="text-blue">Monthly Seva</h3>
+              <ul class="program-list">
+                <li><strong>1st Sunday:</strong> Narayana Seva</li>
+                <li><strong>2nd Sunday:</strong> Temple Cleaning (Vigraha Seva)</li>
+                <li><strong>3rd Sunday:</strong> Samarpan Program</li>
+                <li><strong>4th Sunday:</strong> Sri Rudra Parayanam</li>
+              </ul>
+            </div>
+      
+            <div class="program-card">
+              <div class="card-icon pink-bg">
+                <i class="fas fa-star"></i>
+              </div>
+              <h3 class="text-blue">Yearly Celebrations</h3>
+              <ul class="program-list">
+                <li><strong>April 24:</strong> Aradhana Mahotsavam</li>
+                <li><strong>May 6:</strong> Easwaramma Day</li>
+                <li><strong>Oct 20:</strong> Avatar Declaration Day</li>
+                <li><strong>Nov (2nd Sat):</strong> Akhanda Bhajan</li>
+                <li><strong>Nov 18 - 23:</strong> Bhagawan's Birthday Celebrations</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- grama seva section -->
+
+      <section class="grama-seva-section">
+        <div class="container">
+          <div class="row align-items-center">
+            
+            <div class="col-lg-6">
+              <div class="content-box">
+                <h2 class="text-blue">
+                  <i class="fas fa-hands-helping icon-pink"></i> Grama Seva: Rama Seva
+                </h2>
+                <p class="main-para">
+                  Launched by Bhagawan Sri Sathya Sai Baba in 2000, <strong>Grama Seva</strong> is a profound outreach initiative rooted in the principle <em>"Service to Man is Service to God."</em> This annual tradition transforms students and devotees into instruments of divine love as they journey into rural heartlands to provide food, clothing, and essential supplies (Amrutha Kalasam). Beyond material aid, it bridges the gap between urban and rural life, fostering universal brotherhood through selfless action.
+                </p>
+                
+                <div class="feature-pills">
+                  <span class="pill"><i class="fas fa-check-circle"></i> Food & Clothing Distribution</span>
+                  <span class="pill"><i class="fas fa-check-circle"></i> Medical & Veterinary Camps</span>
+                  <span class="pill"><i class="fas fa-check-circle"></i> Rural Infrastructure Support</span>
+                </div>
+              </div>
+            </div>
+      
+            <div class="col-lg-6">
+              <div class="seva-slider-viewport">
+                <div class="seva-track" [style.transform]="'translateX(' + -(sevaIndex * 100) + '%)'">
+                  <div class="seva-slide" *ngFor="let img of [1,2,3]">
+                    <img [src]="'assets/grama-seva-' + img + '.jpg'" alt="Grama Seva Action">
+                    <div class="image-caption">Selfless Service in Action</div>
+                  </div>
+                </div>
+                <button class="seva-arrow prev" (click)="moveSeva(-1)">&#10094;</button>
+                <button class="seva-arrow next" (click)="moveSeva(1)">&#10095;</button>
+              </div>
+            </div>
+      
+          </div>
+        </div>
+      </section>
+
+
+
+      <!-- narayana seva -->
+
+      <section class="narayana-seva-section">
+        <div class="container">
+          <div class="row align-items-center">
+      
+            <div class="col-lg-6 order-lg-2">
+              <div class="content-box">
+                <h2 class="text-blue">
+                  <i class="fas fa-hand-holding-heart icon-pink"></i> Narayana Seva: Serving God in Man
+                </h2>
+                <p class="main-para">
+                  <strong>Narayana Seva</strong> embodies the profound spiritual practice of seeing God in every hungry individual. 
+                  Baba teaches that serving the needy is a direct offering to the Lord Himself.
+                </p>
+                <div class="feature-pills">
+                  <span class="pill"><i class="fas fa-utensils"></i> Nutritious Meals</span>
+                  <span class="pill"><i class="fas fa-praying-hands"></i> Spiritual Growth</span>
+                </div>
+              </div>
+            </div>
+      
+            <div class="col-lg-6 order-lg-1">
+              <div class="seva-slider-viewport">
+                <div class="seva-track" [style.transform]="'translateX(' + (narayanaIndex * -100) + '%)'">
+                  <div class="seva-slide">
+                    <img src="assets/narayana-seva-1.jpg" alt="Seva 1">
+                  </div>
+                  <div class="seva-slide">
+                    <img src="assets/narayana-seva-2.jpg" alt="Seva 2">
+                  </div>
+                </div>
+                <button class="seva-arrow prev" (click)="moveNarayana(-1)">&#10094;</button>
+                <button class="seva-arrow next" (click)="moveNarayana(1)">&#10095;</button>
+              </div>
+            </div>
+      
+          </div>
+        </div>
+      </section>
+
+
+<!-- footer section -->
+
+<app-footer></app-footer>
+      
+

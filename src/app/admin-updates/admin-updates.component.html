@@ -1,0 +1,101 @@
+<div class="admin-container">
+    <div class="admin-card">
+      <div class="header">
+        <h2><i class="fas fa-user-shield"></i> Temple Admin Dashboard</h2>
+        <p>{{ isEditMode ? 'Update Existing Program' : 'Manage Daily Programs & Announcements' }}</p>
+      </div>
+  
+      <div class="entry-form">
+        <div class="input-field">
+          <i class="fas fa-heading icon-label"></i>
+          <input [(ngModel)]="newUpdate.title" placeholder="Event Title" class="modern-input">
+        </div>
+  
+        <div class="input-field">
+          <i class="fas fa-align-left icon-label"></i>
+          <textarea [(ngModel)]="newUpdate.description" placeholder="Description..." class="modern-input" rows="3"></textarea>
+        </div>
+  
+        <div class="form-grid">
+          <div class="input-field">
+            <i class="fas fa-calendar-day icon-label"></i>
+            <input type="date" [(ngModel)]="newUpdate.eventDate" class="modern-input">
+          </div>
+          <div class="input-field">
+            <i class="fas fa-sun icon-label"></i>
+            <select [(ngModel)]="newUpdate.session" class="modern-input">
+              <option value="MORNING">Morning</option>
+              <option value="EVENING">Evening</option>
+              <option value="FULL_DAY">Full Day</option>
+            </select>
+          </div>
+        </div>
+  
+        <div class="form-grid">
+          <div class="input-field">
+            <i class="fas fa-hourglass-start icon-label"></i>
+            <input type="time" [(ngModel)]="newUpdate.startTime" class="modern-input">
+          </div>
+          <div class="input-field">
+            <i class="fas fa-hourglass-end icon-label"></i>
+            <input type="time" [(ngModel)]="newUpdate.endTime" class="modern-input">
+          </div>
+        </div>
+  
+        <div class="upload-section">
+            <label class="modern-file-label">
+              <div class="upload-icon-wrapper">
+                <i class="fas fa-cloud-upload-alt"></i>
+              </div>
+              <div class="upload-text">
+                <span class="primary-text">{{ fileName || 'Choose Banner/Pamphlet' }}</span>
+                <span class="secondary-text">Supported formats: JPG, PNG</span>
+              </div>
+              <input type="file" (change)="onFileSelected($event)" accept="image/*" class="hidden-input">
+            </label>
+            
+            <div class="image-preview-container" *ngIf="newUpdate.bannerUrl">
+              <img [src]="newUpdate.bannerUrl" class="table-thumb">
+              <button class="remove-btn" (click)="removeImage()"><i class="fas fa-times"></i></button>
+            </div>
+          </div>
+  
+        <button class="btn-primary-gradient" (click)="saveUpdate()">
+          <i class="fas" [ngClass]="isEditMode ? 'fa-sync' : 'fa-paper-plane'"></i>
+          {{ isEditMode ? 'Save Changes' : 'Publish Live' }}
+        </button>
+      </div>
+  
+      <div class="manage-list">
+        <h3><i class="fas fa-list-ul"></i> Active Programs</h3>
+        <div class="table-responsive">
+          <table class="modern-table">
+            <thead>
+              <tr>
+                <th>Event Detail</th>
+                <th>Preview</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of updates">
+                <td>
+                  <div class="detail-cell">
+                    <strong>{{item.title}}</strong>
+                    <span><i class="far fa-clock"></i> {{item.session}}</span>
+                  </div>
+                </td>
+                <td>
+                  <img *ngIf="item.bannerUrl" [src]="item.bannerUrl" class="table-thumb">
+                </td>
+                <td class="action-cell">
+                  <button class="action-btn edit" (click)="editItem(item)"><i class="fas fa-pen"></i></button>
+                  <button class="action-btn delete" (click)="deleteItem(item.id!)"><i class="fas fa-trash-alt"></i></button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>

@@ -1,0 +1,395 @@
+/* Container Layout */
+.master-container {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    background-color: #f8f9fa;
+    min-height: 400px;
+  }
+  
+  .master-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 600px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    border: 1px solid #edf2f7;
+  }
+  
+  /* Header Styling */
+  .card-header {
+    background: #2d3748;
+    color: white;
+    padding: 24px;
+    text-align: center;
+  }
+  
+  .card-header i {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    color: #4fd1c5;
+  }
+  
+  .card-header h3 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+  }
+  
+  .card-header p {
+    margin: 5px 0 0;
+    font-size: 0.9rem;
+    opacity: 0.8;
+  }
+  
+  /* Input Section */
+  .add-section {
+    padding: 24px;
+    background: #ffffff;
+    border-bottom: 1px solid #edf2f7;
+  }
+  
+  .input-wrapper label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #4a5568;
+    margin-bottom: 8px;
+  }
+  
+  .input-group {
+    display: flex;
+    gap: 10px;
+  }
+  
+  .input-group input {
+    flex: 1;
+    padding: 12px 16px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+  }
+  
+  .input-group input:focus {
+    outline: none;
+    border-color: #4fd1c5;
+    box-shadow: 0 0 0 3px rgba(79, 209, 197, 0.2);
+  }
+  
+  .btn-save {
+    background: #4fd1c5;
+    color: white;
+    border: none;
+    padding: 0 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.3s ease;
+  }
+  
+  .btn-save:hover {
+    background: #38b2ac;
+  }
+  
+  /* List Section */
+  .list-section {
+    padding: 24px;
+  }
+  
+  .list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    font-weight: 700;
+    color: #2d3748;
+  }
+  
+  .count-badge {
+    background: #edf2f7;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    color: #4a5568;
+  }
+  
+  .scroll-area {
+    max-height: 300px;
+    overflow-y: auto;
+    padding-right: 5px;
+  }
+  
+  .name-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  
+  .list-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    background: #f7fafc;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    border: 1px solid #edf2f7;
+    transition: transform 0.2s ease;
+  }
+  
+  .list-item:hover {
+    transform: translateX(5px);
+    background: #f0fff4;
+    border-color: #c6f6d5;
+  }
+  
+  .index {
+    font-weight: bold;
+    color: #a0aec0;
+    margin-right: 15px;
+    width: 20px;
+  }
+  
+  .item-name {
+    flex: 1;
+    font-weight: 500;
+    color: #2d3748;
+  }
+  
+  .status-tag {
+    font-size: 0.7rem;
+    background: #c6f6d5;
+    color: #22543d;
+    padding: 2px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    font-weight: bold;
+  }
+  
+  /* Scrollbar Styling */
+  .scroll-area::-webkit-scrollbar {
+    width: 6px;
+  }
+  .scroll-area::-webkit-scrollbar-thumb {
+    background: #cbd5e0;
+    border-radius: 10px;
+  }
+  
+  /* Responsive Design */
+  @media (max-width: 480px) {
+    .input-group {
+      flex-direction: column;
+    }
+    
+    .btn-save {
+      padding: 12px;
+    }
+    
+    .master-container {
+      padding: 10px;
+    }
+  }
+  
+  .empty-state {
+    text-align: center;
+    padding: 40px 0;
+    color: #a0aec0;
+  }
+  
+  .empty-state i {
+    font-size: 3rem;
+    margin-bottom: 10px;
+  }
+
+  /* Action Buttons */
+.item-actions {
+    display: flex;
+    gap: 8px;
+  }
+  
+  .icon-btn {
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    font-size: 0.85rem;
+  }
+  
+  .icon-btn.edit {
+    background: #e3f2fd;
+    color: #1976d2;
+  }
+  
+  .icon-btn.edit:hover {
+    background: #1976d2;
+    color: white;
+    transform: translateY(-2px);
+  }
+  
+  .icon-btn.delete {
+    background: #ffebee;
+    color: #d32f2f;
+  }
+  
+  .icon-btn.delete:hover {
+    background: #d32f2f;
+    color: white;
+    transform: translateY(-2px);
+  }
+  
+  /* Pagination Styling */
+  .pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    gap: 15px;
+    border-top: 1px solid #eee;
+    background: #fafafa;
+  }
+  
+  .pagination button {
+    background: white;
+    border: 1px solid #ddd;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+    color: #555;
+  }
+  
+  .pagination button:hover:not(:disabled) {
+    background: #1976d2;
+    color: white;
+    border-color: #1976d2;
+  }
+  
+  .pagination button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+  
+  .page-info {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #666;
+  }
+  
+  /* Edit Mode Colors */
+  .btn-edit-mode {
+    background: #f2994a !important; /* Orange to signal edit */
+  }
+  
+  .btn-cancel {
+    background: #eee;
+    border: none;
+    padding: 0 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    color: #666;
+  }
+
+
+  /* --- Master Card & List Responsiveness --- */
+
+/* 1. Tablet & Large Phones (Under 768px) */
+@media (max-width: 768px) {
+  .master-card {
+      max-width: 100%; /* Use full width available */
+      border-radius: 8px; /* Slightly smaller radius */
+  }
+
+  .card-header {
+      padding: 20px;
+  }
+
+  .card-header h3 {
+      font-size: 1.25rem;
+  }
+}
+
+/* 2. Mobile Specific (Under 480px) */
+@media (max-width: 480px) {
+  /* Stack the input and button vertically */
+  .input-group {
+      flex-direction: column;
+      gap: 12px;
+  }
+
+  .btn-save {
+      width: 100%;
+      height: 48px; /* Larger tap target */
+      padding: 0;
+      justify-content: center;
+  }
+
+  /* List Item Adjustments */
+  .list-item {
+      flex-wrap: wrap; /* Allows actions to wrap if name is long */
+      padding: 12px;
+      gap: 10px;
+  }
+
+  .item-name {
+      font-size: 0.95rem;
+      min-width: 100%; /* Force name to its own line on very small screens */
+      order: 1;
+  }
+
+  .index {
+      order: 0;
+  }
+
+  .status-tag {
+      order: 2;
+  }
+
+  .item-actions {
+      order: 3;
+      width: 100%; /* Push actions to their own row for easier tapping */
+      justify-content: flex-end;
+      border-top: 1px solid #edf2f7;
+      padding-top: 8px;
+      margin-top: 5px;
+  }
+
+  .icon-btn {
+      width: 40px; /* Larger hit area for fingers */
+      height: 40px;
+  }
+
+  /* Pagination Tweak */
+  .pagination {
+      gap: 10px;
+      padding: 12px;
+  }
+
+  .page-info {
+      font-size: 0.8rem;
+  }
+}
+
+/* 3. Handling List Overflow for Long Names */
+.item-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis; /* Prevents long names from breaking the layout */
+}
+
+/* 4. Scroll Area Height Adjustment */
+@media (max-height: 600px) {
+  .scroll-area {
+      max-height: 200px; /* Shrink list if screen height is very low */
+  }
+}

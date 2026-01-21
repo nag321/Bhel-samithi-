@@ -1,0 +1,505 @@
+.admin-container { padding: 2rem; background: #f1f5f9; min-height: 100vh; font-family: 'Segoe UI', sans-serif; }
+
+.page-header h2 { margin: 0; color: #0f172a; display: flex; align-items: center; gap: 10px; }
+.page-header p { color: #64748b; margin-bottom: 2rem; }
+
+/* Card Styling */
+.management-card, .table-card {
+  background: white; border-radius: 12px; padding: 1.5rem; 
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); margin-bottom: 2rem;
+}
+
+.card-title { font-weight: 700; color: #334155; margin-bottom: 1.5rem; font-size: 1.1rem; }
+
+/* Form Layout */
+.form-grid {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr auto;
+  gap: 15px; align-items: flex-end;
+}
+
+.input-group label { display: block; font-size: 0.8rem; font-weight: 600; color: #64748b; margin-bottom: 5px; }
+.input-group input, .input-group select {
+  width: 100%; padding: 10px; border: 1px solid #e2e8f0; border-radius: 6px; outline: none;
+}
+
+.btn-save {
+  background: #2563eb; color: white; border: none; padding: 11px 20px;
+  border-radius: 6px; cursor: pointer; display: flex; align-items: center; gap: 5px;
+}
+
+/* Table Styling */
+.styled-table { width: 100%; border-collapse: collapse; }
+.styled-table th { text-align: left; padding: 12px; border-bottom: 2px solid #f1f5f9; color: #64748b; font-size: 0.85rem; }
+.styled-table td { padding: 15px 12px; border-bottom: 1px solid #f1f5f9; color: #334155; }
+
+/* Badges */
+.badge {
+  padding: 4px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 700;
+  background: #dbeafe; color: #1e40af;
+}
+.badge-veg { background: #dcfce7; color: #166534; }
+
+.btn-delete { background: none; border: none; color: #ef4444; cursor: pointer; }
+.btn-delete:hover { color: #b91c1c; }
+
+.text-center { text-align: center; }
+
+/* Styling for Inactive Rows */
+.row-inactive {
+    opacity: 0.6;
+    background-color: #f8fafc;
+  }
+  
+  .status-indicator {
+    height: 8px;
+    width: 8px;
+    background-color: #cbd5e1;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 5px;
+  }
+  .status-online { background-color: #10b981; }
+  
+  /* The Switch - Admin Custom Version */
+  .admin-switch {
+    position: relative;
+    display: inline-block;
+    width: 46px;
+    height: 24px;
+  }
+  
+  .admin-switch input { opacity: 0; width: 0; height: 0; }
+  
+  .admin-slider {
+    position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
+    background-color: #ccc; transition: .4s; border-radius: 24px;
+  }
+  
+  .admin-slider:before {
+    position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px;
+    background-color: white; transition: .4s; border-radius: 50%;
+  }
+  
+  input:checked + .admin-slider { background-color: #2563eb; }
+  input:checked + .admin-slider:before { transform: translateX(22px); }
+
+  /* Action Buttons Styling */
+.action-btns {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+  }
+  
+  .icon-btn {
+    border: none;
+    background: none;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 6px;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+  }
+  
+  .icon-btn.edit { color: #0044cc; background: #eef4ff; }
+  .icon-btn.edit:hover { background: #d0e0ff; }
+  
+  .icon-btn.delete { color: #d32f2f; background: #fff1f1; }
+  .icon-btn.delete:hover { background: #ffdada; }
+  
+  .form-actions {
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+  }
+  
+  .btn-update { background-color: #ff9800 !important; }
+  .btn-cancel {
+    background: #757575;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  
+  /* Pagination Styling */
+  .pagination-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background: #f8f9fa;
+    border-top: 1px solid #dee2e6;
+  }
+  
+  .page-info { font-size: 0.9rem; color: #666; }
+  
+  .pagination-controls {
+    display: flex;
+    gap: 5px;
+  }
+  
+  .pagination-controls button {
+    border: 1px solid #ddd;
+    background: white;
+    padding: 5px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+  }
+  
+  .pagination-controls button.active {
+    background: #0044cc;
+    color: white;
+    border-color: #0044cc;
+  }
+  
+  .pagination-controls button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+
+  /* --- ADMIN RESPONSIVENESS --- */
+
+/* 1. Large Screen Grid Tweak (1024px to 1400px) */
+@media (max-width: 1200px) {
+  .form-grid {
+    grid-template-columns: 1fr 1fr 1fr; /* Drop to 3 columns */
+    gap: 20px;
+  }
+  
+  .form-actions {
+    grid-column: span 3; /* Actions take full width below inputs */
+    justify-content: flex-end;
+  }
+}
+
+/* 2. Tablet & Large Phones (768px - 991px) */
+@media (max-width: 991px) {
+  .admin-container {
+    padding: 1rem;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr 1fr; /* 2 columns */
+  }
+
+  .form-actions {
+    grid-column: span 2;
+  }
+}
+
+/* 3. Mobile View: Table to Card Transformation (Under 767px) */
+@media (max-width: 767px) {
+  .form-grid {
+    grid-template-columns: 1fr; /* Stack all inputs */
+  }
+
+  .form-actions {
+    grid-column: span 1;
+    flex-direction: column; /* Stack Save/Cancel buttons */
+  }
+
+  .btn-save, .btn-update, .btn-cancel {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* --- TABLE TRANSFORMATION --- */
+  .styled-table thead {
+    display: none; /* Hide headers */
+  }
+
+  .styled-table, .styled-table tbody, .styled-table tr, .styled-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .styled-table tr {
+    margin-bottom: 1rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: white;
+    padding: 10px;
+  }
+
+  .styled-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 5px;
+    border-bottom: 1px solid #f1f5f9;
+    text-align: right;
+  }
+
+  /* Labeling the data */
+  .styled-table td::before {
+    content: attr(data-label);
+    font-weight: 700;
+    color: #64748b;
+    font-size: 0.8rem;
+    text-align: left;
+  }
+
+  .styled-table td:last-child {
+    border-bottom: none;
+    justify-content: center; /* Center action buttons at bottom of card */
+    background: #f8fafc;
+    margin-top: 5px;
+    border-radius: 0 0 8px 8px;
+  }
+
+  /* Pagination Footer Mobile */
+  .pagination-footer {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+}
+
+/* 4. Small Mobile Specifics */
+@media (max-width: 480px) {
+  .page-header h2 {
+    font-size: 1.2rem;
+  }
+  
+  .management-card, .table-card {
+    padding: 1rem;
+  }
+
+  /* Adjust switch size for small screens if needed */
+  .admin-switch {
+    transform: scale(0.9);
+  }
+}
+
+.icon-btn.history {
+  color: #2196F3;
+  background: #e3f2fd;
+  border: none;
+  padding: 8px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.3s;
+  display: flex;
+  align-items: center;
+}
+
+.icon-btn.history:hover {
+  background: #2196F3;
+  color: white;
+}
+
+.action-btns {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+
+.price-cell {
+  cursor: help;
+}
+
+.price-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.info-icon {
+  font-size: 16px;
+  color: #94a3b8;
+  vertical-align: middle;
+}
+
+.price-cell:hover .info-icon {
+  color: #3b82f6;
+}
+
+/* Ensure action buttons are aligned correctly */
+.action-btns {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.icon-btn.history {
+  color: #2196F3;
+  background: #e3f2fd;
+}
+
+
+/* Search Bar Styles */
+.search-bar-container {
+  margin: 20px 0;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  background: white;
+  padding: 8px 15px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  width: 300px;
+  transition: all 0.3s ease;
+}
+
+.search-box:focus-within {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.search-box input {
+  border: none;
+  outline: none;
+  margin-left: 10px;
+  width: 100%;
+  font-size: 14px;
+}
+
+.search-box .material-icons {
+  color: #94a3b8;
+}
+
+/* Price Cell & Tooltip Styles */
+.price-cell {
+  cursor: help;
+}
+
+.price-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.info-icon {
+  font-size: 16px;
+  color: #94a3b8;
+  vertical-align: middle;
+}
+
+.price-cell:hover .info-icon {
+  color: #3b82f6;
+}
+
+/* Existing Action Button Styles */
+.action-btns {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.icon-btn.history {
+  color: #2196F3;
+  background: #e3f2fd;
+}
+
+
+
+.search-bar-container {
+  margin: 20px 0;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  background: white;
+  padding: 5px 12px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  width: 320px;
+  transition: all 0.2s;
+}
+
+.search-box:focus-within {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+}
+
+.search-box input {
+  border: none;
+  outline: none;
+  padding: 8px;
+  width: 100%;
+  font-size: 14px;
+}
+
+.clear-btn {
+  background: none;
+  border: none;
+  color: #9ca3af;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 2px;
+}
+
+.clear-btn:hover {
+  color: #ef4444;
+}
+
+.search-icon {
+  color: #9ca3af;
+}
+
+/* Price Tooltip */
+.price-cell { cursor: help; }
+.price-wrapper { display: flex; align-items: center; gap: 5px; font-weight: 600; }
+.info-icon { font-size: 14px; color: #94a3b8; }
+
+/* Pagination Styling */
+.active-page-num {
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  width: 35px;
+  height: 35px;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.table-footer {
+  background-color: #f1f5f9;
+  border-top: 2px solid #3b82f6;
+}
+
+.table-footer td {
+  padding: 15px 10px;
+  vertical-align: middle;
+}
+
+.grand-total-cell {
+  background-color: #ecfdf5; /* Light green background */
+  border-left: 4px solid #10b981; /* Dark green accent */
+}
+
+.total-label {
+  font-size: 0.75rem;
+  color: #047857;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.total-amount {
+  font-size: 1.1rem;
+  color: #065f46;
+}
+
+.text-right {
+  text-align: right;
+  font-weight: 600;
+  color: #475569;
+}

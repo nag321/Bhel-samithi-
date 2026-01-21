@@ -1,0 +1,68 @@
+<div class="master-container">
+    <div class="master-card">
+      <div class="card-header">
+        <i class="fas fa-utensils"></i>
+        <h3>Breakfast Menu Master</h3>
+        <p>Add or manage types of breakfast served</p>
+      </div>
+  
+      <div class="add-section">
+        <div class="input-wrapper">
+          <label for="breakfastName">{{ isEditMode ? 'Edit Breakfast Name' : 'New Breakfast Name' }}</label>
+          <div class="input-group">
+            <input 
+              id="breakfastName"
+              type="text" 
+              [(ngModel)]="newName" 
+              placeholder="e.g., Masala Dosa" 
+              (keyup.enter)="saveName()"
+            >
+            <button (click)="saveName()" [class.btn-edit-mode]="isEditMode" class="btn-save">
+              <i class="fas" [ngClass]="isEditMode ? 'fa-save' : 'fa-plus'"></i> 
+              {{ isEditMode ? 'Update' : 'Add to Menu' }}
+            </button>
+            <button *ngIf="isEditMode" (click)="resetForm()" class="btn-cancel">Cancel</button>
+          </div>
+        </div>
+      </div>
+  
+      <div class="list-section">
+        <div class="list-header">
+          <span>Current Menu Items</span>
+          <span class="count-badge">{{ breakfastNames.length }} Items</span>
+        </div>
+        
+        <div class="scroll-area">
+          <ul class="name-list">
+            <li *ngFor="let item of paginatedItems; let i = index" class="list-item">
+              <span class="index">{{ ((currentPage - 1) * pageSize) + i + 1 }}</span>
+              <span class="item-name">{{ item.itemName }}</span>
+              <div class="item-actions">
+                <button class="icon-btn edit" (click)="editItem(item)" title="Edit">
+                  <i class="fas fa-pen"></i>
+                </button>
+                <button class="icon-btn delete" (click)="deleteItem(item.id)" title="Delete">
+                  <i class="fas fa-trash-alt"></i>
+                </button>
+              </div>
+            </li>
+          </ul>
+          
+          <div *ngIf="breakfastNames.length === 0" class="empty-state">
+            <i class="fas fa-folder-open"></i>
+            <p>No breakfast items added yet.</p>
+          </div>
+        </div>
+  
+        <div class="pagination" *ngIf="breakfastNames.length > pageSize">
+          <button [disabled]="currentPage === 1" (click)="currentPage = currentPage - 1">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+          <span class="page-info">Page {{currentPage}} of {{totalPages}}</span>
+          <button [disabled]="currentPage === totalPages" (click)="currentPage = currentPage + 1">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>

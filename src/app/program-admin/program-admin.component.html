@@ -1,0 +1,84 @@
+<div class="admin-container">
+    <div class="page-header">
+      <h2><span class="material-icons">assignment</span> Program Management</h2>
+      <p>Define the departments or projects for inventory allocation</p>
+    </div>
+  
+    <div class="management-card">
+      <div class="card-title">{{ isEditMode ? 'Edit Program' : 'Register New Program' }}</div>
+      <form (ngSubmit)="submitProgram()" class="admin-form">
+        <div class="form-grid">
+          <div class="input-group">
+            <label>Program Name</label>
+            <input type="text" [(ngModel)]="newProgram.programName" name="pName" placeholder="e.g. Daily Breakfast" required>
+          </div>
+          
+          <div class="input-group" style="flex: 2;">
+            <label>Description (Optional)</label>
+            <input type="text" [(ngModel)]="newProgram.description" name="pDesc" placeholder="Brief details about the program">
+          </div>
+          
+          <div class="form-actions">
+            <button type="submit" [class.btn-update]="isEditMode" class="btn-save">
+              <span class="material-icons">{{ isEditMode ? 'update' : 'save' }}</span> 
+              {{ isEditMode ? 'Update' : 'Create' }}
+            </button>
+            <button type="button" *ngIf="isEditMode" (click)="resetForm()" class="btn-cancel">Cancel</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  
+    <div class="table-card">
+      <table class="styled-table">
+        <thead>
+          <tr>
+            <th>Status</th>
+            <th>Program Name</th>
+            <th>Description</th>
+            <th class="text-center">Toggle</th>
+            <th class="text-center">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let p of paginatedPrograms" [class.row-inactive]="!p.isActive">
+            <td>
+              <span class="status-indicator" [class.status-online]="p.isActive"></span>
+              {{ p.isActive ? 'Active' : 'Disabled' }}
+            </td>
+            <td><strong>{{ p.programName }}</strong></td>
+            <td>{{ p.description || 'No description' }}</td>
+            <td class="text-center">
+                <label class="admin-switch">
+                    <input type="checkbox" [checked]="p.isActive" (change)="toggleProgramStatus(p)">
+                    <span class="admin-slider round"></span>
+                  </label>
+            </td>
+            <td class="text-center">
+              <div class="action-buttons">
+                <button class="icon-btn edit" (click)="editProgram(p)" title="Edit">
+                  <span class="material-icons">edit</span>
+                </button>
+                <button class="icon-btn delete" (click)="deleteProgram(p.id)" title="Delete">
+                  <span class="material-icons">delete_outline</span>
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+  
+      <div class="pagination-container">
+        <div class="page-info">Showing page {{currentPage}} of {{totalPages}}</div>
+        <div class="pagination-controls">
+          <button [disabled]="currentPage === 1" (click)="currentPage = currentPage - 1">
+            <span class="material-icons">chevron_left</span>
+          </button>
+          <button class="active">{{currentPage}}</button>
+          <button [disabled]="currentPage === totalPages" (click)="currentPage = currentPage + 1">
+            <span class="material-icons">chevron_right</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>

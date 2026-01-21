@@ -1,0 +1,331 @@
+/* --- Global Color Utility Classes --- */
+.text-blue { 
+  color: #0044cc !important; 
+}
+.text-pink { 
+  color: #ffb6c1; 
+}
+
+/* --- Divine Programs Section --- */
+.programs-section {
+  padding: 60px 0;
+  background-color: #f9fbff;
+}
+
+.section-header {
+  margin-bottom: 40px;
+  width: 100%;
+  /* This ensures the wrapper allows children to center */
+  display: block; 
+}
+
+.section-header h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  /* Resetting display ensures text-center works */
+  display: block; 
+}
+
+.program-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.program-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 40px 30px;
+  text-align: center;
+  transition: all 0.4s ease;
+  border: 1px solid rgba(0, 68, 204, 0.05);
+  position: relative;
+}
+
+.program-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0, 68, 204, 0.08);
+}
+
+.shadow-accent {
+  border-bottom: 5px solid #ffb6c1;
+}
+
+.card-icon {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  font-size: 28px;
+  color: white;
+}
+
+.pink-bg { background: #ffb6c1; color: #0044cc !important; }
+.blue-bg { background: #0044cc; }
+
+.program-card h3 {
+  margin-bottom: 25px;
+  font-weight: 600;
+  font-size: 1.4rem;
+}
+
+.program-list {
+  list-style: none;
+  padding: 0;
+  text-align: left;
+}
+
+.program-list li {
+  padding: 12px 0;
+  border-bottom: 1px dashed #eee;
+  font-size: 0.95rem;
+  color: #555;
+  line-height: 1.4;
+}
+
+.program-list li strong {
+  color: #0044cc;
+  display: block;
+  margin-bottom: 2px;
+}
+
+/* --- Layout fix for Seva Sections (Grama/Narayana) --- */
+.seva-header-flex {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+  font-weight: 700;
+}
+
+/* Reusing the rest of your Seva CSS... */
+.grama-seva-section, .narayana-seva-section {
+  padding: 80px 0;
+}
+
+
+
+
+/* gramaseva section css */
+
+.grama-seva-section {
+  padding: 80px 0;
+  background: linear-gradient(135deg, #ffffff 0%, #f0f4ff 100%);
+}
+
+.text-blue { color: #0044cc; font-weight: 700; margin-bottom: 25px; display: flex; align-items: center; gap: 15px; }
+.icon-pink { color: #ffb6c1; font-size: 1.2em; }
+
+.main-para {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #444;
+  margin-bottom: 30px;
+  text-align: justify;
+}
+
+/* Feature Pills */
+.feature-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pill {
+  background: #ffffff;
+  border: 1px solid #ffb6c1;
+  color: #0044cc;
+  padding: 8px 15px;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+/* Mini Slider for Seva Section */
+.seva-slider-viewport {
+  width: 100%;
+  height: 400px;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 20px 20px 0px #ffb6c1; /* Pink accent shadow */
+  border: 5px solid #fff;
+}
+
+.seva-track {
+  display: flex;
+  height: 100%;
+  transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.seva-slide {
+  min-width: 100%;
+  position: relative;
+}
+
+.seva-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.image-caption {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: rgba(0, 68, 204, 0.7);
+  color: white;
+  padding: 10px;
+  text-align: center;
+  font-size: 0.9rem;
+  backdrop-filter: blur(5px);
+}
+
+.seva-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.8);
+  border: none;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  cursor: pointer;
+  color: #0044cc;
+}
+
+.prev { left: 10px; }
+.next { right: 10px; }
+
+
+
+/* narayana seva css */
+
+.narayana-seva-section {
+  padding: 80px 0;
+  background: linear-gradient(135deg, #ffffff 0%, #f0f4ff 100%); /* Slightly different gradient */
+}
+
+.narayana-seva-section .seva-slider-viewport {
+  box-shadow: -20px 20px 0px #0044cc; /* Blue accent shadow, flipped */
+  /* This creates a mirror effect to the Grama Seva section */
+}
+
+@media (max-width: 991px) {
+  .narayana-seva-section .col-lg-6 {
+    order: unset !important; /* Reset order for smaller screens */
+  }
+}
+
+
+
+/* --- Base Adjustments for Responsiveness --- */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* --- Responsive Media Queries --- */
+
+/* 1. Extra Large Screens (Large Desktops) - 1400px and up */
+@media (min-width: 1400px) {
+  .container { max-width: 1320px; }
+  .section-header h2 { font-size: 3rem; }
+}
+
+/* 2. Laptops & Small Desktops - 1200px to 1399px */
+@media (max-width: 1399px) {
+  .seva-slider-viewport { height: 350px; }
+}
+
+/* 3. Tablets (Landscape) & Small Laptops - 992px to 1199px */
+@media (max-width: 1199px) {
+  .program-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .program-card { padding: 30px 20px; }
+  .section-header h2 { font-size: 2.2rem; }
+}
+
+/* 4. Tablets (Portrait) - 768px to 991px */
+@media (max-width: 991px) {
+  .programs-section, .grama-seva-section, .narayana-seva-section {
+    padding: 50px 0;
+  }
+  
+  .program-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .seva-slider-viewport {
+    height: 320px;
+    margin-bottom: 40px; /* Space between slider and text when stacked */
+    box-shadow: 10px 10px 0px #ffb6c1; /* Reduce shadow size for smaller screens */
+  }
+
+  .narayana-seva-section .seva-slider-viewport {
+    box-shadow: -10px 10px 0px #0044cc;
+  }
+
+  /* Ensure the Narayana Seva content flows logically on tablets */
+  .narayana-seva-section .row {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+}
+
+/* 5. Mobile Phones (Large) - 576px to 767px */
+@media (max-width: 767px) {
+  .section-header h2 { font-size: 1.8rem; }
+  
+  .program-grid {
+    grid-template-columns: 1fr; /* Single column */
+  }
+
+  .main-para {
+    font-size: 1rem;
+    text-align: left; /* Justified text often looks bad on narrow mobile screens */
+  }
+
+  .feature-pills {
+    justify-content: center;
+  }
+  
+  .seva-header-flex {
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+/* 6. Small Mobile Phones - Under 575px */
+@media (max-width: 575px) {
+  .section-header h2 { font-size: 1.6rem; }
+  
+  .program-card {
+    padding: 25px 15px;
+  }
+
+  .seva-slider-viewport {
+    height: 250px;
+    box-shadow: 5px 5px 0px #ffb6c1; /* Minimal shadow to prevent overflow */
+  }
+
+  .narayana-seva-section .seva-slider-viewport {
+    box-shadow: -5px 5px 0px #0044cc;
+  }
+
+  .pill {
+    font-size: 0.8rem;
+    padding: 6px 12px;
+  }
+}

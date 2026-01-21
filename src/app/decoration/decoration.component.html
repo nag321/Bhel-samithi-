@@ -1,0 +1,158 @@
+<div class="content-area">
+    <div class="summary-grid">
+        <div class="stat-card blue">
+          <div class="stat-content">
+            <p>Total Expenditure</p>
+            <h2>₹{{ totalExpenditure | number:'1.2-2' }}</h2>
+          </div>
+          <div class="stat-icon">
+            <i class="fas fa-rupee-sign"></i>
+          </div>
+        </div>
+      
+        <div class="stat-card pink">
+          <div class="stat-content">
+            <p>Total Occasions</p>
+            <h2>{{ totalOccasionsCount }}</h2>
+          </div>
+          <div class="stat-icon">
+            <i class="fas fa-calendar-check"></i>
+          </div>
+        </div>
+      </div>
+  
+    <div class="header-container">
+      <h2 class="header-title">Decoration Management</h2>
+      <div class="export-group">
+        <button class="btn-export pdf" (click)="export('pdf')"><i class="fas fa-file-pdf"></i> PDF</button>
+        <button class="btn-export excel" (click)="export('excel')"><i class="fas fa-file-excel"></i> Excel</button>
+        <button class="btn-primary" (click)="openEntryModal()"><i class="fas fa-plus"></i> New Entry</button>
+      </div>
+    </div>
+  
+    <div class="filter-card">
+      <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" [(ngModel)]="searchText" (input)="filterData()" placeholder="Search occasion or item...">
+      </div>
+      <div class="date-filters">
+        <input type="date" [(ngModel)]="startDate" class="date-input">
+        <input type="date" [(ngModel)]="endDate" class="date-input">
+        <button class="btn-load" (click)="loadHistory()">Generate</button>
+      </div>
+    </div>
+  
+    <div class="table-container">
+      <table class="modern-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Occasion</th>
+            <th>Item Details</th>
+            <th>Qty</th>
+            <th>Price</th>
+            <th>Total</th>
+            <th>Bill</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of filteredHistory">
+            <td>{{ item.entryDate | date:'dd MMM yyyy' }}</td>
+            <td><span class="occasion-badge">{{ item.occasion }}</span></td>
+            <td><strong>{{ item.itemName }}</strong><br><small>{{item.vendorName}}</small></td>
+            <td>{{ item.quantity }} {{ item.unit }}</td>
+            <td>₹{{ item.unitPrice }}</td>
+            <td class="text-bold">₹{{ item.totalPrice }}</td>
+            <td>
+                <div *ngIf="item.billFileName">
+                  <a [href]="getDownloadUrl(item.id)" 
+                     [download]="item.billFileName" 
+                     class="attachment-link" 
+                     title="Download Bill">
+                    <i class="fas fa-paperclip"></i>
+                  </a>
+                </div>
+                <span *ngIf="!item.billFileName" class="no-file">No Bill</span>
+              </td>
+            <td class="actions">
+              <button class="edit-btn" (click)="editEntry(item)"><i class="fas fa-pen"></i></button>
+              <button class="delete-btn" (click)="deleteEntry(item.id); $event.stopPropagation()" title="Delete Record">
+                <i class="fas fa-trash"></i>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="modal-overlay" *ngIf="showModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="header-info">
+          <i class="fas" [ngClass]="isEditMode ? 'fa-edit' : 'fa-plus-circle'"></i>
+          <h3>{{ isEditMode ? 'Edit Decoration Record' : 'New Decoration Entry' }}</h3>
+        </div>
+        <button class="close-x" (click)="closeModal()" aria-label="Close modal">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+  
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="form-group">
+            <label><i class="fas fa-calendar-day"></i> Date</label>
+            <input type="date" [(ngModel)]="currentEntry.entryDate" class="modern-input">
+          </div>
+          
+          <div class="form-group">
+            <label><i class="fas fa-star"></i> Occasion</label>
+            <input type="text" [(ngModel)]="currentEntry.occasion" placeholder="e.g. Sankranti" class="modern-input">
+          </div>
+          
+          <div class="form-group">
+            <label><i class="fas fa-leaf"></i> Item Name</label>
+            <input type="text" [(ngModel)]="currentEntry.itemName" placeholder="e.g. Jasmine Garland" class="modern-input">
+          </div>
+          
+          <div class="form-group">
+            <label><i class="fas fa-store"></i> Vendor Name</label>
+            <input type="text" [(ngModel)]="currentEntry.vendorName" placeholder="Vendor name" class="modern-input">
+          </div>
+          
+          <div class="form-group">
+            <label><i class="fas fa-sort-amount-up"></i> Quantity</label>
+            <input type="number" [(ngModel)]="currentEntry.quantity" class="modern-input" placeholder="e.g., 6">
+          </div>
+          
+          <div class="form-group">
+            <label><i class="fas fa-tags"></i> Unit Price</label>
+            <input type="number" [(ngModel)]="currentEntry.unitPrice" class="modern-input" placeholder="e.g., 150">
+          </div>
+          
+          <div class="total-preview" *ngIf="currentEntry.quantity > 0 || currentEntry.unitPrice > 0">
+            <strong>Estimated Total:</strong> ₹{{ (currentEntry.quantity || 0) * (currentEntry.unitPrice || 0) }}
+          </div>
+          
+          <div class="form-group full-width">
+            <label><i class="fas fa-file-upload"></i> Upload Bill</label>
+            <div class="custom-file-upload">
+              <input type="file" (change)="onFileSelected($event)" id="file-upload" hidden>
+              <label for="file-upload" class="file-label">
+                <i class="fas fa-cloud-upload-alt"></i> 
+                {{ selectedFile ? selectedFile.name : (currentEntry.billFileName || 'Choose PDF or Image') }}
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+  
+      <div class="modal-footer">
+        <button class="btn-cancel" (click)="closeModal()">Discard</button>
+        <button class="btn-save" (click)="saveEntry()">
+          <i class="fas fa-check-circle"></i> {{ isEditMode ? 'Update Changes' : 'Confirm & Save' }}
+        </button>
+      </div>
+    </div>
+  </div>

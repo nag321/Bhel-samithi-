@@ -1,0 +1,75 @@
+.bg-success-light { background-color: #e8f5e9; }
+.bg-danger-light { background-color: #ffebee; }
+
+.transition-all {
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 123, 255, 0.4) !important;
+}
+
+.card {
+  background: linear-gradient(to bottom right, #ffffff, #f8f9fa);
+}
+
+
+/* --- RESPONSIVE UTILITIES --- */
+
+/* 1. Handling Hover Effects on Touch Devices */
+@media (hover: hover) {
+    /* Only apply translate/shadow hover effects on devices with a mouse */
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0, 123, 255, 0.4) !important;
+    }
+  
+    .card:hover {
+      transform: scale(1.01);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+    }
+  }
+  
+  /* 2. Tablet & Mobile Adjustments (Under 991px) */
+  @media (max-width: 991px) {
+    .card {
+      /* Simplify gradient for mobile to improve rendering speed and battery */
+      background: #ffffff; 
+      border: 1px solid #e9ecef;
+      border-radius: 12px; /* Slightly tighter corners for smaller screens */
+    }
+  
+    /* Reduce transition speed on mobile for a snappier feel */
+    .transition-all {
+      transition: all 0.2s ease-out;
+    }
+  }
+  
+  /* 3. Mobile Specific (Under 767px) */
+  @media (max-width: 767px) {
+    /* Make light background alerts slightly more vivid on mobile screens */
+    .bg-success-light { 
+      background-color: #f1f8f1; 
+      border-left: 4px solid #4caf50; /* Add an accent border for clarity */
+    }
+    
+    .bg-danger-light { 
+      background-color: #fff5f5; 
+      border-left: 4px solid #f44336;
+    }
+  
+    /* Standardize card padding for mobile */
+    .card {
+      padding: 15px !important;
+      margin-bottom: 15px;
+    }
+  }
+  
+  /* 4. Accessibility: Reduced Motion */
+  @media (prefers-reduced-motion: reduce) {
+    .transition-all, .btn-primary:hover {
+      transition: none !important;
+      transform: none !important;
+    }
+  }

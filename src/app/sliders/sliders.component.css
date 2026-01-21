@@ -1,0 +1,228 @@
+/* Container & Viewport */
+.slider-container {
+  width: 100%;
+  padding: 20px 0;
+  background: #fff;
+}
+
+.viewport {
+  width: 95%; 
+  max-width: 1600px;
+  /* Responsive Height: 600px on desktop, smaller via media queries below */
+  height: 400px; 
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+  border-radius: 25px; 
+  box-shadow: 0 15px 45px rgba(0, 68, 204, 0.15);
+  background: #f8f9fa;
+}
+
+/* Horizontal Animation for the Track */
+.track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.slide {
+  min-width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* --- THE IMAGE FIX --- */
+.vertical-anim {
+  width: 100%;
+  height: 100%;      /* Changed from 200% to 100% to prevent cutting */
+  object-fit: cover;   /* Ensures image fills the area without stretching */
+  object-position: center; /* Keeps the center of the image visible */
+  display: block;
+  animation: slideUpFade 1.2s ease-out;
+}
+
+/* --- RESPONSIVE DESIGN (For Mobile & Tablets) --- */
+@media (max-width: 1024px) {
+  .viewport {
+    height: 450px; /* Tablet height */
+  }
+}
+
+@media (max-width: 768px) {
+  .viewport {
+    height: 300px; /* Mobile height */
+    width: 98%;
+    border-radius: 15px;
+  }
+  
+  .nav-arrow {
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+  }
+  
+  .left { left: 10px; }
+  .right { right: 10px; }
+}
+
+/* --- ANIMATION & NAV (Unchanged but cleaned) --- */
+@keyframes slideUpFade {
+  from {
+    transform: scale(1.05) translateY(10px);
+    opacity: 0.8;
+  }
+  to {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+.nav-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 55px;
+  height: 55px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid #ffb6c1; 
+  color: #0044cc; 
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+}
+
+.nav-arrow:hover {
+  background: #0044cc;
+  color: #ffffff;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.left { left: 30px; }
+.right { right: 30px; }
+
+.dots-nav {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 20;
+  background: rgba(255, 255, 255, 0.6);
+  padding: 8px 18px;
+  border-radius: 30px;
+  backdrop-filter: blur(10px);
+}
+
+.dots-nav span {
+  width: 10px;
+  height: 10px;
+  background: #ffb6c1;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.4s;
+}
+
+.dots-nav span.active {
+  background: #0044cc;
+  width: 30px; 
+  border-radius: 10px;
+}
+
+
+
+/* --- SLIDER RESPONSIVENESS --- */
+
+/* 1. Large Screen Optimization */
+@media (min-width: 1600px) {
+  .viewport {
+    height: 600px; /* Maximum impact for ultra-wide screens */
+  }
+}
+
+/* 2. Tablet View (Portrait & Landscape) */
+@media (max-width: 1024px) {
+  .viewport {
+    height: 450px;
+    width: 92%;
+  }
+
+  .nav-arrow {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+/* 3. Mobile Phone Standard (768px and below) */
+@media (max-width: 768px) {
+  .slider-container {
+    padding: 10px 0; /* Tighter padding for small screens */
+  }
+
+  .viewport {
+    height: 350px; /* Increased height for better mobile viewing */
+    width: 95%;
+    border-radius: 18px;
+  }
+
+  /* Adjust navigation arrows for thumb-reach */
+  .nav-arrow {
+    width: 42px;
+    height: 42px;
+    font-size: 14px;
+    background: rgba(255, 255, 255, 0.7); /* More transparent */
+  }
+
+  .left { left: 15px; }
+  .right { right: 15px; }
+
+  /* Dot navigation tweaks */
+  .dots-nav {
+    bottom: 15px;
+    padding: 6px 14px;
+    gap: 8px;
+  }
+  
+  .dots-nav span {
+    width: 8px;
+    height: 8px;
+  }
+}
+
+/* 4. Small Mobile Phones (Under 480px) */
+@media (max-width: 480px) {
+  .viewport {
+    height: 280px; /* Aspect ratio closer to 16:9 */
+    border-radius: 12px;
+  }
+
+  /* Hide arrows on very small screens to favor swiping */
+  /* Or make them smaller and move them lower */
+  .nav-arrow {
+    display: none; /* Recommended if you have touch/swipe JS enabled */
+  }
+
+  .dots-nav span.active {
+    width: 20px; /* Shorter active pill to fit more dots */
+  }
+}
+
+/* 5. Orientation Fix: Landscape on Mobile */
+@media (max-height: 450px) and (orientation: landscape) {
+  .viewport {
+    height: 85vh; /* Occupy most of the viewport height */
+  }
+  .slider-container {
+    padding: 5px 0;
+  }
+}

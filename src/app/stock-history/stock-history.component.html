@@ -1,0 +1,109 @@
+<div class="ledger-container">
+    <div class="ledger-header">
+      <div class="header-main">
+        <button routerLink="/admin/master" class="back-circle">
+          <span class="material-icons">arrow_back</span>
+        </button>
+        <div class="title-stack">
+          <h1>Stock Ledger</h1>
+          <span class="item-name">{{ itemName }}</span>
+          <code class="item-id">#{{ itemId }}</code>
+        </div>
+      </div>
+  
+      <div class="button-group">
+        <button (click)="loadHistory()" class="btn-secondary">
+          <span class="material-icons">sync</span> Refresh
+        </button>
+        <button (click)="exportToPDF()" class="btn-pdf">
+          <span class="material-icons">picture_as_pdf</span> PDF
+        </button>
+        <button (click)="exportToExcel()" class="btn-excel">
+          <span class="material-icons">description</span> Excel
+        </button>
+      </div>
+    </div>
+  
+    <div class="summary-grid">
+      <div class="summary-card">
+        <div class="card-icon blue"><span class="material-icons">receipt_long</span></div>
+        <div class="card-data">
+          <span class="label">Total Entries</span>
+          <span class="value">{{ totalTransactions }}</span>
+        </div>
+      </div>
+  
+      <div class="summary-card">
+        <div class="card-icon green"><span class="material-icons">inventory</span></div>
+        <div class="card-data">
+          <span class="label">Total Qty Added</span>
+          <span class="value">{{ totalQtyAdded | number:'1.0-2' }}</span>
+        </div>
+      </div>
+  
+      <div class="summary-card">
+        <div class="card-icon amber"><span class="material-icons">account_balance_wallet</span></div>
+        <div class="card-data">
+          <span class="label">Total Investment</span>
+          <span class="value">₹{{ totalInvestment | number:'1.2-2' }}</span>
+          <small class="text-muted">Avg: ₹{{ weightedAveragePrice | number:'1.2-2' }}</small>
+        </div>
+      </div>
+    </div>
+  
+    <div class="card shadow-sm">
+      <div class="table-responsive">
+        <table class="modern-table">
+          <thead>
+            <tr>
+              <th>Date & Time</th>
+              <th>Activity Type</th>
+              <th>Stock Change</th>
+              <th>Unit Price</th>
+              <th>Entry Value</th> </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let log of paginatedLogs">
+              <td class="text-muted">{{ log.timestamp | date:'MMM d, y • h:mm a' }}</td>
+              <td>
+                <span class="status-badge" [ngClass]="log.transactionType">
+                  {{ log.transactionType.replace('_', ' ') }}
+                </span>
+              </td>
+              <td class="weight-600" [class.text-success]="log.quantityChanged > 0">
+                {{ log.quantityChanged > 0 ? '+' : '' }}{{ log.quantityChanged }}
+              </td>
+              <td class="price-text">₹{{ log.priceAtTime | number:'1.2-2' }}</td>
+              <td class="text-muted">
+                ₹{{ (log.quantityChanged * log.priceAtTime) | number:'1.2-2' }}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+  
+      <div class="pagination-footer" *ngIf="historyLogs.length > itemsPerPage">
+        <p class="results-count">
+          Showing {{ (p-1)*itemsPerPage + 1 }} - 
+          {{ p*itemsPerPage > historyLogs.length ? historyLogs.length : p*itemsPerPage }} 
+          of {{ historyLogs.length }}
+        </p>
+        <div class="page-controls">
+          <button [disabled]="p === 1" (click)="setPage(p - 1)" class="page-btn">
+            <span class="material-icons">chevron_left</span>
+          </button>
+          
+          <button *ngFor="let n of [].constructor(totalPages); let i = index" 
+                  (click)="setPage(i + 1)" 
+                  [class.active]="p === i + 1"
+                  class="page-btn num">
+            {{ i + 1 }}
+          </button>
+  
+          <button [disabled]="p === totalPages" (click)="setPage(p + 1)" class="page-btn">
+            <span class="material-icons">chevron_right</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>

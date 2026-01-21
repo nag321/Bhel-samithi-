@@ -1,0 +1,118 @@
+<div class="admin-container">
+  <div class="page-header">
+    <h2><span class="material-icons">settings_suggest</span> Master Item Management</h2>
+    <p>Monitor your inventory and total stock value</p>
+  </div>
+
+  <div class="management-card">
+    <div class="card-title">{{ isEditMode ? 'Update Master Item' : 'Add New Master Item' }}</div>
+    <form (ngSubmit)="submitItem()" class="admin-form">
+      <div class="form-grid">
+        <div class="input-group">
+          <label>Item Name</label>
+          <input type="text" [(ngModel)]="newItem.itemName" name="name" required>
+        </div>
+        <div class="input-group">
+          <label>Category</label>
+          <select [(ngModel)]="newItem.category" name="cat">
+            <option value="PROVISION">Provision</option>
+            <option value="VEGETABLE">Vegetable</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label>Current Stock</label>
+          <input type="number" [(ngModel)]="newItem.currentStock" name="stock">
+        </div>
+        <div class="input-group">
+          <label>unit Price (₹)</label>
+          <input type="number" [(ngModel)]="newItem.defaultPrice" name="price">
+        </div>
+        <div class="form-actions">
+          <button type="submit" [class.btn-update]="isEditMode" class="btn-save">
+            {{ isEditMode ? 'Update Item' : 'Save Item' }}
+          </button>
+          <button type="button" (click)="resetForm()" class="btn-cancel">Cancel</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <div class="search-bar-container">
+    <div class="search-box">
+      <span class="material-icons search-icon">search</span>
+      <input type="text" [(ngModel)]="searchTerm" placeholder="Search items..." (input)="p = 1">
+      <button *ngIf="searchTerm" (click)="clearSearch()" class="clear-btn">
+        <span class="material-icons">close</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="table-card">
+    <table class="styled-table">
+      <thead>
+        <tr>
+          <th>Status</th>
+          <th>Item Name</th> 
+          <th>Current Stock</th>
+          <th>Avg. Price</th>
+          <th class="text-success">Total Stock Value</th> <th class="text-center">Active</th>
+          <th class="text-center">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of paginatedItems">
+          <td>
+            <span class="status-indicator" [class.status-online]="item.isActive"></span>
+            {{ item.isActive ? 'Active' : 'Inactive' }}
+          </td>
+          <td><strong>{{item.itemName}}</strong> <br> <small class="text-muted">{{item.category}}</small></td>
+          <td>{{item.currentStock}} {{item.defaultUnit}}</td>
+          <td>₹{{item.defaultPrice | number:'1.2-2'}}</td>
+          
+          <td class="value-cell">
+            <strong>₹{{ getItemStockValue(item) | number:'1.2-2' }}</strong>
+          </td>
+
+          <td class="text-center">
+            <label class="admin-switch">
+              <input type="checkbox" [(ngModel)]="item.isActive" (change)="toggleStatus(item)">
+              <span class="admin-slider round"></span>
+            </label>
+          </td>
+          <td class="text-center">
+            <div class="action-btns">
+              <button class="icon-btn history" [routerLink]="['/admin/stock-history', item.id, item.itemName]"><span class="material-icons">history</span></button>
+              <button class="icon-btn edit" (click)="editItem(item)"><span class="material-icons">edit</span></button>
+              <button class="icon-btn delete" (click)="deleteItem(item.id)"><span class="material-icons">delete_outline</span></button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+
+      <tfoot class="table-footer">
+        <tr>
+          <td colspan="2" class="text-right"><strong>WAREHOUSE TOTALS:</strong></td>
+          <td>
+            <strong>{{ items.length }} Items Listed</strong>
+          </td>
+          <td></td> <td class="grand-total-cell">
+            <span class="total-label">Grand Total Value</span><br>
+            <strong class="total-amount">₹{{ grandTotalValue | number:'1.2-2' }}</strong>
+          </td>
+          <td colspan="2"></td>
+        </tr>
+      </tfoot>
+
+
+    </table>
+
+    <div class="pagination-footer">
+      <span>Page {{p}} of {{totalPages}}</span>
+      <div class="pagination-controls">
+        <button [disabled]="p === 1" (click)="p = p - 1" class="nav-btn"><span class="material-icons">chevron_left</span></button>
+        <button class="active-page-num">{{p}}</button>
+        <button [disabled]="p === totalPages" (click)="p = p + 1" class="nav-btn"><span class="material-icons">chevron_right</span></button>
+      </div>
+    </div>
+  </div>
+</div>

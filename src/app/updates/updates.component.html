@@ -1,0 +1,50 @@
+<div class="drawer-overlay" [class.visible]="isOpen" (click)="toggleDrawer()"></div>
+
+<div class="updates-drawer" [class.open]="isOpen">
+  <div class="drawer-header">
+    <div class="header-title">
+      <span class="pulse-status" *ngIf="isNew"></span>
+      <h3>Latest Updates</h3>
+    </div>
+    <button class="close-btn" (click)="toggleDrawer()">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+
+  <div class="drawer-content">
+    <div *ngFor="let item of updates; let i = index" class="update-card" [class.featured]="i === 0">
+      
+      <div class="card-header-flex">
+        <div class="new-tag" *ngIf="i === 0 && isNew">New</div>
+        <span class="time-ago">{{ getTimeAgo(item.eventDate) }}</span>
+      </div>
+
+      <div class="card-banner" *ngIf="item.bannerUrl">
+        <img [src]="item.bannerUrl" alt="Event Poster">
+        <div class="image-overlay"></div>
+      </div>
+      
+      <div class="card-body">
+        <div class="category-tag">{{ item.session }}</div>
+        <h4>{{ item.title }}</h4>
+        <p>{{ item.description }}</p>
+        
+        <div class="update-meta">
+          <div class="meta-item">
+            <i class="fas fa-calendar-day"></i> 
+            {{ item.eventDate | date:'dd MMM' }}
+          </div>
+          <div class="meta-item">
+            <i class="fas fa-history"></i> 
+            {{ convertTo12Hour(item.startTime) }} - {{ convertTo12Hour(item.endTime) }}
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div *ngIf="updates.length === 0" class="empty-state">
+      <div class="empty-icon"><i class="fas fa-bell-slash"></i></div>
+      <p>Stay tuned! New updates will appear here.</p>
+    </div>
+  </div>
+</div>

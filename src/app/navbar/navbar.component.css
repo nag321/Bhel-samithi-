@@ -1,0 +1,241 @@
+/* --- Modern Navbar Fix --- */
+:root {
+  --primary-blue: #0044cc;
+}
+
+.navbar {
+  background-color: #ffffff;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+}
+
+.nav-container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo-img {
+  height: 55px;
+  width: auto;
+}
+
+.nav-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--primary-blue);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 25px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #444;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  position: relative;
+  padding: 5px 0;
+}
+
+.nav-links a:hover, .nav-links a.active {
+  color: var(--primary-blue);
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background-color: var(--primary-blue);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after { width: 100%; }
+
+.nav-bell-btn {
+  position: relative;
+  background: #f0f4ff;
+  border: none;
+  color: var(--primary-blue);
+  font-size: 1.4rem;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s;
+}
+
+.nav-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: #ff4444;
+  color: white;
+  font-size: 0.75rem;
+  min-width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid white;
+  font-weight: bold;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #444;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  position: relative;
+  padding: 5px 0;
+  cursor: pointer; /* Critical Fix: Shows the mouse hand */
+  display: inline-block;
+}
+
+.nav-links a.active-link {
+  color: var(--primary-blue);
+}
+
+.nav-links a.active-link::after {
+  width: 100%; /* Keeps underline visible on masked active page */
+}
+
+/* --- RESPONSIVE LOGIC --- */
+
+.menu-toggle {
+  display: none; /* Hidden on Desktop */
+}
+
+@media (max-width: 991px) {
+  .navbar { height: 70px; }
+
+  .menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f8f9fa;
+    border: none;
+    font-size: 1.3rem;
+    color: #444;
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    order: 3;
+  }
+
+  .nav-links {
+    position: fixed;
+    top: 70px;
+    left: -100%; 
+    width: 100%;
+    height: calc(100vh - 70px);
+    background: #ffffff;
+    flex-direction: column;
+    gap: 0;
+    transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 999;
+    box-shadow: 0 10px 15px rgba(0,0,0,0.05);
+  }
+
+  .nav-links.active { left: 0; }
+
+  .nav-links li { width: 100%; border-bottom: 1px solid #f1f5f9; }
+
+  .nav-links a {
+    display: block;
+    padding: 20px 30px;
+    font-size: 1.1rem;
+    width: 100%;
+  }
+
+  .nav-links a::after { display: none; }
+
+  .nav-right { gap: 15px; }
+}
+
+@media (max-width: 480px) {
+  .nav-title { font-size: 1.1rem; }
+  .logo-img { height: 35px; }
+  .nav-brand { gap: 8px; }
+}
+
+.logo-img {
+  width: 50px;
+  height: 50px;
+  /* Ensures the image stays centered and square within the 90x90 box */
+  object-fit: cover; 
+  /* Makes the logo perfectly round to match the modern rings */
+  border-radius: 50%;
+  /* Optional: Adds a soft glow to match your new animation style */
+  box-shadow: 0 0 15px rgba(255, 182, 193, 0.5); 
+  border: 2px solid #ffffff;
+}
+
+.logo-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* Ensures the container doesn't collapse */
+  width: 50px;
+  height: 50px;
+  margin: 0 auto;
+}
+
+
+@media (max-width: 991px) {
+  .nav-links {
+    /* ... existing properties ... */
+    pointer-events: none; /* Prevent clicks when hidden */
+    opacity: 0;
+  }
+
+  .nav-links.active {
+    left: 0;
+    pointer-events: auto; /* Re-enable clicks when open */
+    opacity: 1;
+  }
+
+  .nav-links a {
+    display: block;
+    padding: 20px 30px;
+    width: 100%;
+    cursor: pointer; /* Ensures touch/click feel on mobile */
+  }
+}

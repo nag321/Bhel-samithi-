@@ -1,0 +1,477 @@
+/* Container & Global Font */
+.history-container {
+    padding: 2.5rem;
+    background: #f8fafc;
+    min-height: 100vh;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+  
+  /* Page Header & Export Buttons */
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+  }
+  
+  .header-main h2 {
+    color: #0f172a;
+    font-weight: 800;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  
+  .header-main p { color: #64748b; margin-top: 4px; }
+  
+  .export-actions {
+    display: flex;
+    gap: 12px;
+  }
+  
+  .btn-export {
+    border: none;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    color: white;
+    transition: all 0.2s ease;
+  }
+  
+  .btn-export.pdf { background: #ef4444; box-shadow: 0 4px 10px rgba(239, 68, 68, 0.2); }
+  .btn-export.excel { background: #10b981; box-shadow: 0 4px 10px rgba(16, 185, 129, 0.2); }
+  .btn-export:hover { transform: translateY(-2px); opacity: 0.9; }
+  
+  /* FIX: Search Panel - Unified Alignment */
+  .search-panel {
+    background: white;
+    padding: 1.5rem 2rem;
+    border-radius: 16px;
+    margin-bottom: 2.5rem;
+    border: 1px solid #e2e8f0;
+  }
+  
+  .filter-grid {
+    display: flex;
+    align-items: flex-end; /* Perfectly aligns buttons with inputs */
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+  
+  .input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+    min-width: 200px;
+  }
+  
+  .input-group label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  
+  /* FIX: Forces all inputs and select to be the same height */
+  .input-group select, 
+  .input-group input {
+    height: 48px; 
+    padding: 0 12px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 14px;
+    color: #1e293b;
+    background-color: #ffffff;
+    transition: all 0.2s ease;
+    width: 100%;
+  }
+  
+  .input-group select:focus, 
+  .input-group input:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+  }
+  
+  /* FIX: Search/Reset Button Group */
+  .action-buttons {
+    display: flex;
+    gap: 10px;
+    height: 48px; /* Matches input height perfectly */
+  }
+  
+  .btn-search {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 0 25px;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+    height: 100%;
+  }
+  
+  .btn-reset {
+    background: #f1f5f9;
+    color: #475569;
+    border: 1.5px solid #e2e8f0;
+    padding: 0 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    height: 100%;
+  }
+  
+  .btn-search:hover { background: #1d4ed8; }
+  
+  /* --- Stats Grid --- */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+  
+  .stat-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 16px;
+    border-left: 6px solid #e2e8f0;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+  }
+  
+  .stat-card.total { border-left-color: #2563eb; }
+  .stat-card.kitchen { border-left-color: #f59e0b; }
+  .stat-card.veg { border-left-color: #10b981; }
+  
+  .stat-card label { color: #64748b; font-size: 12px; font-weight: 600; text-transform: uppercase; }
+  .stat-card h3 { margin: 8px 0 0; font-size: 1.8rem; color: #0f172a; }
+  
+  /* --- Layout Split --- */
+  .main-content-split {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 2rem;
+  }
+  
+  @media (max-width: 1100px) {
+    .main-content-split { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: 1fr; }
+  }
+  
+  .chart-card, .table-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+  }
+  
+  /* --- Loader Styling --- */
+  .loader-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 5rem;
+    background: white;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+  }
+  
+  .spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid #f1f5f9;
+    border-top: 5px solid #2563eb;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 15px;
+  }
+  
+  @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+  
+  /* Empty State */
+  .empty-state {
+    text-align: center;
+    padding: 5rem;
+    background: white;
+    border-radius: 16px;
+    color: #94a3b8;
+    border: 2px dashed #e2e8f0;
+  }
+
+
+
+  /* ... [Keep all your existing CSS above this] ... */
+
+/* FIX: Table Card & Header Alignment */
+.table-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+  }
+  
+  /* Ensures the Title and Delete Range button are on the same line */
+  .card-header.split {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #f1f5f9;
+  }
+  
+  .card-header h4 {
+    margin: 0;
+    color: #1e293b;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+  
+  /* FIX: Modern Delete Range Button */
+  .btn-bulk-delete {
+    background: #fff;
+    color: #dc2626;
+    border: 1.5px solid #fee2e2;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  
+  .btn-bulk-delete:hover {
+    background: #fef2f2;
+    border-color: #f87171;
+    transform: translateY(-1px);
+  }
+  
+  /* FIX: Professional Table Layout */
+  .table-responsive {
+    max-height: 450px;
+    overflow-y: auto;
+    margin-top: 0.5rem;
+  }
+  
+  .modern-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  
+  .modern-table th {
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 12px 15px;
+    text-align: left;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  
+  .modern-table td {
+    padding: 14px 15px;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 14px;
+    color: #334155;
+    vertical-align: middle;
+  }
+  
+  .modern-table tbody tr:hover {
+    background-color: #f8fafc;
+  }
+  
+  /* Category Badges */
+  .type-badge {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    background: #dcfce7; /* Default green for veg */
+    color: #166534;
+  }
+  
+  .type-badge.kitchen {
+    background: #fef3c7; /* Yellow for kitchen/provisions */
+    color: #92400e;
+  }
+  
+  /* FIX: Redesigned Row Delete Action */
+  .del-btn {
+    background: #fee2e2;
+    color: #ef4444;
+    border: none;
+    padding: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+  
+  .del-btn:hover {
+    background: #ef4444;
+    color: white;
+  }
+  
+  .price-col {
+    font-weight: 600;
+    color: #0f172a;
+  }
+  
+  .text-center {
+    text-align: center;
+  }
+
+
+  /* --- HISTORY DASHBOARD RESPONSIVENESS --- */
+
+/* 1. Tablet & Large Screens (Under 1100px) */
+@media (max-width: 1100px) {
+  .main-content-split {
+    grid-template-columns: 1fr; /* Stack Chart and Table vertically */
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(3, 1fr); /* Keep 3 columns on tablet */
+  }
+}
+
+/* 2. Medium Devices (Under 991px) */
+@media (max-width: 991px) {
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+
+  .export-actions {
+    width: 100%;
+  }
+
+  .btn-export {
+    flex: 1; /* Export buttons grow to fill width */
+    justify-content: center;
+  }
+
+  .filter-grid {
+    gap: 1rem;
+  }
+}
+
+/* 3. Small Devices & Phones (Under 768px) */
+@media (max-width: 768px) {
+  .history-container {
+    padding: 1.25rem;
+  }
+
+  /* Filters Stacking */
+  .input-group {
+    min-width: 100%; /* Each filter takes full line */
+  }
+
+  .action-buttons {
+    width: 100%;
+  }
+
+  .btn-search {
+    flex: 1;
+    justify-content: center;
+  }
+
+  /* Stats Stacking */
+  .stats-grid {
+    grid-template-columns: 1fr; /* Stack stat cards */
+    gap: 1rem;
+  }
+
+  /* Table Adjustments */
+  .card-header.split {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .btn-bulk-delete {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Data Table Transformation */
+  .modern-table thead {
+    display: none; /* Hide headers on mobile */
+  }
+
+  .modern-table, .modern-table tbody, .modern-table tr, .modern-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .modern-table tr {
+    margin-bottom: 1rem;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 8px;
+  }
+
+  .modern-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 8px;
+    border-bottom: 1px solid #f1f5f9;
+    text-align: right;
+  }
+
+  /* Label injection for mobile table */
+  .modern-table td::before {
+    content: attr(data-label);
+    font-weight: 700;
+    color: #64748b;
+    font-size: 11px;
+    text-transform: uppercase;
+  }
+
+  .modern-table td:last-child {
+    border-bottom: none;
+    justify-content: center;
+    background: #f8fafc;
+    margin-top: 5px;
+    border-radius: 0 0 8px 8px;
+  }
+}
+
+/* 4. Extra Small Phones (Under 480px) */
+@media (max-width: 480px) {
+  .header-main h2 {
+    font-size: 1.4rem;
+  }
+
+  .stat-card h3 {
+    font-size: 1.5rem;
+  }
+
+  .loader-box, .empty-state {
+    padding: 3rem 1rem;
+  }
+}

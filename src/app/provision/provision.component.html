@@ -1,0 +1,217 @@
+<div class="portal-container" [ngClass]="entryMode === 'PURCHASE' ? 'purchase-theme' : 'usage-theme'">
+  
+  <header class="portal-header">
+    <div class="header-content">
+      <div class="header-text">
+        <h1>Inventory Dashboard</h1>
+        <p>BHEL Samithi Management • {{ entryDate | date:'fullDate' }}</p>
+      </div>
+      <div class="toggle-group">
+        <button [class.active]="entryMode === 'PURCHASE'" (click)="entryMode = 'PURCHASE'; calculateActiveTotal()">
+          <span class="material-icons">shopping_cart</span> Purchase
+        </button>
+        <button [class.active]="entryMode === 'CONSUMPTION'" (click)="entryMode = 'CONSUMPTION'; calculateActiveTotal()">
+          <span class="material-icons">inventory_2</span> Usage
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="top-dashboard-grid">
+    <div class="stats-box">
+      <div class="stat-card blue">
+        <span class="material-icons">payments</span>
+        <div class="stat-vals">
+          <small>Monthly Spend</small>
+          <h3>₹{{ currentSummary.totalSpent | number:'1.0-0' }}</h3>
+        </div>
+      </div>
+      <div class="stat-card orange">
+        <span class="material-icons">history</span>
+        <div class="stat-vals">
+          <small>Usage Logs</small>
+          <h3>{{ currentSummary.consumptionRecords }} Entries</h3>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-header">
+        <span class="material-icons">trending_up</span>
+        <span>Spending Analytics</span>
+      </div>
+      <div class="canvas-wrapper">
+        <canvas #spendingChart></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="main-inventory-grid">
+    <div class="card-table-wrapper">
+      <div class="table-header kitchen-bar">
+        <h3><span class="material-icons">kitchen</span> Kitchen Provisions</h3>
+        <input type="text" [(ngModel)]="kitchenSearchTerm" placeholder="Search...">
+      </div>
+      <div class="table-scroll">
+        <table class="portal-table">
+          <thead>
+            <tr>
+              <th width="80">
+                <button class="toggle-all-btn" [class.on]="allKitchenSelected" (click)="allKitchenSelected = !allKitchenSelected; toggleAllKitchen()">
+                  {{ allKitchenSelected ? 'All On' : 'All Off' }}
+                </button>
+              </th>
+              <th>Item Details</th>
+              <th>Quantity</th>
+              <th width="140">Subtotal & Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of filteredKitchen" 
+                [class.disabled-row]="!item.enabled" 
+                [class.selected-row]="item.enabled"
+                [class.editing-row]="item.isEditing">
+              <td>
+                <label class="switch">
+                  <input type="checkbox" [(ngModel)]="item.enabled" (change)="calculateActiveTotal()">
+                  <span class="slider round"></span>
+                </label>
+              </td>
+              <td>
+                <div class="item-info">
+                  <span class="name">
+                    {{item.itemName}}
+                    <span *ngIf="item.isEditing" class="edit-badge">EDITING</span>
+                  </span>
+                  <div class="stock-meta">
+                    <span class="stock" [class.low]="item.availableStock < 4">
+                      Stock: {{item.availableStock}}kg
+                      <span *ngIf="item.availableStock < 4" class="low-label">! LOW</span>
+                    </span>
+                    <span class="avg-price">Avg: ₹{{item.price | number:'1.2-2'}}</span>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <div class="stepper">
+                  <button (click)="updateQty(item, -1)">-</button>
+                  <input type="number" [(ngModel)]="item.quantity" (input)="calculateActiveTotal()">
+                  <button (click)="updateQty(item, 1)">+</button>
+                </div>
+              </td>
+              <td class="price-cell">
+                <div class="subtotal-container">
+                  <div class="row-actions">
+                    <span class="calc-val">₹{{ getRowSubtotal(item) | number:'1.0-0' }}</span>
+                    <button class="icon-btn edit-mode-btn" (click)="enableEditMode(item)" title="Edit Last Entry">
+                      <span class="material-icons">edit_note</span>
+                    </button>
+                  </div>
+                  <input *ngIf="entryMode === 'PURCHASE' && item.enabled" 
+                         type="number" class="mini-price-input" 
+                         [(ngModel)]="item.price" (input)="calculateActiveTotal()"
+                         placeholder="Rate">
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card-table-wrapper">
+      <div class="table-header veggie-bar">
+        <h3><span class="material-icons">eco</span> Fresh Vegetables</h3>
+        <input type="text" [(ngModel)]="vegSearchTerm" placeholder="Search...">
+      </div>
+      <div class="table-scroll">
+        <table class="portal-table">
+          <thead>
+            <tr>
+              <th width="80">
+                <button class="toggle-all-btn" [class.on]="allVegSelected" (click)="allVegSelected = !allVegSelected; toggleAllVeg()">
+                  {{ allVegSelected ? 'All On' : 'All Off' }}
+                </button>
+              </th>
+              <th>Item Details</th>
+              <th>Quantity</th>
+              <th width="140">Subtotal & Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of filteredVeg" 
+                [class.disabled-row]="!item.enabled" 
+                [class.selected-row]="item.enabled"
+                [class.editing-row]="item.isEditing">
+              <td>
+                <label class="switch">
+                  <input type="checkbox" [(ngModel)]="item.enabled" (change)="calculateActiveTotal()">
+                  <span class="slider round"></span>
+                </label>
+              </td>
+              <td>
+                <div class="item-info">
+                  <span class="name">
+                    {{item.itemName}}
+                    <span *ngIf="item.isEditing" class="edit-badge">EDITING</span>
+                  </span>
+                  <div class="stock-meta">
+                    <span class="stock" [class.low]="item.availableStock < 1">
+                      Stock: {{item.availableStock}}kg
+                      <span *ngIf="item.availableStock < 1" class="low-label">! LOW</span>
+                    </span>
+                    <span class="avg-price">Avg: ₹{{item.price | number:'1.2-2'}}</span>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <div class="stepper">
+                  <button (click)="updateQty(item, -1)">-</button>
+                  <input type="number" [(ngModel)]="item.quantity" (input)="calculateActiveTotal()">
+                  <button (click)="updateQty(item, 1)">+</button>
+                </div>
+              </td>
+              <td class="price-cell">
+                <div class="subtotal-container">
+                  <div class="row-actions">
+                    <span class="calc-val">₹{{ getRowSubtotal(item) | number:'1.0-0' }}</span>
+                    <button class="icon-btn edit-mode-btn" (click)="enableEditMode(item)" title="Edit Last Entry">
+                      <span class="material-icons">edit_note</span>
+                    </button>
+                  </div>
+                  <input *ngIf="entryMode === 'PURCHASE' && item.enabled" 
+                         type="number" class="mini-price-input" 
+                         [(ngModel)]="item.price" (input)="calculateActiveTotal()"
+                         placeholder="Rate">
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <footer class="floating-action-bar" [class.purchase-footer]="entryMode === 'PURCHASE'">
+    <div class="footer-inputs">
+      <div class="f-field"><label>Date</label><input type="date" [(ngModel)]="entryDate"></div>
+      <div class="f-field">
+        <label>Program</label>
+        <select [(ngModel)]="selectedProgram">
+          <option value="" disabled>Select...</option>
+          <option *ngFor="let p of programList" [value]="p.programName">{{p.programName}}</option>
+        </select>
+      </div>
+    </div>
+    <div class="footer-actions">
+      <div class="total-summary">
+        <small>{{ entryMode === 'PURCHASE' ? 'New Purchase Value' : 'Stock Consumption Value' }}</small>
+        <h2>₹{{ totalActivePrice | number:'1.2-2' }}</h2>
+      </div>
+      <button class="confirm-btn" (click)="submitAllProvisions()" [disabled]="totalActivePrice === 0 || !selectedProgram">
+        <span class="material-icons">check_circle</span> 
+        {{ entryMode === 'PURCHASE' ? 'Complete Purchase' : 'Confirm Consumption' }}
+      </button>
+    </div>
+  </footer>
+</div>

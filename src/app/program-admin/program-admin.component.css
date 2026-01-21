@@ -1,0 +1,365 @@
+/* Container & Layout */
+.admin-container {
+    padding: 1.5rem;
+    background-color: #f8fafc;
+    min-height: 100vh;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+  
+  .page-header {
+    margin-bottom: 2rem;
+    border-left: 4px solid #2563eb;
+    padding-left: 1rem;
+  }
+  
+  .page-header h2 {
+    font-size: 1.5rem;
+    color: #1e293b;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+  }
+  
+  /* Responsive Form Card */
+  .management-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    margin-bottom: 2rem;
+  }
+  
+  .card-title {
+    font-weight: 700;
+    font-size: 1rem;
+    color: #475569;
+    margin-bottom: 1.25rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  
+  .form-grid {
+    display: flex;
+    flex-wrap: wrap; /* Allows wrapping on mobile */
+    gap: 1rem;
+    align-items: flex-end;
+  }
+  
+  .input-group {
+    flex: 1 1 250px; /* Grows but stays at least 250px */
+  }
+  
+  .input-group label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #64748b;
+    margin-bottom: 6px;
+  }
+  
+  .input-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 8px;
+    transition: border-color 0.2s;
+    box-sizing: border-box;
+  }
+  
+  .input-group input:focus {
+    border-color: #2563eb;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  }
+  
+  .btn-save {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.2s;
+    height: 48px;
+  }
+  
+  .btn-save:hover { background: #1d4ed8; }
+  
+  /* Responsive Table */
+  .table-card {
+    background: white;
+    border-radius: 12px;
+    overflow-x: auto; /* Horizontal scroll on small screens */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  }
+  
+  .styled-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+  }
+  
+  .styled-table th {
+    background: #f1f5f9;
+    text-align: left;
+    padding: 12px 16px;
+    color: #475569;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+  
+  .styled-table td {
+    padding: 16px;
+    border-bottom: 1px solid #f1f5f9;
+    color: #334155;
+    vertical-align: middle;
+  }
+  
+  /* Status Indicators */
+  .status-indicator {
+    height: 10px;
+    width: 10px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 8px;
+    background-color: #cbd5e1;
+  }
+  
+  .status-online {
+    background-color: #10b981;
+    box-shadow: 0 0 8px rgba(16, 185, 129, 0.4);
+  }
+  
+  .row-inactive {
+    background-color: #fcfcfc;
+    color: #94a3b8 !important;
+  }
+  
+  .row-inactive strong { color: #94a3b8; }
+  
+  /* The Modern Toggle Switch */
+  .admin-switch {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 22px;
+  }
+  
+  .admin-switch input { opacity: 0; width: 0; height: 0; }
+  
+  .admin-slider {
+    position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
+    background-color: #cbd5e1; transition: .4s; border-radius: 34px;
+  }
+  
+  .admin-slider:before {
+    position: absolute; content: ""; height: 16px; width: 16px; left: 3px; bottom: 3px;
+    background-color: white; transition: .4s; border-radius: 50%;
+  }
+  
+  input:checked + .admin-slider { background-color: #2563eb; }
+  input:checked + .admin-slider:before { transform: translateX(22px); }
+  
+  /* Responsive Media Queries */
+  @media (max-width: 768px) {
+    .admin-container { padding: 1rem; }
+    .form-grid { flex-direction: column; align-items: stretch; }
+    .btn-save { width: 100%; justify-content: center; }
+    .page-header h2 { font-size: 1.25rem; }
+  }
+
+
+  /* Action Button Containers */
+.action-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+  }
+  
+  .icon-btn {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 8px;
+    display: flex;
+    transition: all 0.2s ease;
+  }
+  
+  .icon-btn.edit { color: #1a73e8; background: #e8f0fe; }
+  .icon-btn.edit:hover { background: #d2e3fc; transform: scale(1.1); }
+  
+  .icon-btn.delete { color: #d93025; background: #fce8e6; }
+  .icon-btn.delete:hover { background: #fad2cf; transform: scale(1.1); }
+  
+  /* Form Actions */
+  .form-actions {
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+  }
+  
+  .btn-update { background-color: #f2994a !important; }
+  .btn-cancel {
+    background: #ebebeb;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  
+  /* Pagination Styling */
+  .pagination-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 25px;
+    background: #fafafa;
+    border-top: 1px solid #eee;
+  }
+  
+  .page-info { font-size: 0.9rem; color: #777; font-weight: 500; }
+  
+  .pagination-controls { display: flex; gap: 8px; }
+  
+  .pagination-controls button {
+    width: 38px;
+    height: 38px;
+    border: 1px solid #ddd;
+    background: white;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+  }
+  
+  .pagination-controls button.active {
+    background: #1a73e8;
+    color: white;
+    border-color: #1a73e8;
+    box-shadow: 0 4px 8px rgba(26, 115, 232, 0.3);
+  }
+  
+  .pagination-controls button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+  
+  .pagination-controls button:hover:not(:disabled):not(.active) {
+    background: #f0f0f0;
+  }
+
+  /* --- ADVANCED RESPONSIVENESS --- */
+
+/* 1. Medium Screens (Tablets / Small Laptops) */
+@media (max-width: 1024px) {
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Two columns instead of flex-wrap */
+  }
+
+  .form-actions {
+    grid-column: span 2; /* Buttons take full width below inputs */
+    justify-content: flex-end;
+  }
+}
+
+/* 2. Mobile View: Table to Card Transformation (Under 768px) */
+@media (max-width: 768px) {
+  /* Header adjustments */
+  .page-header {
+    margin-bottom: 1.5rem;
+  }
+
+  /* Form stacking */
+  .form-grid {
+    grid-template-columns: 1fr; /* Full width inputs */
+  }
+
+  .form-actions {
+    grid-column: span 1;
+    flex-direction: column-reverse; /* Put primary button on top */
+  }
+
+  .btn-save, .btn-update, .btn-cancel {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* --- DATA TABLE TO CARDS --- */
+  /* This prevents the horizontal scroll by turning rows into cards */
+  .styled-table thead {
+    display: none; /* Hide table headers */
+  }
+
+  .styled-table, .styled-table tbody, .styled-table tr, .styled-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .styled-table tr {
+    margin-bottom: 1.5rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 10px;
+    background: #fff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+  }
+
+  .styled-table td {
+    display: flex;
+    justify-content: space-between; /* Label left, Data right */
+    align-items: center;
+    text-align: right;
+    padding: 12px 8px;
+    border-bottom: 1px solid #f1f5f9;
+  }
+
+  /* Use :before to insert labels (Must add data-label to your HTML) */
+  .styled-table td::before {
+    content: attr(data-label);
+    font-weight: 700;
+    color: #64748b;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    text-align: left;
+  }
+
+  .styled-table td:last-child {
+    border-bottom: none;
+    justify-content: center; /* Center Edit/Delete buttons */
+    background: #f8fafc;
+    margin-top: 5px;
+    border-radius: 0 0 8px 8px;
+  }
+
+  /* Pagination stacking */
+  .pagination-container {
+    flex-direction: column;
+    gap: 15px;
+    padding: 20px;
+  }
+}
+
+/* 3. Small Mobile Phones (Under 480px) */
+@media (max-width: 480px) {
+  .pagination-controls button {
+    width: 32px;
+    height: 32px; /* Smaller buttons to fit more on one line */
+  }
+
+  .card-title {
+    font-size: 0.8rem;
+  }
+
+  .admin-switch {
+    transform: scale(0.9); /* Slightly smaller toggle */
+  }
+}

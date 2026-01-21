@@ -1,0 +1,26 @@
+<div class="slider-container">
+    <div class="viewport">
+      
+        <div class="track" [style.transform]="'translateX(' + -(currentIndex * 100) + '%)'">
+            <div class="slide" *ngFor="let path of images; let i = index">
+              <img [src]="path" 
+                   class="vertical-anim" 
+                   [alt]="'Banner ' + i">
+            </div>
+          </div>
+  
+      <button class="nav-arrow left" (click)="prevSlide()" aria-label="Previous">
+        <span>&#10094;</span>
+      </button>
+      <button class="nav-arrow right" (click)="nextSlide()" aria-label="Next">
+        <span>&#10095;</span>
+      </button>
+  
+      <div class="dots-nav">
+        <span *ngFor="let dot of [0, 1, 2, 3]; let i = index" 
+              [class.active]="i === currentIndex"
+              (click)="goToSlide(i)">
+        </span>
+      </div>
+    </div>
+  </div>

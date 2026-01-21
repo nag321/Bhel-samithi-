@@ -1,0 +1,452 @@
+:root {
+    --primary-color: #4f46e5;
+    --primary-light: #818cf8;
+    --text-dark: #1f2937;
+    --text-light: #6b7280;
+    --bg-white: #ffffff;
+    /* New gradient colors */
+    --gradient-start: #eef2ff;
+    --gradient-end: #e0e7ff;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* Added a beautiful soft gradient background */
+    background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Added a section wrapper for extra padding on small screens */
+.contact-section {
+    width: 100%;
+    padding: 40px 0;
+    display: flex;
+    justify-content: center;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+}
+
+.contact-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    background: var(--bg-white);
+    border-radius: 20px;
+    overflow: hidden;
+    /* Enhanced shadow for depth against the new background */
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+}
+
+/* Contact Info Styling */
+.contact-info {
+    flex: 1 1 400px;
+    padding: 60px;
+    background: var(--bg-white);
+}
+
+.contact-info h2 {
+    font-size: 2.5rem;
+    color: var(--text-dark);
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.contact-info p {
+    color: var(--text-light);
+    margin-bottom: 40px;
+    line-height: 1.6;
+}
+
+.info-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 30px;
+}
+
+.info-item i {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    background: #f3f4ff; /* Light indigo tint */
+    padding: 15px;
+    border-radius: 12px;
+    margin-right: 20px;
+    transition: transform 0.3s ease;
+}
+
+.info-item:hover i {
+    transform: scale(1.1);
+}
+
+.info-item h4 {
+    margin: 0 0 5px 0;
+    color: var(--text-dark);
+    font-size: 1.1rem;
+}
+
+.info-item p {
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+/* Social Icons */
+.social-links {
+    margin-top: 40px;
+    display: flex;
+    gap: 15px;
+}
+
+.social-links a {
+    text-decoration: none;
+    color: var(--text-light);
+    font-size: 1.2rem;
+    width: 45px;
+    height: 45px;
+    background: #f9fafb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.social-links a:hover {
+    color: white;
+    background: var(--primary-color);
+    transform: translateY(-3px);
+}
+
+/* Map Styling */
+.contact-map {
+    flex: 1 1 400px;
+    min-height: 450px;
+    background: #e5e7eb;
+}
+
+.contact-map iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    /* Makes the map look more integrated with the UI */
+    filter: contrast(1.1) brightness(0.9);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .contact-info {
+        padding: 40px 25px;
+    }
+    .contact-map {
+        min-height: 350px;
+    }
+    .contact-info h2 {
+        font-size: 2rem;
+    }
+}
+
+
+
+/* Carousel Container */
+.carousel-section {
+    width: 100%;
+    height: 70vh; /* Takes 70% of the screen height */
+    overflow: hidden;
+    position: relative;
+    background: #000;
+}
+
+.carousel-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.video-wrapper {
+    width: 100%;
+    height: 100%;
+}
+
+.video-slide {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+/* The actual Video styling */
+.bg-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensures video fills the space without stretching */
+}
+
+/* Dark Overlay for Text Readability */
+.video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.7));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+}
+
+.overlay-text h1 {
+    font-size: 3.5rem;
+    margin: 10px 0;
+    font-weight: 700;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+}
+
+.category-tag {
+    background: var(--spiritual-gold, #f59e0b);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Controls */
+.carousel-controls {
+    position: absolute;
+    top: 50%;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 30px;
+    transform: translateY(-50%);
+}
+
+.control-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    backdrop-filter: blur(5px);
+    transition: 0.3s;
+}
+
+.control-btn:hover {
+    background: var(--spiritual-gold, #f59e0b);
+}
+
+.carousel-dots {
+    position: absolute;
+    bottom: 30px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    background: rgba(255,255,255,0.5);
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.dot.active {
+    background: white;
+    width: 30px;
+    border-radius: 10px;
+}
+
+/* Explore Button */
+.explore-btn {
+    margin-top: 20px;
+    padding: 12px 30px;
+    border: 2px solid white;
+    background: transparent;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.explore-btn:hover {
+    background: white;
+    color: #000;
+}
+
+@media (max-width: 768px) {
+    .overlay-text h1 { font-size: 2rem; }
+    .carousel-section { height: 50vh; }
+}
+
+
+
+/* --- RESPONSIVE MEDIA QUERIES --- */
+
+/* 1. Large Desktops (1400px+) */
+@media (min-width: 1400px) {
+    .container { max-width: 1200px; }
+    .overlay-text h1 { font-size: 4.5rem; } /* Extra impact on big screens */
+}
+
+/* 2. Tablets & Laptops (992px - 1200px) */
+@media (max-width: 1199px) {
+    .contact-info { padding: 40px; }
+    .overlay-text h1 { font-size: 3rem; }
+}
+
+/* 3. Portrait Tablets (768px - 991px) */
+@media (max-width: 991px) {
+    .contact-wrapper {
+        flex-direction: column; /* Stack Info and Map */
+    }
+
+    .contact-info, .contact-map {
+        flex: 1 1 100%;
+        min-height: auto;
+    }
+
+    .contact-map {
+        height: 400px; /* Explicit height for map when stacked */
+    }
+
+    .carousel-section {
+        height: 60vh;
+    }
+}
+
+/* 4. Large Mobile Phones (576px - 767px) */
+@media (max-width: 767px) {
+    .contact-section {
+        padding: 20px 0;
+    }
+
+    .contact-info h2 {
+        font-size: 1.8rem;
+        text-align: center;
+    }
+
+    .info-item {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .info-item i {
+        margin-right: 0;
+        margin-bottom: 15px;
+    }
+
+    .social-links {
+        justify-content: center;
+    }
+
+    /* Carousel Adjustments */
+    .carousel-section {
+        height: 50vh;
+    }
+
+    .overlay-text h1 {
+        font-size: 1.75rem;
+        padding: 0 15px;
+    }
+
+    .category-tag {
+        font-size: 0.75rem;
+    }
+
+    .carousel-controls {
+        padding: 0 10px;
+    }
+
+    .control-btn {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+/* 5. Small Mobile Phones (Under 575px) */
+@media (max-width: 575px) {
+    .contact-info {
+        padding: 30px 20px;
+    }
+
+    .contact-info p {
+        margin-bottom: 25px;
+        font-size: 0.9rem;
+    }
+
+    .contact-map {
+        height: 300px;
+    }
+
+    .explore-btn {
+        padding: 10px 20px;
+        font-size: 0.85rem;
+    }
+
+    .dot.active {
+        width: 20px; /* Slightly smaller dots */
+    }
+}
+
+.contact-wrapper {
+    display: flex;
+    gap: 40px;
+    align-items: stretch;
+    flex-wrap: wrap; /* Helps on mobile */
+}
+
+.contact-info, .contact-map {
+    flex: 1;
+    min-width: 300px; /* Ensures they don't get too small */
+}
+
+.contact-map {
+    height: 450px; /* Define a fixed height for the map container */
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.contact-map iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+
+
+.contact-wrapper {
+    display: flex;
+    gap: 40px;
+    align-items: stretch;
+    flex-wrap: wrap; /* Helps on mobile */
+}
+
+.contact-info, .contact-map {
+    flex: 1;
+    min-width: 300px; /* Ensures they don't get too small */
+}
+
+.contact-map {
+    height: 450px; /* Define a fixed height for the map container */
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.contact-map iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}

@@ -1,0 +1,44 @@
+<div class="container mt-4">
+    <div class="card border-0 shadow-lg">
+      <div class="card-header bg-primary text-white">
+        <h4 class="mb-0">Create Department Admin</h4>
+      </div>
+      <div class="card-body">
+        <form (ngSubmit)="onSubmit()" #f="ngForm">
+          <div class="mb-3">
+            <label>Username</label>
+            <input type="text" class="form-control" name="username" [(ngModel)]="form.username" required>
+          </div>
+          
+          <div class="mb-3">
+            <label>Email</label>
+            <input type="email" class="form-control" name="email" [(ngModel)]="form.email" required>
+          </div>
+  
+          <div class="mb-3">
+            <label>Temporary Password</label>
+            <input type="password" class="form-control" name="password" [(ngModel)]="form.password" required>
+          </div>
+  
+          <div class="mb-3">
+            <label>Select Department</label>
+            <select class="form-select" name="department" [(ngModel)]="form.department" required>
+              <option value="" disabled>-- Select Department --</option>
+              <option value="BREAKFAST">Breakfast Management</option>
+              <option value="PROVISION">Provision Management</option>
+              <option value="TEMPLE_UPDATE">Temple Update Management</option>
+              <option value="DECORATION">Decoration Management</option>
+            </select>
+          </div>
+  
+          <button type="submit" class="btn btn-success w-100" [disabled]="f.invalid">
+            Register Department Head
+          </button>
+        </form>
+  
+        <div *ngIf="message" class="alert mt-3" [ngClass]="isError ? 'alert-danger' : 'alert-success'">
+          {{ message }}
+        </div>
+      </div>
+    </div>
+  </div>
