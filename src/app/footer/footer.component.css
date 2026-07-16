@@ -1,111 +1,157 @@
-/* Base Footer Style */
+/* ==========================================================================
+   PREMIUM CORPORATE FOOTER SYSTEM
+   ========================================================================== */
 .modern-footer {
-    /* Beautiful Gradient background */
-    background: linear-gradient(135deg, #1a1a1a 0%, #3d0101 100%);
-    color: #ffffff;
-    padding: 60px 0 20px 0;
-    /* Applying Arial Sans-Serif as requested */
-    font-family: Arial, Helvetica, sans-serif;
-  }
-  
-  .footer-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 20px;
-  }
-  
-  /* Responsive Grid */
-  .footer-content {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 40px;
-  }
-  
-  .footer-section {
-    flex: 1;
-    min-width: 280px;
-  }
-  
-  .samithi-title {
-    font-size: 1.5rem;
-    font-weight: bold;
-    margin-bottom: 10px;
-    color: #ff4d4d; /* Highlighting title with a red tone */
-  }
-  
-  .location-text {
-    font-size: 1rem;
-    color: #cccccc;
-    line-height: 1.5;
-  }
-  
-  /* Social Icons */
-  .social-wrapper {
-    display: flex;
-    gap: 15px;
-    margin-top: 20px;
-  }
-  
-  .social-icon {
-    width: 40px;
-    height: 40px;
-    background: rgba(255, 255, 255, 0.1);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    color: white;
-    text-decoration: none;
-    transition: all 0.3s ease;
-  }
-  
-  .social-icon:hover {
-    background: #d32f2f;
-    transform: translateY(-5px);
-  }
-  
-  /* Contact Styling */
-  .contact-info h4 {
-    font-size: 1.2rem;
-    margin-bottom: 20px;
-    border-bottom: 2px solid #d32f2f;
-    display: inline-block;
-  }
-  
-  .contact-info p {
-    margin-bottom: 12px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: #e0e0e0;
-  }
-  
-  /* Bottom Bar */
-  .footer-divider {
-    border: 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    margin: 40px 0 20px 0;
-  }
-  
-  .footer-bottom {
-    text-align: center;
-    font-size: 0.9rem;
-    color: #888888;
-  }
-  
-  /* Mobile Responsiveness */
-  @media (max-width: 768px) {
-    .footer-content {
-      flex-direction: column;
-      text-align: center;
-    }
-    
-    .social-wrapper {
-      justify-content: center;
-    }
-    
-    .contact-info p {
-      justify-content: center;
-    }
-  }
+  /* Premium Dark Corporate Palette bridging blue nav & maroon accents */
+  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #2e0817 100%);
+  color: #f8fafc;
+  padding: 80px 0 30px 0;
+  font-family: 'Inter', Arial, sans-serif;
+  letter-spacing: -0.1px;
+}
+
+.footer-container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Flexible Dashboard Layout */
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 50px;
+}
+
+.footer-section {
+  flex: 1;
+  min-width: 280px;
+}
+
+/* Brand Panel Typography */
+.samithi-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin: 0 0 12px 0;
+  color: #ffffff;
+  letter-spacing: -0.5px;
+}
+
+.location-text {
+  font-size: 1rem;
+  color: #94a3b8;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Premium Framed Social Links */
+.social-wrapper {
+  display: flex;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.social-icon {
+  width: 42px;
+  height: 42px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #cbd5e1;
+  text-decoration: none;
+  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.social-icon:hover {
+  background: var(--primary-maroon, #831843);
+  border-color: var(--primary-maroon, #831843);
+  color: #ffffff;
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(131, 24, 67, 0.3);
+}
+
+/* Contact Metrics Block */
+.contact-info h4 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--accent-gold, #d97706);
+  margin: 0 0 25px 0;
+  position: relative;
+  display: inline-block;
+}
+
+/* Premium Accent Line under header */
+.contact-info h4::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 35px;
+  height: 2px;
+  background-color: var(--accent-gold, #d97706);
+  border-radius: 2px;
+}
+
+.contact-links {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contact-info p {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #cbd5e1;
+  font-size: 0.98rem;
+}
+
+.contact-info p i {
+  color: var(--primary-maroon, #831843);
+  font-size: 1.05rem;
+  width: 20px;
+  text-align: center;
+}
+
+.contact-info p a {
+  color: #cbd5e1;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.contact-info p a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* Bottom Bar Platform */
+.footer-divider {
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  margin: 50px 0 25px 0;
+}
+
+.footer-bottom p {
+  text-align: center;
+  font-size: 0.9rem;
+  color: #64748b;
+  margin: 0;
+}
+
+/* ==========================================================================
+   RESPONSIVENESS RENDERERS
+   ========================================================================== */
+@media (max-width: 768px) {
+  .modern-footer { padding: 60px 0 30px 0; }
+  .footer-content { flex-direction: column; text-align: center; gap: 40px; }
+  .social-wrapper { justify-content: center; }
+  .contact-info h4::after { left: 50%; transform: translateX(-50%); }
+  .contact-info p { justify-content: center; }
+}

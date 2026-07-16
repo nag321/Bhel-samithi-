@@ -10,54 +10,80 @@
     <div class="container">
         <div class="contact-wrapper">
             
+            <!-- Left Side: Interactive Contact Information Dashboard -->
             <div class="contact-info">
-                <h2>Get in Touch</h2>
-                <p>We'd love to hear from you. Our team is always here to chat.</p>
+                <!-- Premium Micro-Badge & Modern Heading Structure -->
+                <div class="contact-heading-group">
+                    <span class="modern-badge">Connect With Us</span>
+                    <h2>Get in Touch <span>With Us</span></h2>
+                    <div class="heading-underline-structure">
+                        <div class="line-main"></div>
+                        <div class="line-dot"></div>
+                        <div class="line-dot" style="opacity: 0.6;"></div>
+                    </div>
+                </div>
                 
-                <div class="info-item">
-                    <i class="fas fa-map-marker-alt"></i>
-                    <div>
-                        <h4>Address</h4>
-                        <p> BHEL Township, Ramachandrapuram, Hyderabad, Telangana 502032</p>
+                <p class="contact-subtext">We'd love to hear from you. Our team is always here to assist and guide you.</p>
+                
+                <div class="info-cards-stack">
+                    <!-- Address Card -->
+                    <div class="info-item-card">
+                        <div class="icon-box">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="info-content">
+                            <h4>Address</h4>
+                            <p>BHEL Township, Ramachandrapuram, Hyderabad, Telangana 502032</p>
+                        </div>
+                    </div>
+
+                    <!-- Phone Card (Updated Number) -->
+                    <div class="info-item-card">
+                        <div class="icon-box">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <div class="info-content">
+                            <h4>Phone</h4>
+                            <p><a href="tel:+918121093745" class="contact-link">+91 81210 93745</a></p>
+                        </div>
+                    </div>
+
+                    <!-- Email Card -->
+                    <div class="info-item-card">
+                        <div class="icon-box">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="info-content">
+                            <h4>Email</h4>
+                            <p><a href="mailto: contact&#64;bhelsamithi.org" class="contact-link">contact&#64;bhelsamithi.org</a></p>
+                        </div>
                     </div>
                 </div>
 
-                <div class="info-item">
-                    <i class="fas fa-phone-alt"></i>
-                    <div>
-                        <h4>Phone</h4>
-                        <p>+91 40 1234 5678</p>
-                    </div>
-                </div>
-
-                <div class="info-item">
-                    <i class="fas fa-envelope"></i>
-                    <div>
-                        <h4>Email</h4>
-                        <p>hello&#64;yourbrand.com</p>
-                    </div>
-                </div>
-
-                <div class="social-links">
-                    <a href="#"><i class="fab fa-facebook-f"></i></a>
-                    <a href="#"><i class="fab fa-twitter"></i></a>
-                    <a href="#"><i class="fab fa-instagram"></i></a>
-                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
-                </div>
+                <!-- Modern Circular Social Anchors -->
+                <!-- <div class="social-links-container">
+                    <a href="#" class="social-circle-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-circle-btn" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-circle-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-circle-btn" aria-label="Linkedin"><i class="fab fa-linkedin-in"></i></a>
+                </div> -->
             </div>
 
-            <div class="contact-map">
-              <iframe 
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3805.5457636136195!2d78.29341887516705!3d17.481383783421715!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb92ac32b80095%3A0x5d328bc5245ed0be!2sSri%20Satya%20Sai%20Seva%20Samithi%20-%20BHEL!5e0!3m2!1sen!2sin!4v1737152000000!5m2!1sen!2sin" 
-                  width="100%" 
-                  height="450" 
-                  style="border:0;" 
-                  allowfullscreen="" 
-                  loading="lazy" 
-                  referrerpolicy="no-referrer-when-downgrade">
-              </iframe>
-          </div>
+            <!-- Right Side: Embedded Map Display Frame -->
+            <div class="contact-map-card">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3805.5457636136195!2d78.29341887516705!3d17.481383783421715!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb92ac32b80095%3A0x5d328bc5245ed0be!2sSri%20Satya%20Sai%20Seva%20Samithi%20-%20BHEL!5e0!3m2!1sen!2sin!4v1737152000000!5m2!1sen!2sin" 
+                    width="100%" 
+                    height="100%" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
 
         </div>
     </div>
 </section>
+
+<app-footer></app-footer>

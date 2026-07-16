@@ -103,5 +103,12 @@ export class AuthService {
     return this.http.post(AUTH_API + 'reset-password', { token, newPassword });
   }
 
+  validateResetToken(token: string): Observable<any> {
+    // We use a GET request to verify the token before showing the form
+    return this.http.get(`${AUTH_API}validate-reset-token`, {
+      params: { token: token }
+    });
+  }
+
 
 }

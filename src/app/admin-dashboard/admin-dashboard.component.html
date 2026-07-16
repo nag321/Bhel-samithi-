@@ -1,91 +1,117 @@
 <div class="admin-main">
-    <div class="stats-grid">
-      <div class="stat-card blue">
-        <div class="stat-icon"><i class="fas fa-users"></i></div>
-        <div class="stat-content">
-          <p class="label">Students Today</p>
-          <h3 class="value">{{ stats.students }}</h3>
-        </div>
-      </div>
-  
-      <div class="stat-card pink">
-        <div class="stat-icon"><i class="fas fa-rupee-sign"></i></div>
-        <div class="stat-content">
-          <p class="label">Total Cost</p>
-          <h3 class="value">₹{{ stats.cost }}</h3>
-        </div>
-      </div>
-  
-      <div class="stat-card white">
-        <div class="stat-icon"><i class="fas fa-utensils"></i></div>
-        <div class="stat-content">
-          <p class="label">Today's Menu</p>
-          <h3 class="value">{{ stats.menu }}</h3>
-        </div>
-      </div>
+  <div class="dashboard-header-modern">
+    <div class="header-left">
+      <h2 class="main-title">Analytics Intelligence</h2>
+      <p class="sub-title">BHEL Samithi Breakfast Distribution Network</p>
     </div>
-  
-    <div class="dashboard-grid">
-      <div class="chart-box card">
-        <div class="card-header">
-          <h4><i class="fas fa-chart-area"></i> Expenditure Trend</h4>
-          <small class="text-muted">Last 7 entries</small>
-        </div>
-        <div class="canvas-wrapper">
-          <canvas #costChart></canvas>
-        </div>
+    
+    <div class="header-right">
+      <div class="view-switch">
+        <button [class.active]="!isMonthlyView" (click)="isMonthlyView = false; onFilterChange()">Daily</button>
+        <button [class.active]="isMonthlyView" (click)="isMonthlyView = true; onFilterChange()">Monthly</button>
       </div>
-  
-      <div class="details-box card">
-        <div class="card-header">
-          <h4><i class="fas fa-list"></i> Recent Entries</h4>
-          <div class="search-box">
-            <i class="fas fa-search"></i>
-            <input type="text" 
-                   [(ngModel)]="searchTerm" 
-                   (input)="applyFilters()" 
-                   placeholder="Search date or menu...">
-          </div>
-        </div>
-  
-        <div class="table-responsive">
-          <table class="modern-table">
-            <thead>
-              <tr>
-                <th>Date</th>
-                <th>Menu</th>
-                <th>Students</th>
-                <th>Cost</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr *ngFor="let entry of paginatedData">
-                <td>{{ entry.entryDate | date: 'dd-MM-yyyy' }}</td>
-                <td><span class="badge-menu">{{ entry.itemName }}</span></td>
-                <td>{{ entry.totalStudents }}</td>
-                <td class="text-bold">₹{{ entry.totalPrice }}</td>
-              </tr>
-              <tr *ngIf="paginatedData.length === 0">
-                <td colspan="4" class="no-data">
-                  <i class="fas fa-folder-open"></i>
-                  <p>No records found matching "{{searchTerm}}"</p>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-  
-        <div class="pagination-container" *ngIf="totalPages > 1">
-          <button class="page-btn" [disabled]="currentPage === 1" (click)="setPage(currentPage - 1)">
-            <i class="fas fa-chevron-left"></i>
-          </button>
-          
-          <span class="page-info">Page <b>{{currentPage}}</b> of {{totalPages}}</span>
-      
-          <button class="page-btn" [disabled]="currentPage === totalPages" (click)="setPage(currentPage + 1)">
-            <i class="fas fa-chevron-right"></i>
-          </button>
-        </div>
+
+      <div class="school-filter-box">
+        <i class="fas fa-university icon-overlay"></i>
+        <select [(ngModel)]="selectedSchool" (change)="onSchoolChange()" class="glass-select">
+          <option value="ALL">Global Overview</option>
+          <option *ngFor="let s of schools" [value]="s.schoolName">{{ s.schoolName }}</option>
+        </select>
       </div>
     </div>
   </div>
+
+  <div class="stats-container-refined">
+    <div class="metric-card shadow-sm border-blue">
+      <div class="metric-icon"><i class="fas fa-user-graduate"></i></div>
+      <div class="metric-info">
+        <label>Total Impact</label>
+        <h3>{{ stats.students | number }} <small>Students</small></h3>
+      </div>
+    </div>
+
+    <div class="metric-card shadow-sm border-pink">
+      <div class="metric-icon"><i class="fas fa-receipt"></i></div>
+      <div class="metric-info">
+        <label>Total Expenditure</label>
+        <h3>₹{{ stats.cost | number:'1.2-2' }}</h3>
+      </div>
+    </div>
+
+    <div class="metric-card shadow-sm border-orange">
+      <div class="metric-icon"><i class="fas fa-chart-pie"></i></div>
+      <div class="metric-info">
+        <label>Efficiency Ratio</label>
+        <h3>₹{{ (stats.cost / (stats.students || 1)) | number:'1.2-2' }} <small>/ student</small></h3>
+      </div>
+    </div>
+
+    <div class="metric-card shadow-sm border-green">
+      <div class="metric-icon"><i class="fas fa-utensils"></i></div>
+      <div class="metric-info">
+        <label>Latest Menu</label>
+        <h3>{{ stats.menu || 'N/A' }}</h3>
+      </div>
+    </div>
+  </div>
+
+  <div class="dashboard-layout-grid">
+    
+    <div class="visual-card">
+      <div class="card-header-flex">
+        <h4><i class="fas fa-chart-line text-primary"></i> Expenditure Trend Analysis</h4>
+        <span class="badge-status">Live Data</span>
+      </div>
+      <div class="chart-container">
+        <canvas #costChart></canvas>
+      </div>
+    </div>
+
+    <div class="table-card-modern">
+      <div class="card-header-flex">
+        <h4><i class="fas fa-history text-secondary"></i> Transactional Records</h4>
+        <div class="modern-search">
+          <i class="fas fa-search"></i>
+          <input type="text" [(ngModel)]="searchTerm" (input)="applyFilters()" placeholder="Filter records...">
+        </div>
+      </div>
+
+      <div class="scrollable-table">
+        <table class="premium-table">
+          <thead>
+            <tr>
+              <th>Timeline</th>
+              <th>Program Context</th>
+              <th>Education Center</th>
+              <th>Item</th>
+              <th class="text-center">Volume</th>
+              <th class="text-right">Investment</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let entry of paginatedData">
+              <td>
+                <div class="date-stack">
+                  <span class="date-main">{{ entry.entryDate | date: 'dd MMM yyyy' }}</span>
+                  <span class="date-sub">{{ entry.entryDate | date: 'EEEE' }}</span>
+                </div>
+              </td>
+              <td><span class="pill-program">{{ entry.programName || entry.programId }}</span></td>
+              <td>
+                <div class="school-identity">
+                  <span class="school-name-text">{{ entry.schoolName }}</span>
+                </div>
+              </td>
+              <td><span class="pill-menu">{{ entry.itemName }}</span></td>
+              <td class="text-center">{{ entry.totalStudents }}</td>
+              <td class="text-right"><span class="currency-text">₹{{ entry.totalPrice | number:'1.2-2' }}</span></td>
+            </tr>
+            <tr *ngIf="paginatedData.length === 0">
+              <td colspan="6" class="empty-state">No matching records found for the current selection.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

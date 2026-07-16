@@ -1,192 +1,756 @@
-:root {
-  --primary: #1e293b;
-  --blue: #3b82f6;
-  --blue-dark: #1e40af;
-  --green: #10b981;
-  --orange: #f97316;
-  --card-bg: #ffffff;
-  --footer-bg: #0f172a;
+/* --- 1. Base Styles & Global Variables --- */
+:host {
+  --primary: #1e293b;         /* Deep Slate */
+  --accent-purchase: #10b981;  /* Emerald Green */
+  --accent-usage: #6366f1;     /* Indigo */
+  --bg-soft: #f8fafc;          /* Light Sky */
+  --white: #ffffff;
+  --border: #e2e8f0;           /* Slate 200 */
+  --text-main: #334155;        /* Slate 700 */
+  --text-muted: #64748b;       /* Slate 500 */
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+  --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1);
 }
 
-/* Global Reset & Container */
-.portal-container { 
-  padding: 1.5rem; 
-  background: #f8fafc; 
-  min-height: 100vh; 
-  font-family: 'Inter', sans-serif; 
+.portal-container {
+  min-height: 100vh;
+  background-color: var(--bg-soft);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: var(--text-main);
 }
 
-/* Header & Toggles */
-.header-content { 
-  display: flex; 
+/* --- 2. Header & Mode Navigation --- */
+.portal-header {
+  background: var(--primary);
+  color: white;
+  padding: 1.25rem 2rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   flex-wrap: wrap;
-  justify-content: space-between; 
-  align-items: center; 
-  margin-bottom: 2rem; 
   gap: 1rem;
 }
-.header-text h1 { margin: 0; color: var(--primary); font-weight: 800; font-size: 1.75rem; }
-.toggle-group { display: flex; background: #e2e8f0; padding: 4px; border-radius: 12px; }
-.toggle-group button { 
-  border: none; padding: 10px 20px; border-radius: 8px; font-weight: 600; cursor: pointer;
-  display: flex; align-items: center; gap: 8px; background: transparent; transition: 0.3s;
-}
-.purchase-theme .toggle-group button.active { background: var(--blue); color: white; }
-.usage-theme .toggle-group button.active { background: var(--orange); color: white; }
 
-/* Dashboard Top Grid */
-.top-dashboard-grid { 
-  display: grid; 
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
-  gap: 1.5rem; 
-  margin-bottom: 2rem; 
-}
-.stats-box { display: flex; flex-direction: column; gap: 1rem; }
-.stat-card { background: white; padding: 1.5rem; border-radius: 16px; display: flex; gap: 1rem; align-items: center; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
-.stat-card.blue { border-left: 6px solid var(--blue); }
-.stat-card.orange { border-left: 6px solid var(--orange); }
-.stat-card .material-icons { font-size: 2.5rem; opacity: 0.2; }
-
-/* Main Inventory Grid - Responsive */
-.main-inventory-grid { 
-  display: grid; 
-  grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); 
-  gap: 1.5rem; 
-  margin-bottom: 180px; 
-}
-
-/* Table Wrappers */
-.card-table-wrapper { background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); }
-.table-header { padding: 1.25rem; display: flex; justify-content: space-between; align-items: center; color: white; }
-.kitchen-bar { background: linear-gradient(135deg, #1e40af, #3b82f6); }
-.veggie-bar { background: linear-gradient(135deg, #065f46, #10b981); }
-.table-header input { padding: 8px 12px; border-radius: 8px; border: none; outline: none; width: 160px; font-size: 0.85rem; background: rgba(255,255,255,0.2); color: white; }
-.table-header input::placeholder { color: rgba(255,255,255,0.7); }
-
-.table-scroll { max-height: 450px; overflow-y: auto; }
-.portal-table { width: 100%; border-collapse: collapse; min-width: 400px; }
-.portal-table th { position: sticky; top: 0; background: #f8fafc; z-index: 10; padding: 12px; font-size: 0.75rem; text-align: left; color: #64748b; text-transform: uppercase; }
-.portal-table td { padding: 16px 12px; border-bottom: 1px solid #f1f5f9; }
-
-/* Stepper Component */
-.stepper { display: flex; background: #f1f5f9; padding: 4px; border-radius: 8px; width: fit-content; align-items: center; }
-.stepper button { width: 30px; height: 30px; border: none; background: white; border-radius: 6px; cursor: pointer; font-weight: 800; display: flex; align-items: center; justify-content: center; transition: 0.2s; }
-.stepper button:hover { background: var(--blue); color: white; }
-.stepper input { width: 45px; border: none; background: transparent; text-align: center; font-weight: 700; font-size: 0.9rem; }
-
-/* UPDATED: Floating Footer Action Bar */
-.floating-action-bar { 
-  position: fixed; 
-  bottom: 25px; 
-  left: 60%; 
-  transform: translateX(-50%); 
-  width: 95%; 
-  max-width: 1200px;
-  background: var(--footer-bg); 
-  border-radius: 24px; 
-  padding: 1.2rem 2.5rem; 
-  color: rgb(179, 21, 21);
-  display: flex; 
-  justify-content: space-between; /* Space elements between */
-  align-items: center; 
-  z-index: 1000;
-  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.6); 
-  border: 1px solid rgba(255,255,255,0.1);
-}
-
-.footer-inputs { 
-  display: flex; 
-  gap: 1.5rem; 
-  flex: 1; 
-  justify-content: flex-start; /* Centering helper */
-}
-
-.f-field label { 
-  display: block; 
-  font-size: 0.65rem; 
-  color: #1355b1; 
-  margin-bottom: 4px; 
-  text-transform: uppercase; 
-  letter-spacing: 0.05em; 
-}
-
-/* Fix Dropdown and Input colors */
-.f-field input, .f-field select { 
-  background: rgba(10, 49, 113, 0.7); /* Deep blue-tinted background */
-  border: 1px solid rgba(59, 130, 246, 0.3); 
-  color: white; 
-  padding: 8px 14px; 
-  border-radius: 10px; 
-  font-size: 0.9rem;
-  outline: none;
-  transition: 0.3s;
-}
-
-.f-field select option { background: var(--footer-bg); color: rgb(198, 127, 27); }
-
-.f-field input:focus, .f-field select:focus { border-color: var(--blue); box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2); }
-
-.footer-actions { 
-  display: flex; 
-  align-items: center; 
-  gap: 2rem; 
-  flex: 1; 
-  justify-content: flex-end; 
-}
-
-.total-summary { text-align: right; }
-.total-summary small { color: #94a3b8; text-transform: uppercase; font-size: 0.65rem; }
-.total-summary h2 { margin: 0; font-size: 1.8rem; color: #fff; }
-
-/* UPDATED: Confirm Button with Gradient Hover */
-.confirm-btn { 
-  background: white; 
-  color: var(--footer-bg); 
-  padding: 14px 30px; 
-  border-radius: 16px; 
-  font-weight: 800; 
-  display: flex; 
+.brand {
+  display: flex;
   align-items: center;
-  gap: 12px; 
-  cursor: pointer; 
-  border: none; 
-  transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  gap: 1rem;
 }
 
-.confirm-btn:hover { 
-  transform: translateY(-2px);
-  background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+.logo-icon {
+  background: rgba(255,255,255,0.1);
+  padding: 8px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+}
+
+.action-selector {
+  display: flex;
+  gap: 0.5rem;
+  background: rgba(0,0,0,0.25);
+  padding: 4px;
+  border-radius: 10px;
+}
+
+.btn-mode {
+  border: none;
+  padding: 8px 18px;
+  border-radius: 8px;
+  color: #94a3b8;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+  font-weight: 500;
+}
+
+.btn-mode.active {
+  background: var(--white);
+  color: var(--primary);
+  box-shadow: var(--shadow-sm);
+}
+
+/* --- 3. Working Excel Grid --- */
+.grid-overlay {
+  padding: 1.5rem 2rem;
+  animation: slideIn 0.4s ease-out;
+}
+
+.excel-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.excel-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  background: #f1f5f9;
+  border-bottom: 1px solid var(--border);
+}
+
+.sheet-badge {
+  background: var(--primary);
   color: white;
-  box-shadow: 0 8px 20px rgba(59, 130, 246, 0.4);
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-right: 1rem;
 }
 
-/* Edit & Status Helpers */
-.editing-row { background-color: #fff9db !important; border-left: 5px solid #fab005; }
-.edit-badge { background: #fab005; color: white; font-size: 10px; padding: 2px 6px; border-radius: 4px; margin-left: 8px; font-weight: bold; }
+.search-wrapper {
+  display: flex;
+  align-items: center;
+  background: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  border: 1px solid #cbd5e1;
+}
 
-/* Responsive Media Queries */
-@media (max-width: 1024px) {
-  .floating-action-bar { flex-direction: column; gap: 1.5rem; padding: 1.5rem; bottom: 10px; }
-  .footer-inputs, .footer-actions { width: 100%; justify-content: center; text-align: center; }
-  .total-summary { text-align: center; }
+.excel-search {
+  border: none;
+  outline: none;
+  padding: 4px 8px;
+  font-size: 0.9rem;
+}
+
+.excel-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.excel-table th {
+  text-align: left;
+  padding: 12px 15px;
+  background: #f8fafc;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  border-bottom: 2px solid var(--border);
+}
+
+.cell-input input, .cell-input select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  outline: none;
+  transition: border 0.2s;
+}
+
+.cell-input input:focus { border-color: var(--accent-usage); }
+
+.stock-pill {
+  padding: 4px 10px;
+  background: #f1f5f9;
+  border-radius: 20px;
+  font-size: 0.85rem;
+}
+
+.stock-pill.low { background: #fee2e2; color: #b91c1c; font-weight: 600; }
+
+.table-footer {
+  padding: 1rem;
+  background: #f8fafc;
+  display: flex;
+  justify-content: center;
+}
+
+.btn-add-row {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* --- 4. History Table Section (Responsive) --- */
+.history-section {
+  padding: 2rem;
+}
+
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.title-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--primary);
+}
+
+.h-stats {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  background: #e2e8f0;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+.table-responsive-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  background: white;
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+}
+
+.history-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 800px;
+}
+
+.history-table th {
+  background: #f1f5f9;
+  padding: 14px 20px;
+  text-align: left;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.history-table td {
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.95rem;
+}
+
+.status-badge {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.status-badge.purchase { background: #dcfce7; color: #15803d; }
+.status-badge.consumption { background: #e0e7ff; color: #4338ca; }
+
+/* --- 5. Action Buttons (Modern Icons) --- */
+.action-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.action-btn.edit {
+  color: #f59e0b;
+  background: #fffbeb;
+}
+
+.action-btn.edit:hover {
+  background: #f59e0b;
+  color: white;
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.2);
+}
+
+.btn-delete-row {
+  color: #ef4444;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+/* --- 6. Modal / Popup Overlay --- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.modal-box {
+  background: white;
+  width: 90%;
+  max-width: 500px;
+  border-radius: 16px;
+  box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+  animation: modalSlide 0.3s ease-out;
+}
+
+.modal-head {
+  background: var(--primary);
+  color: white;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-body {
+  padding: 1.5rem;
+}
+
+.active-item-banner {
+  background: #f1f5f9;
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--primary);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.field label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.field input, .field select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.modal-foot {
+  padding: 1rem 1.5rem;
+  background: #f8fafc;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.btn-save {
+  background: var(--accent-purchase);
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* --- 7. Pagination --- */
+.pagination-container {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}
+
+.page-num {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--border);
+  background: white;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.page-num.active {
+  background: var(--primary);
+  color: white;
+}
+
+/* --- Animations --- */
+@keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes modalSlide { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+
+/* --- Mobile Responsiveness --- */
+@media (max-width: 640px) {
+  .header-content { flex-direction: column; text-align: center; }
+  .form-grid { grid-template-columns: 1fr; }
+  .history-section { padding: 1rem; }
+  .excel-bar { flex-direction: column; gap: 10px; }
+}
+
+.search-wrapper {
+  display: flex;
+  align-items: center;
+  background: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  border: 1px solid #cbd5e1;
+  width: 250px;
+}
+
+.excel-search {
+  border: none;
+  outline: none;
+  padding-left: 8px;
+  font-size: 0.85rem;
+  width: 100%;
+}
+
+/* --- Pagination Fix --- */
+.pagination-container {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: row; /* Force horizontal */
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 1rem;
+  flex-wrap: nowrap; /* Prevent vertical stacking on small screens */
+}
+
+.page-numbers {
+  display: flex;
+  flex-direction: row;
+  gap: 6px;
+}
+
+.page-num {
+  width: 35px;
+  height: 35px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: white;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.2s;
+}
+
+/* Ensure the buttons don't shrink */
+.btn-page {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  height: 35px; /* Match page-num height */
+}
+
+/* --- Excel Bar / Header Fix --- */
+.excel-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center; /* Vertically center everything */
+  padding: 1rem 1.5rem;
+  background: #f1f5f9;
+  border-bottom: 1px solid var(--border);
+  gap: 15px;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex: 1; /* Allows search bar to take available space */
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px; /* Space between Save All and Close icon */
+}
+
+/* Fix for the Save All button specifically */
+.btn-bulk-save {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 1px solid #333; /* Matches your image border */
+  background: white;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-close-sheet {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 35px;
+  height: 35px;
+  border: 1px solid #333;
+  background: #e2e8f0;
+  border-radius: 4px;
+  cursor: pointer;
 }
 
 @media (max-width: 768px) {
-  .main-inventory-grid { grid-template-columns: 1fr; margin-bottom: 250px; }
-  .top-dashboard-grid { grid-template-columns: 1fr; }
-  .header-content { justify-content: center; text-align: center; }
+  .excel-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .header-left {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+
+  .search-wrapper {
+    width: 100%; /* Search takes full width on mobile */
+  }
+
+  .header-right {
+    justify-content: flex-end;
+  }
+
+  /* Pagination: Hide extra page numbers on mobile to save space */
+  .page-num:not(.active):not(:nth-child(-n+3)) {
+    display: none;
+  }
 }
 
-/* Toggle Switch Design */
-.switch {
+/* --- Fix Item Dropdown to be Searchable & Aligned --- */
+.excel-select-input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  background-color: #fff;
+  outline: none;
+}
+
+.excel-select-input:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.1);
+}
+
+/* --- Fix Header Alignment (Image 2) --- */
+.excel-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  gap: 20px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px; /* Space between Save and Close */
+}
+
+/* --- Pagination Horizontal Alignment (Image 1) --- */
+.pagination-container {
+  display: flex !important;
+  flex-direction: row !important; /* Force horizontal row */
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 30px;
+}
+
+.page-numbers {
+  display: flex;
+  flex-direction: row;
+  gap: 5px;
+}
+
+/* --- Responsive Table --- */
+.table-container {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.excel-table {
+  min-width: 900px; /* Prevents squishing on small screens */
+}
+
+/* Row Hover effect for Double Click hint */
+.excel-table tbody tr {
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.excel-table tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+
+/* --- 8. Comprehensive Media Queries --- */
+
+/* --- EXTRA LARGE DEVICES (Desktops/Wide Screens) --- */
+@media (min-width: 1280px) {
+  .portal-body {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+  
+  .excel-card {
+    border-radius: 16px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+  }
+}
+
+/* --- LARGE DEVICES (Laptops/Tablets Landscape) --- */
+@media (max-width: 1024px) {
+  .grid-overlay {
+    padding: 1rem;
+  }
+  
+  .excel-table {
+    font-size: 0.9rem;
+  }
+  
+  .header-content {
+    padding: 0 1rem;
+  }
+}
+
+/* --- MEDIUM DEVICES (Tablets Portrait) --- */
+@media (max-width: 768px) {
+  /* Header Adjustments */
+  .portal-header {
+    padding: 1rem;
+  }
+  
+  .brand h1 {
+    font-size: 1.25rem;
+  }
+
+  /* Grid Header Stacking */
+  .excel-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .header-left, .header-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .excel-select-input {
+    min-width: 150px;
+  }
+
+  /* History Table Management */
+  .history-section {
+    padding: 1rem;
+  }
+  
+  .section-title {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+}
+
+/* --- SMALL DEVICES (Mobiles) --- */
+@media (max-width: 640px) {
+  /* Branding */
+  .header-text p {
+    display: none; /* Hide sub-text to save space */
+  }
+
+  /* Mode Switcher Stacking */
+  .action-selector {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .btn-mode {
+    justify-content: center;
+    padding: 10px 5px;
+    font-size: 0.8rem;
+  }
+
+  /* Modal Adjustments */
+  .modal-box {
+    width: 95%;
+    margin: 10px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr; /* Single column forms on mobile */
+  }
+
+  /* Excel Table Inputs */
+  .excel-table th, .excel-table td {
+    padding: 8px;
+  }
+
+  /* Pagination: Hide text labels on small screens */
+  .btn-page span:not(.material-icons) {
+    display: none;
+  }
+  
+  .pagination-container {
+    gap: 4px;
+  }
+
+  .page-num {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+/* --- TOUCH OPTIMIZATIONS --- */
+@media (pointer: coarse) {
+  .action-btn, .btn-mode, .btn-page, .page-num {
+    min-width: 44px; /* Apple/Google standard for touch targets */
+    min-height: 44px;
+  }
+  
+  input, select {
+    font-size: 16px !important; /* Prevents iOS auto-zoom on focus */
+  }
+}
+
+.interactive-row {
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+.interactive-row:hover {
+  background-color: #f8fafc !important;
+}
+
+/* --- Toggle Switch Styling --- */
+.switch-ui {
   position: relative;
   display: inline-block;
-  width: 34px;
+  width: 38px;
   height: 20px;
 }
 
-.switch input { 
+.switch-ui input { 
   opacity: 0;
   width: 0;
   height: 0;
@@ -195,11 +759,8 @@
 .slider {
   position: absolute;
   cursor: pointer;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: #ccc;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: #cbd5e1;
   transition: .4s;
 }
 
@@ -214,444 +775,669 @@
   transition: .4s;
 }
 
-input:checked + .slider {
-  background-color: #3b82f6; /* Default Blue */
-}
+/* Color when ON (Purchase vs Consumption) */
+.purchase-theme input:checked + .slider { background-color: #10b981; }
+.usage-theme input:checked + .slider { background-color: #6366f1; }
 
-.purchase-theme input:checked + .slider {
-  background-color: #3b82f6;
-}
-
-.usage-theme input:checked + .slider {
-  background-color: #f97316; /* Orange for usage */
+input:checked + .slider:before {
+  transform: translateX(18px);
 }
 
 .slider.round {
-  border-radius: 34px;
+  border-radius: 20px;
 }
 
 .slider.round:before {
   border-radius: 50%;
 }
 
-input:checked + .slider:before {
-  transform: translateX(14px);
+/* Row highlight when toggled ON */
+.row-selected {
+  background-color: #f0fdf4 !important; /* Very light green */
+}
+.usage-theme .row-selected {
+  background-color: #f5f3ff !important; /* Very light indigo */
 }
 
-/* Toggle All Header Button */
-.toggle-all-btn {
-  border: 1px solid #cbd5e1;
+
+/* --- Modal & Backdrop --- */
+.modal-backdrop {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(15, 23, 42, 0.7);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+}
+
+.modal-box {
   background: white;
-  padding: 4px 8px;
-  border-radius: 6px;
-  font-size: 11px;
+  width: 90%;
+  max-width: 450px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Toggle Switch (Turn on/off) --- */
+.switch-ui {
+  position: relative;
+  display: inline-block;
+  width: 34px;
+  height: 20px;
+}
+
+.switch-ui input { opacity: 0; width: 0; height: 0; }
+
+.slider {
+  position: absolute;
   cursor: pointer;
-  transition: 0.2s;
-  font-weight: 600;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: #cbd5e1;
+  transition: .4s;
+  border-radius: 34px;
 }
 
-.toggle-all-btn.on {
-  background: #3b82f6;
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 14px;
+  width: 14px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: .4s;
+  border-radius: 50%;
+}
+
+input:checked + .slider { background-color: #10b981; }
+input:checked + .slider:before { transform: translateX(14px); }
+
+/* --- Action Buttons --- */
+.action-btn.modify {
+  color: #4f46e5;
+  background: #eef2ff;
+  margin-right: 5px;
+}
+
+.btn-close-sheet {
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+}
+
+.btn-close-sheet:hover { color: #ef4444; background: #fee2e2; }
+
+/* --- Header Filter --- */
+.filter-wrapper {
+  position: relative;
+  margin-left: 15px;
+  display: flex;
+  align-items: center;
+}
+
+.filter-input {
+  padding: 6px 12px 6px 30px;
+  border-radius: 20px;
+  border: 1px solid #cbd5e1;
+  font-size: 13px;
+}
+
+.search-icon {
+  position: absolute;
+  left: 8px;
+  font-size: 16px;
+  color: #94a3b8;
+}
+
+
+/* --- Professional Snackbar Themes --- */
+
+/* Purchase Mode (Green/Emerald) */
+::ng-deep .purchase-snackbar {
+  --mdc-snackbar-container-color: #10b981 !important; /* Emerald 500 */
+  --mat-snack-bar-button-color: #ffffff !important;
+  --mdc-snackbar-supporting-text-color: #ffffff !important;
+  font-weight: 500;
+  border-radius: 8px !important;
+}
+
+/* Consumption Mode (Indigo/Purple) */
+::ng-deep .usage-snackbar {
+  --mdc-snackbar-container-color: #6366f1 !important; /* Indigo 500 */
+  --mat-snack-bar-button-color: #ffffff !important;
+  --mdc-snackbar-supporting-text-color: #ffffff !important;
+  font-weight: 500;
+  border-radius: 8px !important;
+}
+
+/* --- Responsiveness --- */
+
+/* Mobile view adjustments */
+@media (max-width: 600px) {
+  ::ng-deep .responsive-snackbar {
+    margin: 8px !important; /* Keeps it away from screen edges */
+    min-width: 90vw !important; /* Makes it almost full width on phones */
+  }
+  
+  /* Ensure the "OK" button doesn't get squashed */
+  ::ng-deep .mat-mdc-snack-bar-container .mdc-snackbar__actions {
+    margin-left: 8px;
+  }
+}
+
+/* Tablet and Desktop adjustments */
+@media (min-width: 601px) {
+  ::ng-deep .responsive-snackbar {
+    min-width: 350px !important;
+    max-width: 500px !important;
+  }
+}
+
+/* Optional: Add a subtle shadow for depth */
+::ng-deep .mat-mdc-snack-bar-container {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2), 0 4px 6px -4px rgba(0, 0, 0, 0.1) !important;
+}
+
+
+/* --- AI Scan Section Styling --- */
+.scan-bill-section {
+  margin-bottom: 20px;
+  animation: slideDown 0.4s ease-out;
+}
+
+.ai-scanner-card {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); /* Dark AI Theme */
   color: white;
-  border-color: #3b82f6;
+  padding: 20px;
+  border: 1px solid #334155;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+}
+
+.ai-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.ai-title {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.ai-title .material-icons {
+  font-size: 2.5rem;
+  color: #38bdf8; /* Electric Blue */
+  background: rgba(56, 189, 248, 0.1);
+  padding: 10px;
+  border-radius: 12px;
+}
+
+.ai-title h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  letter-spacing: 0.5px;
+}
+
+.ai-title p {
+  margin: 4px 0 0 0;
+  font-size: 0.85rem;
+  color: #94a3b8;
+}
+
+/* --- Scan Button --- */
+.btn-scan-trigger {
+  background: #38bdf8;
+  color: #0f172a;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-scan-trigger:hover:not(:disabled) {
+  background: #7dd3fc;
+  transform: translateY(-2px);
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+}
+
+.btn-scan-trigger:disabled {
+  background: #334155;
+  color: #64748b;
+  cursor: wait;
+}
+
+/* --- Progress Animation --- */
+.ai-progress-bar {
+  height: 4px;
+  background: #334155;
+  border-radius: 2px;
+  margin-top: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #38bdf8;
+  width: 30%;
+  animation: scanningAnim 2s infinite linear;
+}
+
+@keyframes scanningAnim {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(300%); }
+}
+
+.ai-tips {
+  margin-top: 15px;
+  font-size: 0.75rem;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.badge {
+  background: rgba(56, 189, 248, 0.1);
+  color: #38bdf8;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 
 
-/* ============================================================
-   INVENTORY PORTAL RESPONSIVE BREAKPOINTS
-   ============================================================ */
-
-/* --- 1. Extra Large Screens (Desktop - 1200px+) --- */
-@media (min-width: 1200px) {
-  .portal-container { padding: 2rem 5rem; }
-  .main-inventory-grid { grid-template-columns: repeat(2, 1fr); gap: 2.5rem; }
+/* --- Split View Layout --- */
+.split-view-container {
+  display: flex;
+  gap: 15px;
+  align-items: flex-start;
+  margin-top: 10px;
 }
 
-/* --- 2. Large Screens (Laptops - 992px to 1199px) --- */
-@media (max-width: 1199.98px) {
-  .main-inventory-grid { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
-  .floating-action-bar { width: 90%; }
+/* --- AI Preview Sidebar --- */
+.bill-preview-sidebar {
+  flex: 0 0 350px;
+  background: #0f172a;
+  border-radius: 12px;
+  overflow: hidden;
+  position: sticky;
+  top: 20px;
+  border: 1px solid #334155;
 }
 
-/* --- 3. Medium Screens (Tablets - 768px to 991px) --- */
-@media (max-width: 991.98px) {
-  .header-content { flex-direction: column; text-align: center; }
-  
-  .main-inventory-grid { grid-template-columns: 1fr; }
-  
-  .top-dashboard-grid { grid-template-columns: 1fr 1fr; }
-
-  /* Floating Bar Adjustments */
-  .floating-action-bar { 
-    flex-direction: column; 
-    left: 50%; 
-    bottom: 15px; 
-    padding: 1.5rem; 
-    height: auto;
-    border-radius: 20px;
-  }
-  
-  .footer-inputs { 
-    flex-wrap: wrap; 
-    justify-content: center; 
-    gap: 1rem; 
-    width: 100%; 
-  }
-  
-  .footer-actions { 
-    width: 100%; 
-    justify-content: space-between; 
-    border-top: 1px solid rgba(255,255,255,0.1);
-    padding-top: 1rem;
-    margin-top: 0.5rem;
-  }
+.image-viewport {
+  position: relative;
+  height: 500px;
+  overflow: hidden;
+  background: #000;
 }
 
-/* --- 4. Small Screens (Mobile - Less than 768px) --- */
-@media (max-width: 767.98px) {
-  .portal-container { padding: 1rem; }
-  
-  .header-text h1 { font-size: 1.4rem; }
-  
-  .top-dashboard-grid { grid-template-columns: 1fr; }
-
-  .stat-card { padding: 1rem; }
-
-  /* Table to Card View Transformation */
-  .portal-table thead { display: none; } /* Hide headers on mobile */
-  
-  .portal-table tr { 
-    display: block; 
-    margin-bottom: 1rem; 
-    background: #fff;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
-  }
-
-  .portal-table td { 
-    display: flex; 
-    justify-content: space-between; 
-    align-items: center; 
-    padding: 12px 15px; 
-    text-align: right;
-    border-bottom: 1px solid #f1f5f9;
-  }
-
-  /* Add labels via data-label attribute in HTML */
-  .portal-table td::before { 
-    content: attr(data-label); 
-    font-weight: 700; 
-    color: #64748b; 
-    font-size: 0.75rem;
-    text-align: left;
-    text-transform: uppercase;
-  }
-
-  .portal-table td:last-child { border-bottom: none; }
-
-  /* Floating Action Bar Mobile Specifics */
-  .floating-action-bar { 
-    width: 95%; 
-    padding: 1rem;
-    bottom: 5px;
-  }
-
-  .f-field { width: 100%; } /* Inputs take full width */
-  .f-field input, .f-field select { width: 100%; }
-
-  .footer-actions { flex-direction: column; gap: 1rem; }
-  
-  .total-summary { text-align: center; order: 1; }
-  .confirm-btn { width: 100%; justify-content: center; order: 2; }
-
-  /* Space for fixed footer */
-  .main-inventory-grid { margin-bottom: 320px; } 
+.zoomable-bill {
+  width: 100%;
+  transition: transform 0.5s cubic-bezier(0.2, 0, 0.2, 1);
+  transform-origin: center center;
 }
 
-/* --- 5. Extra Small (Below 480px) --- */
-@media (max-width: 479.98px) {
-  .toggle-group { width: 100%; }
-  .toggle-group button { flex: 1; padding: 10px 5px; font-size: 0.8rem; }
-  
-  .header-text h1 { font-size: 1.2rem; }
+.ai-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(56, 189, 248, 0.1);
+}
+
+.scan-line {
+  width: 100%;
+  height: 2px;
+  background: #38bdf8;
+  box-shadow: 0 0 15px #38bdf8;
+  position: absolute;
+  animation: scanMove 2s infinite linear;
+}
+
+@keyframes scanMove {
+  0% { top: 0; }
+  100% { top: 100%; }
+}
+
+/* --- Row Focus Effect --- */
+.row-focus {
+  background-color: #f0f9ff !important;
+  border-left: 5px solid #38bdf8 !important;
+  box-shadow: inset 0 0 10px rgba(56, 189, 248, 0.1);
+}
+
+/* --- Table Grid (Right Side) --- */
+.grid-overlay-side { flex: 1; }
+.excel-table input {
+  width: 100%;
+  padding: 8px;
+  border: none;
+  background: transparent;
+}
+.excel-table input:focus { background: white; outline: 1px solid #38bdf8; }
+/* --- High Quantity Alerts --- */
+.row-warning {
+  background-color: #fff7ed !important; /* Soft Orange */
+}
+
+.row-critical {
+  background-color: #fef2f2 !important; /* Soft Red */
+  border-left: 5px solid #ef4444 !important;
+}
+
+.qty-error-text {
+  color: #ef4444;
+  font-size: 0.65rem;
+  font-weight: bold;
+  display: block;
+  margin-top: 2px;
+}
+
+/* Pulse animation for critical items */
+.row-critical .cell-input input {
+  animation: pulse-red 2s infinite;
+}
+
+@keyframes pulse-red {
+  0% { background-color: transparent; }
+  50% { background-color: rgba(239, 68, 68, 0.1); }
+  100% { background-color: transparent; }
+}
+
+.scan-container {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  margin: 10px auto;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.bill-img {
+  width: 100%;
+  display: block;
+  transition: opacity 0.3s;
+}
+
+.bill-img.scanning {
+  opacity: 0.6;
+  filter: grayscale(0.5);
+}
+
+/* The Glowing Laser Line */
+.laser-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: #3b82f6;
+  box-shadow: 0 0 15px #3b82f6, 0 0 5px #fff;
+  z-index: 5;
+  animation: scan-move 2s ease-in-out infinite;
+}
+
+@keyframes scan-move {
+  0% { top: 0%; }
+  50% { top: 100%; }
+  100% { top: 0%; }
+}
+
+.scan-status {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(255, 255, 255, 0.9);
+  padding: 15px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: bold;
+  z-index: 10;
+}
+
+/* --- AI Scanner Visuals --- */
+
+/* The Brain Icon Pulse */
+.pulse-ai {
+  animation: brain-glow 1.5s infinite alternate;
+  color: #6366f1; /* Indigo */
+}
+
+@keyframes brain-glow {
+  from { transform: scale(1); filter: drop-shadow(0 0 2px #6366f1); }
+  to { transform: scale(1.15); filter: drop-shadow(0 0 8px #818cf8); }
+}
+
+/* Progress Bar Logic */
+.ai-progress-bar {
+  width: 100%;
+  height: 4px;
+  background: #e2e8f0;
+  border-radius: 2px;
+  overflow: hidden;
+  margin: 10px 0;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #6366f1, #a855f7);
+  width: 0%;
+  animation: progress-load 4s ease-in-out forwards;
+}
+
+@keyframes progress-load {
+  0% { width: 0%; }
+  30% { width: 45%; }
+  70% { width: 85%; }
+  100% { width: 100%; }
+}
+
+/* --- The Laser Line Overlay --- */
+.ai-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background: rgba(99, 102, 241, 0.05);
+}
+
+.scan-line {
+  width: 100%;
+  height: 3px;
+  background: #6366f1;
+  box-shadow: 0 0 15px 2px #6366f1;
+  position: absolute;
+  top: 0;
+  animation: laser-move 2.5s infinite linear;
+}
+
+@keyframes laser-move {
+  0% { top: 0%; }
+  50% { top: 100%; }
+  100% { top: 0%; }
+}
+
+.blur-scan {
+  filter: blur(1px) grayscale(0.3);
+  transition: all 0.5s ease;
+}
+
+/* --- Table Highlighting for AI Errors --- */
+
+.row-uncertain {
+  background-color: #fffbeb !important; /* Soft Amber */
+}
+
+.row-uncertain .cell-input input {
+  border: 1px solid #f59e0b !important;
+  background-color: #fef3c7;
+}
+
+.badge-uncertain {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 12px;
+  border: 1px solid #f59e0b;
+  font-weight: 600;
+  margin-left: 10px;
+}
+
+.badge-uncertain .material-icons {
+  font-size: 12px;
+}
+
+/* --- General Theme Improvements --- */
+.static-program-info {
+  font-size: 0.85rem;
+  color: #64748b;
+  font-weight: 500;
+  padding: 5px 10px;
+  background: #f1f5f9;
+  border-radius: 4px;
+  display: inline-block;
+}
+/* Sidebar Header Styling */
+.preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 15px;
+  background: #1e293b; /* Dark Slate */
+  color: white;
+  border-radius: 8px 8px 0 0;
+}
+
+/* The "X" Closing Icon */
+.btn-clear-preview {
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: #94a3b8;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.btn-clear-preview:hover {
+  background: #ef4444; /* Danger Red */
+  color: white;
+  transform: rotate(90deg);
+}
+
+/* Reset View Button */
+.btn-reset-view {
+  width: calc(100% - 20px);
+  margin: 10px;
+  padding: 8px;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  color: #475569;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-reset-view:hover {
+  background: #e2e8f0;
+  color: #1e293b;
+}
+
+.image-viewport {
+  position: relative;
+  height: 450px; /* Set a fixed height */
+  background: #0f172a;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.zoomable-bill {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 
-
-
-/* ============================================================
-   PROFESSIONAL RESPONSIVE FRAMEWORK (Refined)
-   ============================================================ */
-
-/* --- 1. Base Scaling (Global) --- */
-:root {
-  --gutter: 1.5rem;
+.pagination-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+  gap: 20px;
+  background: white;
+  border-top: 1px solid #eee;
 }
 
-/* --- 2. Extra Large & Large (1200px+) --- */
-@media (min-width: 1200px) {
-  .portal-container { 
-    padding: 2rem 4rem; 
-    max-width: 1600px; 
-    margin: 0 auto; 
-  }
-  .main-inventory-grid { 
-    gap: 2.5rem; /* Increased spacing for wide displays */
-  }
+.p-btn {
+  background: #f8f9fa;
+  border: 1px solid #ddd;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
 }
 
-/* --- 3. Medium to Large (992px - 1199px) --- */
-@media (max-width: 1199px) {
-  .portal-container { padding: 1.5rem 2rem; }
-  .main-inventory-grid { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
-  .floating-action-bar { width: 92%; padding: 1.2rem 2rem; }
+.p-btn:hover:not(:disabled) {
+  background: #e9ecef;
+  border-color: #ccc;
 }
 
-/* --- 4. Tablet Portrait to Landscape (768px - 991px) --- */
-@media (max-width: 991px) {
-  .header-content { 
-    flex-direction: column; 
-    align-items: flex-start; /* Professional left-alignment */
-    gap: 1.5rem; 
-  }
-
-  .top-dashboard-grid { 
-    grid-template-columns: repeat(2, 1fr); 
-  }
-
-  .main-inventory-grid { 
-    grid-template-columns: 1fr; /* Stack tables vertically for readability */
-    margin-bottom: 220px; 
-  }
-
-  .floating-action-bar {
-    left: 50%;
-    transform: translateX(-50%);
-    flex-direction: row; /* Keep inputs side-by-side if they fit */
-    flex-wrap: wrap;
-    padding: 1.5rem;
-    border-radius: 20px;
-  }
-
-  .footer-inputs { 
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    width: 100%;
-    gap: 1rem;
-  }
-
-  .footer-actions { 
-    width: 100%;
-    justify-content: space-between;
-    margin-top: 1.5rem;
-    padding-top: 1rem;
-    border-top: 1px solid rgba(255,255,255,0.1);
-  }
+.p-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
-/* --- 5. Mobile Devices (Under 768px) --- */
-@media (max-width: 767px) {
-  .portal-container { padding: 1rem; }
-  
-  .header-text h1 { font-size: 1.5rem; letter-spacing: -0.02em; }
-
-  /* Dashboard Stats Refinement */
-  .top-dashboard-grid { 
-    grid-template-columns: 1fr; 
-    gap: 1rem;
-  }
-
-  .stat-card { 
-    padding: 1.25rem; 
-    justify-content: space-between; 
-  }
-
-  /* Professional "Card" view for Tables on Mobile */
-  .portal-table, .portal-table tbody, .portal-table tr, .portal-table td {
-    display: block;
-    width: 100%;
-  }
-
-  .portal-table thead { display: none; } /* Hide headers */
-
-  .portal-table tr {
-    margin-bottom: 1rem;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
-    padding: 0.5rem 0;
-  }
-
-  .portal-table td {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0.75rem 1rem;
-    text-align: right;
-    border-bottom: 1px solid #f1f5f9;
-  }
-
-  .portal-table td:last-child { border-bottom: none; }
-
-  /* Inject Table Labels on Mobile */
-  .portal-table td::before {
-    content: attr(data-label);
-    font-weight: 600;
-    font-size: 0.75rem;
-    color: #64748b;
-    text-transform: uppercase;
-    text-align: left;
-  }
-
-  /* Floating Bar Mobile - Stacked */
-  .floating-action-bar {
-    width: calc(100% - 2rem);
-    bottom: 1rem;
-    padding: 1.25rem;
-    gap: 1.25rem;
-  }
-
-  .footer-inputs { 
-    grid-template-columns: 1fr; /* Stack inputs on mobile */
-  }
-
-  .footer-actions { 
-    flex-direction: column; 
-    gap: 1.25rem;
-    align-items: stretch;
-  }
-
-  .total-summary { 
-    text-align: center; 
-    background: rgba(255,255,255,0.05);
-    padding: 10px;
-    border-radius: 12px;
-  }
-
-  .confirm-btn { 
-    width: 100%; 
-    justify-content: center; 
-    padding: 16px; 
-  }
-
-  .main-inventory-grid { 
-    margin-bottom: 380px; /* More space for the larger mobile footer */
-  }
+.p-info {
+  font-size: 14px;
+  color: #666;
 }
 
-/* --- 6. Extra Small (Below 480px) --- */
-@media (max-width: 480px) {
-  .toggle-group { width: 100%; }
-  .toggle-group button { flex: 1; font-size: 0.8rem; padding: 10px 4px; }
-  .stat-card .material-icons { display: none; }
-}
-
-
-
-
-/* --- 5. Mobile Devices (Under 768px) --- */
-@media (max-width: 767px) {
-  .portal-container { padding: 1rem; }
-  
-  .header-text h1 { font-size: 1.5rem; letter-spacing: -0.02em; }
-
-  /* Dashboard Stats Refinement */
-  .top-dashboard-grid { 
-    grid-template-columns: 1fr; 
-    gap: 1rem;
-  }
-
-  .stat-card { 
-    padding: 1.25rem; 
-    justify-content: space-between; 
-  }
-
-  /* Professional "Card" view for Tables on Mobile */
-  .portal-table, .portal-table tbody, .portal-table tr, .portal-table td {
-    display: block;
-    width: 100%;
-  }
-
-  .portal-table thead { display: none; } 
-
-  .portal-table tr {
-    margin-bottom: 1rem;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
-    padding: 0.8rem 0; /* Slightly more padding */
-    background: #fff;
-  }
-
-  .portal-table td {
-    display: flex; 
-    justify-content: space-between; 
-    align-items: center; 
-    padding: 10px 15px; 
-    border-bottom: 1px solid #f1f5f9;
-  }
-
-  /* --- FIX: Center the Stepper Buttons --- */
-  .portal-table td:has(.stepper), 
-  .portal-table td.stepper-cell {
-    justify-content: center !important; /* Forces center alignment */
-    padding: 15px;
-    background: #f8fafc; /* Subtle background to separate action area */
-  }
-
-  .stepper {
-    margin: 0 auto; /* Centers the actual stepper component */
-  }
-
-  .portal-table td:last-child { border-bottom: none; }
-
-  /* Inject Table Labels on Mobile */
-  .portal-table td::before {
-    content: attr(data-label);
-    font-weight: 600;
-    font-size: 0.75rem;
-    color: #64748b;
-    text-transform: uppercase;
-    text-align: left;
-    margin-right: 10px;
-  }
-
-  /* Hide label for the stepper cell to give it full width */
-  .portal-table td:has(.stepper)::before {
-    display: none; 
-  }
-
-  /* Floating Bar Mobile - Stacked */
-  .floating-action-bar {
-    width: calc(100% - 2rem);
-    bottom: 1rem;
-    padding: 1.25rem;
-    gap: 1.25rem;
-  }
-
-  .footer-inputs { 
-    grid-template-columns: 1fr; 
-  }
-
-  .footer-actions { 
-    flex-direction: column; 
-    gap: 1.25rem;
-    align-items: stretch;
-  }
-
-  .total-summary { 
-    text-align: center; 
-    background: rgba(255,255,255,0.05);
-    padding: 10px;
-    border-radius: 12px;
-  }
-
-  .confirm-btn { 
-    width: 100%; 
-    justify-content: center; 
-    padding: 16px; 
-  }
-
-  .main-inventory-grid { 
-    margin-bottom: 380px; 
-  }
+.p-info strong {
+  color: var(--primary-color, #2c3e50);
 }

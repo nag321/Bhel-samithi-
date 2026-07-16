@@ -10,7 +10,19 @@ export class EmailService {
 
   constructor(private http: HttpClient) { }
 
-  // Calls the PostMapping endpoint we created earlier
+  /** * Sends a low stock alert to the backend.
+   * payload matches the parameters in your Java EmailServiceImpl
+   */
+  sendLowStockAlert(payload: { 
+    itemName: string, 
+    category: string, 
+    currentStock: number, 
+    unit: string 
+  }): Observable<string> {
+    return this.http.post(`${this.apiUrl}/low-stock-alert`, payload, { responseType: 'text' });
+  }
+
+  /** Keep your simple test method if you just want to ping the server */
   sendTestAlert(): Observable<string> {
     return this.http.post(`${this.apiUrl}/test-alert`, {}, { responseType: 'text' });
   }

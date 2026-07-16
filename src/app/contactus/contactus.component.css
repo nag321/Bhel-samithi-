@@ -1,452 +1,194 @@
-:root {
-    --primary-color: #4f46e5;
-    --primary-light: #818cf8;
-    --text-dark: #1f2937;
-    --text-light: #6b7280;
-    --bg-white: #ffffff;
-    /* New gradient colors */
-    --gradient-start: #eef2ff;
-    --gradient-end: #e0e7ff;
-}
-
-body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    /* Added a beautiful soft gradient background */
-    background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
-    margin: 0;
-    padding: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-}
-
-/* Added a section wrapper for extra padding on small screens */
+/* ==========================================================================
+   CONTACT SECTION MODERN INTEGRATION SHEET
+   ========================================================================== */
 .contact-section {
-    width: 100%;
-    padding: 40px 0;
-    display: flex;
-    justify-content: center;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: #f8fafc; /* Matching soft grey layout backdrop */
+  padding: 80px 0;
+  overflow: hidden;
 }
 
-.container {
-    width: 90%;
-    max-width: 1100px;
+.contact-section .container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
+/* Two-Column Responsive Split Grid */
 .contact-wrapper {
-    display: flex;
-    flex-wrap: wrap;
-    background: var(--bg-white);
-    border-radius: 20px;
-    overflow: hidden;
-    /* Enhanced shadow for depth against the new background */
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 50px;
+  align-items: stretch;
 }
 
-/* Contact Info Styling */
-.contact-info {
-    flex: 1 1 400px;
-    padding: 60px;
-    background: var(--bg-white);
+/* --- Left Side Typography & Headings --- */
+.contact-heading-group {
+  margin-bottom: 20px;
+  animation: slideFadeUp 0.6s ease forwards;
 }
 
-.contact-info h2 {
-    font-size: 2.5rem;
-    color: var(--text-dark);
-    margin-bottom: 15px;
-    font-weight: 700;
+.contact-heading-group h2 {
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: #831843; /* Rich corporate maroon */
+  margin: 10px 0 0 0;
 }
 
-.contact-info p {
-    color: var(--text-light);
-    margin-bottom: 40px;
-    line-height: 1.6;
+.contact-heading-group h2 span {
+  color: #d97706; /* Core gold accent token */
 }
 
-.info-item {
-    display: flex;
-    align-items: flex-start;
-    margin-bottom: 30px;
+.contact-subtext {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: #64748b;
+  margin: 0 0 35px 0;
 }
 
-.info-item i {
-    font-size: 1.5rem;
-    color: var(--primary-color);
-    background: #f3f4ff; /* Light indigo tint */
-    padding: 15px;
-    border-radius: 12px;
-    margin-right: 20px;
-    transition: transform 0.3s ease;
+/* --- Floating Info Cards UI --- */
+.info-cards-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-bottom: 35px;
 }
 
-.info-item:hover i {
-    transform: scale(1.1);
+.info-item-card {
+  background: #ffffff;
+  border-radius: 16px; /* Beautifully curved corners */
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 0 10px 30px rgba(131, 24, 67, 0.03);
+  border: 1px solid rgba(131, 24, 67, 0.02);
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-.info-item h4 {
-    margin: 0 0 5px 0;
-    color: var(--text-dark);
+.info-item-card:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 20px 40px rgba(131, 24, 67, 0.06);
+  border-left: 4px solid #831843;
+}
+
+/* Sleek Icon Enclosures */
+.info-item-card .icon-box {
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, #831843 0%, #be185d 100%);
+  color: #ffffff;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(131, 24, 67, 0.15);
+}
+
+.info-content h4 {
+  margin: 0 0 4px 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.info-content p {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.5;
+  color: #475569;
+}
+
+.contact-link {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.contact-link:hover {
+  color: #be185d;
+}
+
+/* --- Modern Circular Social Anchors --- */
+.social-links-container {
+  display: flex;
+  gap: 12px;
+}
+
+.social-circle-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 1.05rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+  border: 1px solid #f1f5f9;
+  transition: all 0.3s ease;
+}
+
+.social-circle-btn:hover {
+  background: linear-gradient(135deg, #831843 0%, #be185d 100%);
+  color: #ffffff;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(131, 24, 67, 0.2);
+}
+
+/* --- Right Side: Map Container Block --- */
+.contact-map-card {
+  background: #ffffff;
+  padding: 12px;
+  border-radius: 24px; /* Distinct curved layout borders */
+  box-shadow: 0 10px 30px rgba(131, 24, 67, 0.04);
+  border: 1px solid rgba(0, 0, 0, 0.03);
+  min-height: 450px;
+  overflow: hidden;
+  transition: box-shadow 0.4s ease;
+}
+
+.contact-map-card:hover {
+  box-shadow: 0 20px 40px rgba(131, 24, 67, 0.08);
+}
+
+.contact-map-card iframe {
+  border-radius: 16px;
+  display: block;
+  height: 100%;
+}
+
+/* ==========================================================================
+   RESPONSIVE COMPATIBILITY (MEDIA QUERIES)
+   ========================================================================== */
+@media (max-width: 992px) {
+  .contact-wrapper {
+    grid-template-columns: 1fr; /* Formats cleanly into single column stack */
+    gap: 40px;
+  }
+  
+  .contact-map-card {
+    min-height: 400px;
+  }
+}
+
+@media (max-width: 576px) {
+  .contact-heading-group h2 {
+    font-size: 1.85rem;
+  }
+  
+  .info-item-card {
+    padding: 16px 20px;
+    gap: 16px;
+  }
+  
+  .info-item-card .icon-box {
+    width: 44px;
+    height: 44px;
     font-size: 1.1rem;
-}
-
-.info-item p {
-    margin: 0;
-    font-size: 0.95rem;
-}
-
-/* Social Icons */
-.social-links {
-    margin-top: 40px;
-    display: flex;
-    gap: 15px;
-}
-
-.social-links a {
-    text-decoration: none;
-    color: var(--text-light);
-    font-size: 1.2rem;
-    width: 45px;
-    height: 45px;
-    background: #f9fafb;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    transition: all 0.3s ease;
-}
-
-.social-links a:hover {
-    color: white;
-    background: var(--primary-color);
-    transform: translateY(-3px);
-}
-
-/* Map Styling */
-.contact-map {
-    flex: 1 1 400px;
-    min-height: 450px;
-    background: #e5e7eb;
-}
-
-.contact-map iframe {
-    width: 100%;
-    height: 100%;
-    border: none;
-    /* Makes the map look more integrated with the UI */
-    filter: contrast(1.1) brightness(0.9);
-}
-
-/* Responsive adjustments */
-@media (max-width: 768px) {
-    .contact-info {
-        padding: 40px 25px;
-    }
-    .contact-map {
-        min-height: 350px;
-    }
-    .contact-info h2 {
-        font-size: 2rem;
-    }
-}
-
-
-
-/* Carousel Container */
-.carousel-section {
-    width: 100%;
-    height: 70vh; /* Takes 70% of the screen height */
-    overflow: hidden;
-    position: relative;
-    background: #000;
-}
-
-.carousel-container {
-    width: 100%;
-    height: 100%;
-    position: relative;
-}
-
-.video-wrapper {
-    width: 100%;
-    height: 100%;
-}
-
-.video-slide {
-    width: 100%;
-    height: 100%;
-    position: relative;
-}
-
-/* The actual Video styling */
-.bg-video {
-    width: 100%;
-    height: 100%;
-    object-fit: cover; /* Ensures video fills the space without stretching */
-}
-
-/* Dark Overlay for Text Readability */
-.video-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.7));
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    color: white;
-}
-
-.overlay-text h1 {
-    font-size: 3.5rem;
-    margin: 10px 0;
-    font-weight: 700;
-    text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
-}
-
-.category-tag {
-    background: var(--spiritual-gold, #f59e0b);
-    padding: 5px 15px;
-    border-radius: 20px;
-    font-size: 0.9rem;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-}
-
-/* Controls */
-.carousel-controls {
-    position: absolute;
-    top: 50%;
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    padding: 0 30px;
-    transform: translateY(-50%);
-}
-
-.control-btn {
-    background: rgba(255, 255, 255, 0.2);
-    border: none;
-    color: white;
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    cursor: pointer;
-    backdrop-filter: blur(5px);
-    transition: 0.3s;
-}
-
-.control-btn:hover {
-    background: var(--spiritual-gold, #f59e0b);
-}
-
-.carousel-dots {
-    position: absolute;
-    bottom: 30px;
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-}
-
-.dot {
-    width: 12px;
-    height: 12px;
-    background: rgba(255,255,255,0.5);
-    border-radius: 50%;
-    cursor: pointer;
-}
-
-.dot.active {
-    background: white;
-    width: 30px;
-    border-radius: 10px;
-}
-
-/* Explore Button */
-.explore-btn {
-    margin-top: 20px;
-    padding: 12px 30px;
-    border: 2px solid white;
-    background: transparent;
-    color: white;
-    font-weight: 600;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.explore-btn:hover {
-    background: white;
-    color: #000;
-}
-
-@media (max-width: 768px) {
-    .overlay-text h1 { font-size: 2rem; }
-    .carousel-section { height: 50vh; }
-}
-
-
-
-/* --- RESPONSIVE MEDIA QUERIES --- */
-
-/* 1. Large Desktops (1400px+) */
-@media (min-width: 1400px) {
-    .container { max-width: 1200px; }
-    .overlay-text h1 { font-size: 4.5rem; } /* Extra impact on big screens */
-}
-
-/* 2. Tablets & Laptops (992px - 1200px) */
-@media (max-width: 1199px) {
-    .contact-info { padding: 40px; }
-    .overlay-text h1 { font-size: 3rem; }
-}
-
-/* 3. Portrait Tablets (768px - 991px) */
-@media (max-width: 991px) {
-    .contact-wrapper {
-        flex-direction: column; /* Stack Info and Map */
-    }
-
-    .contact-info, .contact-map {
-        flex: 1 1 100%;
-        min-height: auto;
-    }
-
-    .contact-map {
-        height: 400px; /* Explicit height for map when stacked */
-    }
-
-    .carousel-section {
-        height: 60vh;
-    }
-}
-
-/* 4. Large Mobile Phones (576px - 767px) */
-@media (max-width: 767px) {
-    .contact-section {
-        padding: 20px 0;
-    }
-
-    .contact-info h2 {
-        font-size: 1.8rem;
-        text-align: center;
-    }
-
-    .info-item {
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-    }
-
-    .info-item i {
-        margin-right: 0;
-        margin-bottom: 15px;
-    }
-
-    .social-links {
-        justify-content: center;
-    }
-
-    /* Carousel Adjustments */
-    .carousel-section {
-        height: 50vh;
-    }
-
-    .overlay-text h1 {
-        font-size: 1.75rem;
-        padding: 0 15px;
-    }
-
-    .category-tag {
-        font-size: 0.75rem;
-    }
-
-    .carousel-controls {
-        padding: 0 10px;
-    }
-
-    .control-btn {
-        width: 40px;
-        height: 40px;
-    }
-}
-
-/* 5. Small Mobile Phones (Under 575px) */
-@media (max-width: 575px) {
-    .contact-info {
-        padding: 30px 20px;
-    }
-
-    .contact-info p {
-        margin-bottom: 25px;
-        font-size: 0.9rem;
-    }
-
-    .contact-map {
-        height: 300px;
-    }
-
-    .explore-btn {
-        padding: 10px 20px;
-        font-size: 0.85rem;
-    }
-
-    .dot.active {
-        width: 20px; /* Slightly smaller dots */
-    }
-}
-
-.contact-wrapper {
-    display: flex;
-    gap: 40px;
-    align-items: stretch;
-    flex-wrap: wrap; /* Helps on mobile */
-}
-
-.contact-info, .contact-map {
-    flex: 1;
-    min-width: 300px; /* Ensures they don't get too small */
-}
-
-.contact-map {
-    height: 450px; /* Define a fixed height for the map container */
-    border-radius: 15px;
-    overflow: hidden;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-}
-
-.contact-map iframe {
-    width: 100%;
-    height: 100%;
-    border: none;
-}
-
-
-
-.contact-wrapper {
-    display: flex;
-    gap: 40px;
-    align-items: stretch;
-    flex-wrap: wrap; /* Helps on mobile */
-}
-
-.contact-info, .contact-map {
-    flex: 1;
-    min-width: 300px; /* Ensures they don't get too small */
-}
-
-.contact-map {
-    height: 450px; /* Define a fixed height for the map container */
-    border-radius: 15px;
-    overflow: hidden;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-}
-
-.contact-map iframe {
-    width: 100%;
-    height: 100%;
-    border: none;
+  }
 }

@@ -1,0 +1,114 @@
+<div class="school-container">
+    <div class="page-header">
+      <div class="header-text">
+        <h2><i class="fas fa-school"></i> School Master Management</h2>
+        <p>Configure and manage participating schools for the breakfast program.</p>
+      </div>
+    </div>
+  
+    <div class="main-content">
+      <div class="form-card">
+        <div class="card-title">
+          <h3>{{ isEditMode ? 'Update School' : 'Register New School' }}</h3>
+          <p class="subtitle">Enter the details below</p>
+        </div>
+        
+        <form (ngSubmit)="saveSchool()" #schoolForm="ngForm" class="modern-form">
+          <div class="form-group">
+            <label for="schoolName">School Name <span class="required">*</span></label>
+            <input type="text" 
+                   id="schoolName" 
+                   name="schoolName" 
+                   [(ngModel)]="newSchool.schoolName" 
+                   required 
+                   #sName="ngModel"
+                   placeholder="e.g., ZP High School">
+            <div class="error-msg" *ngIf="sName.invalid && sName.touched">Name is required</div>
+          </div>
+  
+          <div class="form-group">
+            <label for="schoolCode">School Code (Optional)</label>
+            <input type="text" 
+                   id="schoolCode" 
+                   name="schoolCode" 
+                   [(ngModel)]="newSchool.schoolCode" 
+                   placeholder="e.g. SCH-001">
+            <small class="hint">Leave blank if not available</small>
+          </div>
+  
+          <div class="form-group">
+            <label for="location">Location <span class="required">*</span></label>
+            <input type="text" 
+                   id="location" 
+                   name="location" 
+                   [(ngModel)]="newSchool.location" 
+                   required 
+                   #sLoc="ngModel"
+                   placeholder="City or Village Name">
+            <div class="error-msg" *ngIf="sLoc.invalid && sLoc.touched">Location is required</div>
+          </div>
+  
+          <div class="button-row">
+            <button type="submit" 
+                    [disabled]="!schoolForm.valid" 
+                    [class.btn-update]="isEditMode" 
+                    class="btn-save">
+              <i [class]="isEditMode ? 'fas fa-sync' : 'fas fa-plus-circle'"></i>
+              {{ isEditMode ? 'Update School' : 'Register School' }}
+            </button>
+            
+            <button type="button" 
+                    *ngIf="isEditMode" 
+                    (click)="resetForm()" 
+                    class="btn-cancel">
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+  
+      <div class="list-card">
+        <div class="list-header">
+          <h3>Registered Schools</h3>
+          <span class="count-badge">{{ schools.length }} Total</span>
+        </div>
+        
+        <div class="table-wrapper">
+          <table class="modern-table">
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>School Name</th>
+                <th>Location</th>
+                <th>Status</th>
+                <th class="text-center">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let school of schools">
+                <td><span class="code-pill">{{ school.schoolCode || 'N/A' }}</span></td>
+                <td><strong>{{ school.schoolName }}</strong></td>
+                <td>{{ school.location }}</td>
+                <td>
+                  <span class="status-indicator" [class.active]="school.isActive">
+                    {{ school.isActive ? 'Active' : 'Inactive' }}
+                  </span>
+                </td>
+                <td class="text-center">
+                  <button class="action-btn edit" (click)="editSchool(school)" title="Edit">
+                    <i class="fas fa-pencil-alt"></i>
+                  </button>
+                  <!-- <button class="action-btn delete" (click)="deleteSchool(school.id!)" title="Delete">
+                    <i class="fas fa-trash"></i>
+                  </button> -->
+                </td>
+              </tr>
+              <tr *ngIf="schools.length === 0">
+                <td colspan="5" class="empty-state">No schools registered yet.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>

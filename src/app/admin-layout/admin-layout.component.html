@@ -22,7 +22,7 @@
         </div>
 
         <div class="profile-dropdown" *ngIf="isUserMenuOpen">
-          <button (click)="resetPassword()">
+          <button (click)="onResetPassword()">
             <span class="material-icons">lock_reset</span> Reset Password
           </button>
           <hr>
@@ -67,6 +67,10 @@
           <span class="material-icons">menu_book</span>
           <span class="link-text">Master Breakfast</span>
         </li>
+        <li (click)="navTo('school')" [class.active]="currentRoute === 'school'">
+          <span class="material-icons">school</span>
+          <span class="link-text">Schools</span>
+        </li>
   
         <div class="nav-section-label" *ngIf="!isSidebarCollapsed">Master Data</div>
   
@@ -82,7 +86,8 @@
           <span class="material-icons">auto_awesome</span>
           <span class="link-text">Decoration</span>
         </li>
-  
+       
+       
         <li (click)="navTo('user-management')" [class.active]="currentRoute === 'user-management'">
           <span class="material-icons">manage_accounts</span>
           <span class="link-text">User Management</span>

@@ -1,5 +1,5 @@
 
-import { Component,OnInit, OnDestroy,Inject, PLATFORM_ID } from '@angular/core';
+import { Component,ElementRef,Inject, PLATFORM_ID, QueryList, ViewChildren } from '@angular/core';
 import { CommonModule ,isPlatformBrowser} from '@angular/common';
 
 
@@ -10,61 +10,48 @@ import { CommonModule ,isPlatformBrowser} from '@angular/common';
   templateUrl: './sliders.component.html',
   styleUrl: './sliders.component.css'
 })
-export class SlidersComponent  implements OnInit, OnDestroy{
-
-  currentIndex: number = 0;
-  totalSlides: number = 4;
-  intervalId: any;
-
-  images = [
-    'assets/images/N4 .png',
-    'assets/images/N6.png',
-    'assets/images/N2.png',
-    'assets/images/N5.png'
-    
-     // add your other images here
-    
+export class SlidersComponent  {
+  slides = [
+    { type: 'video', src: 'assets/images/Dharsan.mp4' },
+    { type: 'image', src: 'assets/images/N4.png' }
   ];
 
-  constructor(@Inject(PLATFORM_ID) private platformId: Object) {}
+  currentIndex = 0;
 
-  ngOnInit() {
-    // Only start the timer if we are in the browser to avoid Error 4002
-    if (isPlatformBrowser(this.platformId)) {
-      this.startAutoPlay();
-    }
-  }
+  // This finds the <video> tag in your HTML
+  @ViewChildren('videoPlayer') videoPlayers!: QueryList<ElementRef<HTMLVideoElement>>;
 
-  startAutoPlay() {
-    this.intervalId = setInterval(() => {
-      this.nextSlide();
-    }, 5000);
+  ngAfterViewInit() {
+    // Force the video to play as soon as the page loads
+    this.playCurrentVideo();
   }
 
   nextSlide() {
-    this.currentIndex = (this.currentIndex + 1) % this.totalSlides;
+    this.currentIndex = (this.currentIndex + 1) % this.slides.length;
+    this.playCurrentVideo();
   }
 
   prevSlide() {
-    this.currentIndex = (this.currentIndex - 1 + this.totalSlides) % this.totalSlides;
-    this.resetTimer();
+    this.currentIndex = (this.currentIndex - 1 + this.slides.length) % this.slides.length;
+    this.playCurrentVideo();
   }
 
-  goToSlide(index: number) {
-    this.currentIndex = index;
-    this.resetTimer();
+  private playCurrentVideo() {
+    // Wait a tiny bit for the slide transition to start
+    setTimeout(() => {
+      this.videoPlayers.forEach((player, index) => {
+        const video = player.nativeElement;
+        if (index === this.currentIndex) {
+          video.muted = true; // Extra insurance for autoplay
+          video.play().catch(err => console.log("Autoplay blocked, waiting for user click"));
+        } else {
+          video.pause();
+        }
+      });
+    }, 100);
+  }
   }
 
-  resetTimer() {
-    if (isPlatformBrowser(this.platformId) && this.intervalId) {
-      clearInterval(this.intervalId);
-      this.startAutoPlay();
-    }
-  }
 
-  ngOnDestroy() {
-    if (this.intervalId) {
-      clearInterval(this.intervalId);
-    }
-  }
-}
+
+

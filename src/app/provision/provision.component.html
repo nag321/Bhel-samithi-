@@ -2,216 +2,263 @@
   
   <header class="portal-header">
     <div class="header-content">
-      <div class="header-text">
-        <h1>Inventory Dashboard</h1>
-        <p>BHEL Samithi Management • {{ entryDate | date:'fullDate' }}</p>
+      <div class="brand">
+        <div class="logo-icon"><span class="material-icons">inventory</span></div>
+        <div class="header-text">
+          <h1>Inventory Control</h1>
+          <p>BHEL Samithi Management System</p>
+        </div>
       </div>
-      <div class="toggle-group">
-        <button [class.active]="entryMode === 'PURCHASE'" (click)="entryMode = 'PURCHASE'; calculateActiveTotal()">
-          <span class="material-icons">shopping_cart</span> Purchase
+      
+      <div class="action-selector">
+        <button class="btn-mode" [class.active]="entryMode === 'PURCHASE'" (click)="setMode('PURCHASE')">
+          <span class="material-icons">add_shopping_cart</span> <span>PURCHASE</span>
         </button>
-        <button [class.active]="entryMode === 'CONSUMPTION'" (click)="entryMode = 'CONSUMPTION'; calculateActiveTotal()">
-          <span class="material-icons">inventory_2</span> Usage
+        <button class="btn-mode" [class.active]="entryMode === 'CONSUMPTION'" (click)="setMode('CONSUMPTION')">
+          <span class="material-icons">restaurant</span> <span>CONSUMPTION</span>
         </button>
       </div>
     </div>
   </header>
 
-  <div class="top-dashboard-grid">
-    <div class="stats-box">
-      <div class="stat-card blue">
-        <span class="material-icons">payments</span>
-        <div class="stat-vals">
-          <small>Monthly Spend</small>
-          <h3>₹{{ currentSummary.totalSpent | number:'1.0-0' }}</h3>
+  <main class="portal-body">
+    
+    <section class="grid-overlay" *ngIf="isSheetOpen && entryMode === 'PURCHASE'">
+      <div class="inventory-card ai-scanner-card">
+        <div class="ai-header">
+          <div class="ai-title">
+            <span class="material-icons" [class.pulse-ai]="isScanning">psychology</span>
+            <div>
+              <h3>
+                AI Bill Assistant
+                <span class="retry-badge" *ngIf="isScanning && retryCount > 0">
+                  <span class="material-icons rotating">sync</span> 
+                  Retry {{ retryCount }}/2
+                </span>
+              </h3>
+              <p>Scan your purchase bills to auto-fill inventory items</p>
+            </div>
+          </div>
+          
+          <div class="ai-upload-wrapper">
+            <input type="file" #billInput (change)="onBillScan($event)" hidden accept="image/*">
+            <button class="btn-scan-trigger" (click)="billInput.click()" [disabled]="isScanning">
+              <span class="material-icons">{{ isScanning ? 'sync' : 'document_scanner' }}</span>
+              {{ isScanning ? 'AI ANALYZING BILL...' : 'SCAN PURCHASE BILL' }}
+            </button>
+          </div>
+        </div>
+
+        <div class="ai-progress-bar" *ngIf="isScanning">
+          <div class="progress-fill"></div>
+        </div>
+
+        <div class="ai-tips">
+          <span class="badge" *ngIf="!isScanning">Tip:</span> 
+          <span *ngIf="!isScanning">Ensure the bill is well-lit for best results.</span>
+          <span *ngIf="isScanning" class="loading-text">Identifying items and extracting prices...</span>
         </div>
       </div>
-      <div class="stat-card orange">
-        <span class="material-icons">history</span>
-        <div class="stat-vals">
-          <small>Usage Logs</small>
-          <h3>{{ currentSummary.consumptionRecords }} Entries</h3>
+    </section>
+
+    <section class="grid-overlay" *ngIf="isSheetOpen">
+      <div class="split-view-container" [class.full-width-mode]="entryMode === 'CONSUMPTION'">
+        
+        <aside class="bill-preview-sidebar" *ngIf="entryMode === 'PURCHASE' && billPreviewUrl">
+          <div class="preview-header">
+            <span class="material-icons">center_focus_strong</span>
+            <span>Focus: {{ activeZoomLabel || 'Full Bill' }}</span>
+            <button class="btn-clear-preview" (click)="billPreviewUrl = null">×</button>
+          </div>
+          <div class="image-viewport">
+            <img [src]="billPreviewUrl" [style.transform]="zoomStyle" class="zoomable-bill" [class.blur-scan]="isScanning">
+            <div class="ai-overlay" *ngIf="isScanning">
+              <div class="scan-line"></div>
+            </div>
+          </div>
+          <button (click)="resetZoom()" class="btn-reset-view">RESET VIEW</button>
+        </aside>
+
+        <div class="grid-overlay-side">
+          <div class="inventory-card excel-card">
+            <div class="card-header excel-bar">
+              <div class="header-left">
+                <span class="sheet-badge">{{ entryMode }} MODE</span>
+                <div class="filter-wrapper">
+                  <span class="material-icons search-icon">search</span>
+                  <input type="text" placeholder="Filter items..." class="filter-input">
+                </div>
+              </div>
+              <div class="header-right">
+                <button class="btn-bulk-save" (click)="saveAllSelected()" [disabled]="!workingRows.length">
+                  <span class="material-icons">cloud_upload</span> SAVE ALL
+                </button>
+                <button class="btn-close-sheet" (click)="closeSheet()">
+                  <span class="material-icons">close</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="table-container">
+              <table class="excel-table">
+                <thead>
+                  <tr>
+                    <th class="chk-col">
+                      <label class="switch-ui">
+                        <input type="checkbox" (change)="toggleAll($event)">
+                        <span class="slider round"></span>
+                      </label>
+                    </th>
+                    <th width="30%">Search Item</th>
+                    <th>Stock</th>
+                    <th>Qty (kg)</th>
+                    <th>Price (₹)</th>
+                    <th width="20%">Program</th>
+                    <th class="text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let row of workingRows; let i = index" 
+                      class="interactive-row" 
+                      [class.row-selected]="row.isSelected"
+                      [class.row-focus]="focusedRowIndex === i">
+                    
+                    <td class="chk-col">
+                      <label class="switch-ui">
+                        <input type="checkbox" [(ngModel)]="row.isSelected">
+                        <span class="slider round"></span>
+                      </label>
+                    </td>
+
+                    <td class="cell-input" (dblclick)="openEntryForm(row)">
+                      <div class="item-name-wrapper">
+                        <input type="text" [(ngModel)]="row.itemName" (change)="onItemSelect(row)" list="provisionList" class="excel-select-search" placeholder="🔍 Search...">
+                        <span class="badge-uncertain" *ngIf="row.isUncertain && entryMode === 'PURCHASE'">
+                          <span class="material-icons">priority_high</span> Verify
+                        </span>
+                      </div>
+                      <datalist id="provisionList">
+                        <option *ngFor="let inv of masterInventory" [value]="inv.itemName"></option>
+                      </datalist>
+                    </td>
+
+                    <td (dblclick)="openEntryForm(row)">
+                      <span *ngIf="row.itemName" class="stock-pill" [class.low]="row.remainingQuantity < 3">
+                        {{ row.remainingQuantity || 0 }} kg
+                      </span>
+                    </td>
+
+                    <td class="cell-input">
+                      <input type="text" [(ngModel)]="row.quantity">
+                    </td>
+
+                    <td class="cell-input">
+                      <input type="number" [(ngModel)]="row.price">
+                    </td>
+
+                    <td class="cell-input">
+                      <div *ngIf="entryMode === 'CONSUMPTION'">
+                        <select [(ngModel)]="row.programName">
+                          <option value="">Select Program...</option>
+                          <option *ngFor="let p of programList" [value]="p.programName">{{p.programName}}</option>
+                        </select>
+                      </div>
+                      <div *ngIf="entryMode === 'PURCHASE'" class="static-program-info">
+                        <span>General Store</span>
+                      </div>
+                    </td>
+
+                    <td class="text-right action-cell">
+                      <button class="action-btn modify" (click)="openEntryForm(row)">
+                        <span class="material-icons">edit_note</span>
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="table-footer">
+                <button class="btn-add-row" (click)="addNewRow()">+ ADD NEW ITEM</button>
+                <div class="bulk-stats" *ngIf="workingRows.length > 0">
+                  Total Items: {{ workingRows.length }}
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <div class="chart-card">
-      <div class="chart-header">
-        <span class="material-icons">trending_up</span>
-        <span>Spending Analytics</span>
+    <section class="history-section" [class.dimmed]="isSheetOpen">
+      <div class="section-title">
+        <div class="title-left">
+          <span class="material-icons">history</span>
+          <h3>Recent Transactions</h3>
+        </div>
+        <div class="h-stats">Total: {{recentEntries.length}} entries</div>
       </div>
-      <div class="canvas-wrapper">
-        <canvas #spendingChart></canvas>
-      </div>
-    </div>
-  </div>
-
-  <div class="main-inventory-grid">
-    <div class="card-table-wrapper">
-      <div class="table-header kitchen-bar">
-        <h3><span class="material-icons">kitchen</span> Kitchen Provisions</h3>
-        <input type="text" [(ngModel)]="kitchenSearchTerm" placeholder="Search...">
-      </div>
-      <div class="table-scroll">
-        <table class="portal-table">
+      <div class="table-responsive-wrapper">
+        <table class="history-table">
           <thead>
             <tr>
-              <th width="80">
-                <button class="toggle-all-btn" [class.on]="allKitchenSelected" (click)="allKitchenSelected = !allKitchenSelected; toggleAllKitchen()">
-                  {{ allKitchenSelected ? 'All On' : 'All Off' }}
-                </button>
-              </th>
-              <th>Item Details</th>
-              <th>Quantity</th>
-              <th width="140">Subtotal & Actions</th>
+              <th>Date</th>
+              <th>Item Name</th>
+              <th>Type</th>
+              <th>Qty</th>
+              <th>Program</th>
             </tr>
           </thead>
           <tbody>
-            <tr *ngFor="let item of filteredKitchen" 
-                [class.disabled-row]="!item.enabled" 
-                [class.selected-row]="item.enabled"
-                [class.editing-row]="item.isEditing">
-              <td>
-                <label class="switch">
-                  <input type="checkbox" [(ngModel)]="item.enabled" (change)="calculateActiveTotal()">
-                  <span class="slider round"></span>
-                </label>
-              </td>
-              <td>
-                <div class="item-info">
-                  <span class="name">
-                    {{item.itemName}}
-                    <span *ngIf="item.isEditing" class="edit-badge">EDITING</span>
-                  </span>
-                  <div class="stock-meta">
-                    <span class="stock" [class.low]="item.availableStock < 4">
-                      Stock: {{item.availableStock}}kg
-                      <span *ngIf="item.availableStock < 4" class="low-label">! LOW</span>
-                    </span>
-                    <span class="avg-price">Avg: ₹{{item.price | number:'1.2-2'}}</span>
-                  </div>
-                </div>
-              </td>
-              <td>
-                <div class="stepper">
-                  <button (click)="updateQty(item, -1)">-</button>
-                  <input type="number" [(ngModel)]="item.quantity" (input)="calculateActiveTotal()">
-                  <button (click)="updateQty(item, 1)">+</button>
-                </div>
-              </td>
-              <td class="price-cell">
-                <div class="subtotal-container">
-                  <div class="row-actions">
-                    <span class="calc-val">₹{{ getRowSubtotal(item) | number:'1.0-0' }}</span>
-                    <button class="icon-btn edit-mode-btn" (click)="enableEditMode(item)" title="Edit Last Entry">
-                      <span class="material-icons">edit_note</span>
-                    </button>
-                  </div>
-                  <input *ngIf="entryMode === 'PURCHASE' && item.enabled" 
-                         type="number" class="mini-price-input" 
-                         [(ngModel)]="item.price" (input)="calculateActiveTotal()"
-                         placeholder="Rate">
-                </div>
-              </td>
+            <tr *ngFor="let entry of paginatedEntries">
+              <td>{{ entry.entryDate | date:'dd-MM-yyyy' }}</td>
+              <td class="font-bold">{{ entry.itemName }}</td>
+              <td><span class="status-badge" [ngClass]="entry.mode?.toLowerCase()">{{ entry.mode }}</span></td>
+              <td>{{ entry.quantity }}</td>
+              <td><span class="program-tag">{{ entry.programName || 'General Store' }}</span></td>
             </tr>
           </tbody>
         </table>
-      </div>
-    </div>
 
-    <div class="card-table-wrapper">
-      <div class="table-header veggie-bar">
-        <h3><span class="material-icons">eco</span> Fresh Vegetables</h3>
-        <input type="text" [(ngModel)]="vegSearchTerm" placeholder="Search...">
+        <div class="pagination-container" *ngIf="recentEntries.length > itemsPerPage">
+          <button class="p-btn" [disabled]="currentPage === 1" (click)="setPage(currentPage - 1)">
+            <span class="material-icons">chevron_left</span>
+          </button>
+          
+          <div class="p-info">
+            Page <strong>{{ currentPage }}</strong> of {{ totalPages }}
+          </div>
+      
+          <button class="p-btn" [disabled]="currentPage === totalPages" (click)="setPage(currentPage + 1)">
+            <span class="material-icons">chevron_right</span>
+          </button>
+        </div>
       </div>
-      <div class="table-scroll">
-        <table class="portal-table">
-          <thead>
-            <tr>
-              <th width="80">
-                <button class="toggle-all-btn" [class.on]="allVegSelected" (click)="allVegSelected = !allVegSelected; toggleAllVeg()">
-                  {{ allVegSelected ? 'All On' : 'All Off' }}
-                </button>
-              </th>
-              <th>Item Details</th>
-              <th>Quantity</th>
-              <th width="140">Subtotal & Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="let item of filteredVeg" 
-                [class.disabled-row]="!item.enabled" 
-                [class.selected-row]="item.enabled"
-                [class.editing-row]="item.isEditing">
-              <td>
-                <label class="switch">
-                  <input type="checkbox" [(ngModel)]="item.enabled" (change)="calculateActiveTotal()">
-                  <span class="slider round"></span>
-                </label>
-              </td>
-              <td>
-                <div class="item-info">
-                  <span class="name">
-                    {{item.itemName}}
-                    <span *ngIf="item.isEditing" class="edit-badge">EDITING</span>
-                  </span>
-                  <div class="stock-meta">
-                    <span class="stock" [class.low]="item.availableStock < 1">
-                      Stock: {{item.availableStock}}kg
-                      <span *ngIf="item.availableStock < 1" class="low-label">! LOW</span>
-                    </span>
-                    <span class="avg-price">Avg: ₹{{item.price | number:'1.2-2'}}</span>
-                  </div>
-                </div>
-              </td>
-              <td>
-                <div class="stepper">
-                  <button (click)="updateQty(item, -1)">-</button>
-                  <input type="number" [(ngModel)]="item.quantity" (input)="calculateActiveTotal()">
-                  <button (click)="updateQty(item, 1)">+</button>
-                </div>
-              </td>
-              <td class="price-cell">
-                <div class="subtotal-container">
-                  <div class="row-actions">
-                    <span class="calc-val">₹{{ getRowSubtotal(item) | number:'1.0-0' }}</span>
-                    <button class="icon-btn edit-mode-btn" (click)="enableEditMode(item)" title="Edit Last Entry">
-                      <span class="material-icons">edit_note</span>
-                    </button>
-                  </div>
-                  <input *ngIf="entryMode === 'PURCHASE' && item.enabled" 
-                         type="number" class="mini-price-input" 
-                         [(ngModel)]="item.price" (input)="calculateActiveTotal()"
-                         placeholder="Rate">
-                </div>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" *ngIf="showModal" (click)="showModal = false">
+    <div class="modal-box" (click)="$event.stopPropagation()">
+      <div class="modal-head">
+        <h3>{{ isUpdateMode ? 'Update' : 'Modify' }} {{ entryMode }}</h3>
+        <button class="close-icon" (click)="showModal = false">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="active-item-banner">Item: {{ activeItem?.itemName }}</div>
+        <div class="form-grid">
+          <div class="field"><label>Quantity</label><input type="text" [(ngModel)]="activeItem.quantity"></div>
+          <div class="field"><label>Price (₹)</label><input type="number" [(ngModel)]="activeItem.price"></div>
+          <div class="field full" *ngIf="entryMode === 'CONSUMPTION'">
+            <label>Consume Program</label>
+            <select [(ngModel)]="activeItem.programName">
+              <option value="">Select Program...</option>
+              <option *ngFor="let p of programList" [value]="p.programName">{{p.programName}}</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn-cancel" (click)="showModal = false">Cancel</button>
+        <button class="btn-save" (click)="confirmModalSave()">Save Changes</button>
       </div>
     </div>
   </div>
-
-  <footer class="floating-action-bar" [class.purchase-footer]="entryMode === 'PURCHASE'">
-    <div class="footer-inputs">
-      <div class="f-field"><label>Date</label><input type="date" [(ngModel)]="entryDate"></div>
-      <div class="f-field">
-        <label>Program</label>
-        <select [(ngModel)]="selectedProgram">
-          <option value="" disabled>Select...</option>
-          <option *ngFor="let p of programList" [value]="p.programName">{{p.programName}}</option>
-        </select>
-      </div>
-    </div>
-    <div class="footer-actions">
-      <div class="total-summary">
-        <small>{{ entryMode === 'PURCHASE' ? 'New Purchase Value' : 'Stock Consumption Value' }}</small>
-        <h2>₹{{ totalActivePrice | number:'1.2-2' }}</h2>
-      </div>
-      <button class="confirm-btn" (click)="submitAllProvisions()" [disabled]="totalActivePrice === 0 || !selectedProgram">
-        <span class="material-icons">check_circle</span> 
-        {{ entryMode === 'PURCHASE' ? 'Complete Purchase' : 'Confirm Consumption' }}
-      </button>
-    </div>
-  </footer>
 </div>

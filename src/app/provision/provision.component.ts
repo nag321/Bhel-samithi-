@@ -1,9 +1,11 @@
-import { Component, ElementRef, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, ViewChild } from '@angular/core';
 import { MasterItem, ProvisionEntry, ProvisionService } from '../provision.service';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Chart, registerables } from 'chart.js';
 import { HttpClient } from '@angular/common/http';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { EmailService } from '../email.service';
 
 Chart.register(...registerables);
 @Component({
@@ -17,242 +19,399 @@ Chart.register(...registerables);
   styleUrl: './provision.component.css'
 })
 export class ProvisionComponent { 
-  @ViewChild('spendingChart') spendingChart!: ElementRef;
-
-  kitchenItemsList: any[] = [];
-  vegetableItemsList: any[] = [];
+  masterInventory: any[] = [];
   programList: any[] = [];
-  entryMode: 'CONSUMPTION' | 'PURCHASE' = 'PURCHASE';
+  recentEntries: any[] = [];
+  workingRows: any[] = [];
+  retryCount: number = 0;
+  isSheetOpen = false;
+  entryMode: 'PURCHASE' | 'CONSUMPTION' = 'PURCHASE';
+  masterSearchTerm = '';
+  showModal = false;
+  activeItem: any = null;
+  isUpdateMode = false;
 
-  kitchenSearchTerm = '';
-  vegSearchTerm = '';
-  entryDate = new Date().toISOString().split('T')[0];
-  selectedProgram = '';
-  totalActivePrice: number = 0;
-  allKitchenSelected = true;
-  allVegSelected = true;
-  currentSummary: any = { totalSpent: 0, consumptionRecords: 0 };
+  readonly PROVISION_LIMIT = 3.0;
+  readonly VEGETABLE_LIMIT = 1.0;
 
-  chart: any;
+  billPreviewUrl: string | null = null;
+  isScanning = false;
+  isZoomed = false;
+  zoomStyle = 'scale(1) translateY(0)';
+  focusedRowIndex: number | null = null;
+  activeZoomLabel = '';
 
-  constructor(private provisionService: ProvisionService,private http: HttpClient) { }
+  modalDate: string = new Date().toISOString().split('T')[0];
+  modalProgram: string = '';
+  snackbarMessage: string = '';
+
+  historyPage = 1;
+  pageSize = 10;
+  currentPage: number = 1;
+  itemsPerPage: number = 10;
+  constructor(
+    private provisionService: ProvisionService,
+    private snackBar: MatSnackBar,
+    private emailService: EmailService
+  ) {}
 
   ngOnInit(): void {
-    this.loadMasterItems();
-    this.loadPrograms();
-    this.refreshSummary();
+    this.loadInitialData();
   }
 
-  ngAfterViewInit() {
-    this.initChart();
-  }
-
-  // --- Chart Logic ---
-  initChart() {
-    const ctx = this.spendingChart.nativeElement.getContext('2d');
-    this.chart = new Chart(ctx, {
-      type: 'line',
-      data: {
-        labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
-        datasets: [{
-          label: 'Spending',
-          data: [0, 0, 0, 0],
-          borderColor: '#3b82f6',
-          backgroundColor: 'rgba(59, 130, 246, 0.1)',
-          fill: true,
-          tension: 0.4
-        }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: { legend: { display: false } },
-        scales: {
-          y: { beginAtZero: true, ticks: { callback: (val) => '₹' + val } },
-          x: { grid: { display: false } }
-        }
-      }
-    });
-  }
-
-  updateChart(data: any) {
-    if (this.chart) {
-      // Logic to spread total monthly spent across weeks for visualization
-      this.chart.data.datasets[0].data = [
-        data.totalSpent * 0.25, data.totalSpent * 0.15,
-        data.totalSpent * 0.35, data.totalSpent * 0.25
-      ];
-      this.chart.update();
-    }
-  }
-
-  // --- Data Loading ---
-  loadMasterItems() {
+  // --- Load initial data ---
+  loadInitialData(): void {
     this.provisionService.getActiveMasterItems().subscribe({
-      next: (data: any[]) => {
-        const mapper = (item: any) => ({
-          itemName: item.itemName,
-          quantity: 0, // Keep as number for easier calculation
-          availableStock: item.currentStock ?? 0,
-          price: item.defaultPrice ?? 0, // This is the Weighted Average price from Backend
-          enabled: false,
-          category: item.category
-        });
-        this.kitchenItemsList = data.filter(i => i.category === 'PROVISION').map(mapper);
-        this.vegetableItemsList = data.filter(i => i.category === 'VEGETABLE').map(mapper);
-        this.calculateActiveTotal();
-      }
-    });
-  }
-
-  loadPrograms() {
-    this.provisionService.getActivePrograms().subscribe(data => this.programList = data);
-  }
-
-  refreshSummary() {
-    const date = new Date();
-    this.provisionService.getMonthlySummary(date.getMonth() + 1, date.getFullYear()).subscribe({
       next: (data) => {
-        this.currentSummary = data;
-        this.updateChart(data);
-      }
+        this.masterInventory = data.map(item => ({
+          ...item,
+          availableStock: Number(item.currentStock ?? 0)
+        }));
+        this.checkAndSendAlerts(this.masterInventory);
+      },
+      error: () => this.showToast('Failed to load inventory items')
+    });
+
+    this.provisionService.getActivePrograms().subscribe(p => this.programList = p);
+    this.loadHistory();
+  }
+
+  loadHistory(): void {
+    this.provisionService.getAll().subscribe(h => {
+      this.recentEntries = h.sort((a, b) =>
+        new Date(b.entryDate).getTime() - new Date(a.entryDate).getTime()
+      );
     });
   }
 
-  // --- Calculations ---
-  getRowSubtotal(item: any): number {
-    // Both modes now use item.price because it holds the master price (Weighted Average)
-    return (item.quantity || 0) * (item.price || 0);
+  // --- Sheet Management ---
+  setMode(mode: 'PURCHASE' | 'CONSUMPTION'): void {
+    this.entryMode = mode;
+    this.isSheetOpen = true;
+    if (this.workingRows.length === 0) {
+      this.addNewRow();
+    }
   }
 
-  calculateActiveTotal() {
-    const kTotal = this.kitchenItemsList
-      .filter(i => i.enabled)
-      .reduce((sum, i) => sum + this.getRowSubtotal(i), 0);
-
-    const vTotal = this.vegetableItemsList
-      .filter(i => i.enabled)
-      .reduce((sum, i) => sum + this.getRowSubtotal(i), 0);
-
-    this.totalActivePrice = kTotal + vTotal;
+  addNewRow(): void {
+    this.workingRows.push({
+      itemId: null,
+      tempItemName: '',
+      itemName: '',
+      availableStock: 0,
+      pendingQty: 1, // default quantity
+      pendingPrice: 0,
+      pendingProgram: '',
+      isSelected: true
+    });
   }
 
-  updateQty(item: any, change: number) {
-    let newQty = (item.quantity || 0) + change;
+  removeRow(index: number): void {
+    this.workingRows.splice(index, 1);
+    if (this.workingRows.length === 0) this.isSheetOpen = false;
+  }
 
-    if (this.entryMode === 'CONSUMPTION' && newQty > item.availableStock) {
-      alert(`Insufficient Stock! Only ${item.availableStock}kg available.`);
+  // --- Item selection ---
+ // --- Item selection ---
+ onItemSelect(row: any) {
+  // 1. Search using row.itemName (matches your HTML ngModel)
+  const selectedItem = this.masterInventory.find(
+      i => i.itemName.toLowerCase() === row.itemName?.toLowerCase()
+  );
+  
+  if (selectedItem) {
+      row.itemId = selectedItem.id;
+      row.itemName = selectedItem.itemName; // Sync exact casing from master
+      
+      // 2. IMPORTANT: Your HTML uses 'row.remainingQuantity' to show stock
+      // We must set this so the "0 kg" text updates
+      row.remainingQuantity = Number(selectedItem.availableStock || 0);
+      
+      // 3. Set default quantity and price
+      row.quantity = "1"; 
+      row.price = selectedItem.defaultPrice || 0;
+      
+      row.category = selectedItem.category;
+      console.log(`✅ Linked: ${row.itemName} | Stock: ${row.remainingQuantity}`);
+  } else {
+      // Reset if no match found
+      row.remainingQuantity = 0;
+  }
+}
+
+  // --- Save logic ---
+  saveAllSelected(): void {
+    // Debug: Check if workingRows actually has data
+    console.log('Current working rows:', this.workingRows);
+  
+    const selectedRows = this.workingRows.filter(row => {
+      // Check if the row is selected
+      const isSelected = row.isSelected === true;
+      
+      // Check for quantity in any available field
+      const qty = Number(row.pendingQty ?? row.quantity ?? 0);
+      
+      return isSelected && qty > 0;
+    });
+  
+    if (selectedRows.length === 0) {
+      this.showToast('⚠️ Please select at least one item and ensure quantity is greater than zero.');
       return;
     }
-
-    item.quantity = Math.max(0, newQty);
-    item.enabled = item.quantity > 0;
-    this.calculateActiveTotal();
-  }
-
-  // --- Submission ---
-  submitAllProvisions(): void {
-    // 1. Filter only selected items with quantity
-    // We include items that have an 'id' (meaning they are being edited) 
-    // or brand new items that are enabled.
-    const itemsToSubmit = [...this.kitchenItemsList, ...this.vegetableItemsList]
-      .filter(i => i.enabled && i.quantity > 0);
   
-    if (itemsToSubmit.length === 0 || !this.selectedProgram) {
-      alert('Please select items and a program.');
-      return;
+    // Rest of your logic...
+    if (this.entryMode === 'CONSUMPTION') {
+      const hasMissingProgram = selectedRows.some(row => !row.pendingProgram && !row.programName);
+      if (hasMissingProgram) {
+        this.showToast('⚠️ Select a Program for all consumption items');
+        return;
+      }
     }
   
-    // 2. Map to the DTO format (Including ID for the update/delta scenario)
-    const payload = itemsToSubmit.map(item => ({
-      id: item.id || null,               // IMPORTANT: Sends ID if in Edit Mode, else null
-      itemName: item.itemName,
-      quantity: item.quantity.toString(), 
-      price: item.price,                 
-      entryDate: this.entryDate,
-      programName: this.selectedProgram,
-      type: item.category,               
+    const payload = selectedRows.map(row => this.mapToPayload(row));
+    this.createNewEntry(payload);
+  }
+  private mapToPayload(row: any): any {
+    return {
+      id: this.isUpdateMode ? row.id : undefined,
+      itemName: row.itemName || row.tempItemName,
+      quantity: String(row.pendingQty ?? row.quantity ?? 0), // fallback for AI scanned rows
+      price: row.pendingPrice ?? row.price ?? 0,
+      entryDate: this.modalDate,
+      programName: this.entryMode === 'PURCHASE' ? 'General Store' : (row.pendingProgram ?? row.programName ?? ''),
+      type: row.category ?? 'PROVISION',
       mode: this.entryMode
-    }));
+    };
+  }
   
-    // 3. Call the service (Using the save-batch endpoint)
-    this.provisionService.saveBulk(payload).subscribe({
+
+  createNewEntry(payloadArray: ProvisionEntry[]): void {
+    this.provisionService.saveBulk(payloadArray).subscribe({
       next: () => {
-        alert(`${this.entryMode} successfully processed!`);
-        
-        // Reset UI States
-        this.totalActivePrice = 0;
-        this.selectedProgram = '';
-        
-        // Clear Edit flags on the local list
-        [...this.kitchenItemsList, ...this.vegetableItemsList].forEach(i => {
-          i.enabled = false;
-          i.isEditing = false;
-          i.id = null; // Clear ID so next entry isn't treated as an update
+        this.handleSuccess(`${payloadArray.length} entries saved successfully`);
+        this.workingRows = [];
+        this.isSheetOpen = false;
+      },
+      error: () => this.showToast('❌ Error saving data to server')
+    });
+  }
+
+  // --- Modal & Update ---
+  openEntryForm(row: any, existingEntry?: any) {
+    if (existingEntry) {
+      this.activeItem = { ...existingEntry };
+      this.modalProgram = existingEntry.programName;
+      this.isUpdateMode = true;
+    } else if (row) {
+      if (!row.itemId && !row.tempItemName) {
+        this.showToast('ℹ️ Please select an item first');
+        return;
+      }
+
+      this.activeItem = {
+        ...row,
+        itemName: row.itemName || row.tempItemName,
+        quantity: row.pendingQty || 1,
+        price: row.pendingPrice || 0
+      };
+      this.modalProgram = row.pendingProgram || '';
+      this.isUpdateMode = false;
+    }
+    this.showModal = true;
+  }
+
+  confirmModalSave() {
+    if (!this.activeItem) return;
+
+    if (this.isUpdateMode) {
+      this.processEntryAndUpdate();
+    } else {
+      const row = this.workingRows.find(r =>
+        r.itemId === this.activeItem.itemId ||
+        r.tempItemName === this.activeItem.itemName
+      );
+      if (row) {
+        row.pendingQty = Number(this.activeItem.quantity) || 1;
+        row.pendingPrice = this.activeItem.price;
+        row.pendingProgram = this.modalProgram;
+        this.showToast('✅ Item updated in grid');
+      }
+      this.showModal = false;
+    }
+  }
+
+  processEntryAndUpdate(): void {
+    const payload: ProvisionEntry = {
+      itemName: this.activeItem.itemName,
+      quantity: (Number(this.activeItem.quantity) || 1).toString(),
+      price: this.activeItem.price,
+      entryDate: this.modalDate,
+      programName: this.entryMode === 'PURCHASE' ? 'General Store' : this.modalProgram,
+      type: this.activeItem.category || 'PROVISION',
+      mode: this.entryMode
+    };
+
+    if (this.isUpdateMode && this.activeItem.id) {
+      this.provisionService.update(this.activeItem.id, payload).subscribe({
+        next: () => this.handleSuccess('✅ Entry updated successfully'),
+        error: () => this.showToast('❌ Update failed')
+      });
+    } else {
+      this.createNewEntry([payload]);
+    }
+  }
+
+  // --- AI Bill Scanning ---
+  onBillScan(event: any) {
+    const file = event.target.files[0];
+    if (!file) return;
+  
+    // Initial setup
+    const reader = new FileReader();
+    reader.onload = () => { this.billPreviewUrl = reader.result as string; };
+    reader.readAsDataURL(file);
+  
+    this.isScanning = true;
+    this.retryCount = 0; // Reset for new scan
+  
+    this.provisionService.scanBill(file).subscribe({
+      next: (scannedItems: ProvisionEntry[]) => {
+        const mappedItems = scannedItems.map(item => {
+          const masterMatch = this.masterInventory.find(
+            m => m.itemName.toLowerCase() === item.itemName.toLowerCase()
+          );
+  
+          return {
+            ...item,
+            isSelected: true,
+            itemName: masterMatch ? masterMatch.itemName : item.itemName,
+            remainingQuantity: masterMatch ? masterMatch.availableStock : 0,
+            quantity: item.quantity || "1", 
+            pendingQty: Number(item.quantity) || 1,
+            price: item.price || (masterMatch ? masterMatch.defaultPrice : 0),
+            pendingPrice: item.price || (masterMatch ? masterMatch.defaultPrice : 0),
+            entryDate: new Date().toISOString().split('T')[0],
+            mode: 'PURCHASE',
+            programName: 'General Store'
+          };
         });
   
-        this.loadMasterItems(); // Refresh quantities from Master table
-        this.refreshSummary();  // Update the spending chart
-      },
-      error: (err: any) => {
-        console.error('Save failed:', err);
-        alert('Error saving transaction: ' + (err.error?.message || err.message));
-      }
-    });
-  }
-
-  // --- Getters & Helpers ---
-  get filteredKitchen() { 
-    return this.kitchenItemsList.filter(i => i.itemName.toLowerCase().includes(this.kitchenSearchTerm.toLowerCase())); 
-  }
-  
-  get filteredVeg() { 
-    return this.vegetableItemsList.filter(i => i.itemName.toLowerCase().includes(this.vegSearchTerm.toLowerCase())); 
-  }
-
-  toggleAllKitchen() { 
-    this.kitchenItemsList.forEach(i => i.enabled = this.allKitchenSelected); 
-    this.calculateActiveTotal(); 
-  }
-
-  toggleAllVeg() { 
-    this.vegetableItemsList.forEach(i => i.enabled = this.allVegSelected); 
-    this.calculateActiveTotal(); 
-  }
-
-
-
-  enableEditMode(item: any) {
-    const encodedName = encodeURIComponent(item.itemName);
-    const url = `http://localhost:8080/api/provisions/latest/${encodedName}`;
-  
-    this.http.get<any>(url).subscribe({
-      next: (lastEntry) => {
-        if (lastEntry) {
-          item.enabled = true;
-          item.isEditing = true;
-          item.id = lastEntry.id; 
-          item.quantity = lastEntry.quantity;
-          item.price = lastEntry.price;
-          
-          this.entryDate = lastEntry.entryDate;
-          this.selectedProgram = lastEntry.programName;
-          
-          this.calculateActiveTotal();
-        } else {
-          alert("Found record, but data is empty.");
+        this.workingRows = [...mappedItems, ...this.workingRows];
+        this.isScanning = false;
+        this.retryCount = 0; // Success, clear retry
+        this.showToast(`✅ ${scannedItems.length} items extracted from bill`);
+        
+        if (mappedItems.length > 0) {
+            setTimeout(() => this.focusBillArea(0, mappedItems[0].itemName), 100);
         }
       },
       error: (err) => {
-        console.error("Fetch error:", err);
-        if (err.status === 403 || err.status === 401) {
-          alert("Session expired or Unauthorized access.");
-        } else {
-          alert(`No previous entry found for "${item.itemName}". Ensure the name matches exactly.`);
-        }
+        console.error('Scanning Error:', err);
+        this.isScanning = false;
+        this.retryCount = 0; // Reset on final error
+        this.showToast('❌ AI failed after multiple attempts. Please check image clarity.');
       }
     });
   }
+
+  focusBillArea(index: number, itemName: string) {
+    this.focusedRowIndex = index;
+    this.activeZoomLabel = itemName || `Item ${index + 1}`;
+    const verticalShift = index * 12;
+    this.zoomStyle = `scale(2.2) translateY(-${verticalShift}%)`;
+  }
+
+  
+
+  // --- Helpers ---
+  showToast(msg: string): void {
+    this.snackBar.open(msg, 'OK', {
+      duration: 3000,
+      verticalPosition: 'bottom',
+      horizontalPosition: 'center',
+      panelClass: ['professional-snackbar']
+    });
+  }
+
+  handleSuccess(msg: string): void {
+    this.showToast(msg);
+    this.showModal = false;
+
+    this.provisionService.getActiveMasterItems().subscribe(data => {
+      this.masterInventory = data.map(item => ({
+        ...item,
+        availableStock: Number(item.currentStock ?? 0)
+      }));
+      this.checkAndSendAlerts(this.masterInventory);
+    });
+
+    this.loadHistory();
+  }
+
+  checkAndSendAlerts(items: any[]): void {
+    items.forEach(item => {
+      const stock = Number(item.currentStock || item.availableStock);
+      const category = (item.category || '').toLowerCase();
+      let shouldNotify = false;
+
+      if (category.includes('vegetable')) {
+        if (stock < this.VEGETABLE_LIMIT) shouldNotify = true;
+      } else {
+        if (stock < this.PROVISION_LIMIT) shouldNotify = true;
+      }
+
+      if (shouldNotify) this.triggerEmail(item, stock);
+    });
+  }
+
+  private triggerEmail(item: any, currentStock: number): void {
+    const payload = {
+      itemName: item.itemName,
+      category: item.category || 'Provisions',
+      currentStock,
+      unit: 'Kg'
+    };
+
+    this.emailService.sendLowStockAlert(payload).subscribe({
+      next: () => this.showToast(`📧 Alert sent: ${item.itemName} is low!`),
+      error: err => console.error('Email failed:', err)
+    });
+  }
+  
+
+
+
+  closeSheet() { this.isSheetOpen = false; }
+  toggleAll(event: any) { 
+    const checked = event.target.checked; 
+    this.workingRows.forEach(r => r.isSelected = checked); 
+  }
+  resetZoom() { this.zoomStyle = 'scale(1) translateY(0)'; this.focusedRowIndex = null; }
+  
+
+  get paginatedEntries() {
+    const startIndex = (this.currentPage - 1) * this.itemsPerPage;
+    return this.recentEntries.slice(startIndex, startIndex + this.itemsPerPage);
+  }
+  
+  // Total pages calculation
+  get totalPages() {
+    return Math.ceil(this.recentEntries.length / this.itemsPerPage);
+  }
+  
+  // Change page method
+  setPage(page: number) {
+    if (page >= 1 && page <= this.totalPages) {
+      this.currentPage = page;
+    }
+  }
+
+
+
+
+
+
+
 }
 
 

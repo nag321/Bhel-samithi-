@@ -3,6 +3,7 @@ import { Component, HostListener } from '@angular/core';
 
 import { AuthService } from '../services/auth.service';
 import { Router, RouterModule } from '@angular/router';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-admin-layout',
@@ -18,8 +19,14 @@ export class AdminLayoutComponent {
   activePageTitle = 'Dashboard';
   currentRoute = 'dashboard';
 
-
-  constructor(private router: Router) {}
+  token: string = '';
+  newPassword: string = '';
+  confirmPassword: string = '';
+  message: string = '';
+  isError: boolean = false;
+  loading: boolean = false;
+  constructor(private router: Router,
+    private authService: AuthService,private http: HttpClient,  ) {}
   // 2. Add the toggle method for the sidebar
   toggleSidebar() {
     this.isSidebarCollapsed = !this.isSidebarCollapsed;
@@ -32,9 +39,29 @@ export class AdminLayoutComponent {
   }
 
   // 4. Add the Reset Password method
-  resetPassword() {
-    console.log('Navigate to reset password or open modal');
-    this.router.navigate(['/reset-password']);
+  onResetPassword(): void {
+    if (this.newPassword !== this.confirmPassword) {
+      this.message = "Passwords do not match!";
+      this.isError = true;
+      return;
+    }
+
+    this.loading = true;
+    this.http.post('http://localhost:8080/api/auth/reset-password', {
+      token: this.token,
+      newPassword: this.newPassword
+    }).subscribe({
+      next: (res: any) => {
+        this.message = "Success! Password updated. Redirecting to login...";
+        this.isError = false;
+        setTimeout(() => this.router.navigate(['/login']), 3000);
+      },
+      error: (err) => {
+        this.message = err.error || "Reset failed. Link may be expired.";
+        this.isError = true;
+        this.loading = false;
+      }
+    });
   }
 
   // 5. Add Logout method

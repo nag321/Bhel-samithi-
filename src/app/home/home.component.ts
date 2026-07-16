@@ -19,7 +19,7 @@ import { UpdatesComponent } from '../updates/updates.component';
 })
 export class HomeComponent  {
   sevaIndex = 0;
-  totalSevaSlides = 3;
+  totalSevaSlides = 4;
 
   narayanaIndex = 0;
   totalNarayanaSlides = 3;

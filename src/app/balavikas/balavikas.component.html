@@ -18,76 +18,121 @@
 <section class="about-section">
   <div class="container">
     <div class="about-grid">
+      
+      <!-- Left Column: Core Bal Vikas Details -->
       <div class="about-text">
-        <h2 class="section-title">About Bal Vikas</h2>
+        
+        <!-- Premium Corporate Section Header with Dynamic Underline Structure -->
+        <div class="gallery-header about-header-align">
+          <span class="modern-badge">Introduction</span>
+          <h2>About Bal Vikas <span class="highlight-text">BHEL</span></h2>
+          <div class="heading-underline-structure">
+            <div class="line-main"></div>
+            <div class="line-dot"></div>
+            <div class="line-dot" style="opacity: 0.6;"></div>
+          </div>
+        </div>
+        
         <p class="description">
-          Throughout the early 1950s and early 60s, Bhagawan repeatedly motivated parents to fulfill the spiritual needs of children, insisting that moulding their character shapes the destiny of the nation.
+          The Sri Sathya Sai Bal Vikas Program has been founded by Bhagawan Sri Sathya Sai Baba to enable a world-wide renewal of individual commitment to an active moral life. As Bhagawan Baba beautifully states: <em>"You must study to become steady. See to it that the Divine Love in your heart is steady. The goal of education should not be to just acquire theoretical knowledge but to practically apply it in your life."</em>
+        </p>
+
+        <p class="description">
+          Bal Vikas means the blossoming of Human Excellence. Human values can neither be imbibed through textbooks nor can they be gifted by anyone. They are inherent within each individual, and this program provides the right environment for these latent human values to blossom and empowers each child to unfold the innate values within oneself to the highest perfection.
         </p>
         
         <div class="feature-card">
           <ul class="benefit-list">
-            <li><i class="fas fa-check-circle"></i> Run a Bala Vihar with Sacred Scriptures</li>
-            <li><i class="fas fa-check-circle"></i> Restore Dharma through clean conscience</li>
-            <li><i class="fas fa-check-circle"></i> Duty, Devotion, and Discipline</li>
+            <li><i class="fa-solid fa-circle-check"></i> Run a Bala Vihar with Sacred Scriptures</li>
+            <li><i class="fa-solid fa-circle-check"></i> Restore Dharma through clean conscience</li>
+            <li><i class="fa-solid fa-circle-check"></i> Duty, Devotion, and Discipline</li>
           </ul>
           <blockquote class="modern-quote">
-            "Education must aim at providing the child not livelihood, but, a life worth living."
+            "The End of Education is character."
           </blockquote>
+        </div>
+
+        <!-- Professional Action Link -->
+        <div class="cta-container">
+          <a href="https://sssbalvikas.in/" target="_blank" rel="noopener" class="btn-know-more">
+            <span>To Know More</span>
+            <i class="fa-solid fa-arrow-right-long"></i>
+          </a>
         </div>
       </div>
 
+      <!-- Right Column: Visual Layout beside content elements -->
       <div class="about-sidebar">
+        
+        <!-- Sidebar Graphic Frame -->
         <div class="image-wrapper">
-          <img src="assets/images/N1.png" alt="Bhagawan Sri Sathya Sai Baba">
+          <img src="assets/images/balavikas.jpg" alt="Bhagawan Sri Sathya Sai Baba">
           <div class="caption">Bhagawan Sri Sathya Sai Baba</div>
         </div>
+
+        <!-- Sidebar Contextual Info Card -->
+        <div class="info-rich-card">
+          <h3>The Global Mission</h3>
+          <p>
+            Since the focus is on bringing an intrinsic transformation within each child, the Bal Vikas classes are conducted as a part of the Global Mission of the Sri Sathya Sai Seva Organisations to direct the children of today – the torch bearers of tomorrow's society, into the path of self-enquiry and self-discovery.
+          </p>
+        </div>
+
       </div>
+      
     </div>
   </div>
 </section>
 
 <section class="gallery-section">
   <div class="container">
+    
+    <!-- Modern Section Header -->
     <div class="gallery-header">
       <span class="modern-badge">Visual Gallery</span>
       <h2>Glimpses of Samithi Activities</h2>
       <p>Capturing moments of devotion, service, and spiritual growth.</p>
     </div>
     
-    <div class="slider-box">
-      <div class="slider-track" [style.transform]="'translateX(' + (galleryIndex * -100) + '%)'">
-        <div class="slider-item" *ngFor="let img of [1,2,3,4,5]">
-          <img [src]="'assets/images/N' + img + '.png'" alt="Activity">
+    <!-- Professional Image Grid Box (No Carousels) -->
+    <div class="gallery-dashboard-grid">
+      <div class="gallery-card-item" *ngFor="let img of galleryImages; let i = index">
+        <div class="gallery-image-wrapper">
+          <img [src]="img" alt="Bal Vikas Samithi Activity">
+          <div class="gallery-overlay-effect">
+            <span class="view-tag">Activity #{{ i + 1 }}</span>
+          </div>
         </div>
       </div>
-      
-      <div class="nav-controls">
-        <button class="nav-btn prev" (click)="moveGallery(-1)"><i class="fas fa-chevron-left"></i></button>
-        <button class="nav-btn next" (click)="moveGallery(1)"><i class="fas fa-chevron-right"></i></button>
-      </div>
-
-      <div class="slide-counter">
-        {{ galleryIndex + 1 }} / 5
-      </div>
     </div>
+
   </div>
 </section>
 
 <section class="centers-section">
   <div class="container">
+    
+    <!-- Premium Corporate Section Header with Dynamic Underline Structure -->
     <div class="gallery-header">
       <span class="modern-badge">May 2023 Schedule</span>
       <h2>Bal Vikas Centre Locations</h2>
+      <div class="heading-underline-structure">
+        <div class="line-main"></div>
+        <div class="line-dot"></div>
+        <div class="line-dot" style="opacity: 0.6;"></div>
+      </div>
       <p>Sri Sathya Sai Seva Samithi, BHEL Township, Sangareddy District</p>
     </div>
 
+    <!-- Map Embedded Plate Container -->
     <div class="map-container-card">
        <iframe 
           src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d60897.10000000000!2d78.29!3d17.50!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1sBHEL%20Township%20Sathya%20Sai!5e0!3m2!1sen!2sin!4v1710000000000" 
-          width="100%" height="400" style="border:0; border-radius: 15px;" allowfullscreen="" loading="lazy">
+          width="100%" height="420" style="border:0; border-radius: 16px;" allowfullscreen="" loading="lazy">
        </iframe>
     </div>
 
+    <!-- Centers Dashboard Card Matrix Grid -->
     <div class="centers-grid">
       <div class="center-card" *ngFor="let center of centersList">
         <div class="card-header-top">
@@ -96,33 +141,43 @@
         </div>
         <div class="card-content">
           <h3>{{center.centreName}}</h3>
-          <p><i class="fas fa-chalkboard-teacher"></i> <strong>Guru:</strong> {{center.guru}}</p>
-          <p><i class="fas fa-calendar-alt"></i> <strong>Timing:</strong> {{center.timings}}</p>
+          <p><i class="fas fa-placeholder fa-chalkboard-teacher"></i> <strong>Guru:</strong> {{center.guru}}</p>
+          <p><i class="fas fa-placeholder fa-calendar-alt"></i> <strong>Timing:</strong> {{center.timings}}</p>
         </div>
         <div class="card-footer-action">
-          <a [href]="'tel:' + center.mobile" class="call-link"><i class="fas fa-phone"></i> Call Guru</a>
-          <button (click)="locateOnMap(center)" class="icon-btn"><i class="fas fa-map-marker-alt"></i></button>
+          <button (click)="locateOnMap(center)" class="icon-btn" aria-label="Locate on map">
+            <i class="fas fa-map-marker-alt"></i>
+          </button>
         </div>
       </div>
     </div>
 
-    <div class="gallery-header" style="margin-top: 60px;">
+    <!-- Secondary School Tracks Header Block -->
+    <div class="gallery-header" style="margin-top: 80px;">
       <span class="modern-badge">Vidya Jyothi Schools</span>
       <h2>Bal Vikas at Schools</h2>
+      <div class="heading-underline-structure">
+        <div class="line-main"></div>
+        <div class="line-dot"></div>
+        <div class="line-dot" style="opacity: 0.6;"></div>
+      </div>
     </div>
 
+    <!-- Corporate Schools Row Matrix List -->
     <div class="schools-grid">
       <div class="school-row" *ngFor="let s of schoolsList">
         <div class="school-info">
           <strong>{{s.location}} - {{s.school}}</strong>
-          <span><i class="fas fa-user"></i> {{s.guru}} | <i class="fas fa-clock"></i> {{s.timings}}</span>
+          <span><i class="fas fa-user"></i> {{s.guru}} <span class="divider-dot">•</span> <i class="fas fa-clock"></i> {{s.timings}}</span>
         </div>
         <button (click)="locateOnMap(s)" class="map-link">View Map</button>
       </div>
     </div>
 
+    <!-- Integrated Corporate Footer Quick Actions Bar -->
     <div class="contact-footer-info">
       <p>For more details, contact: <strong>9030026700 / 9000002549</strong></p>
     </div>
   </div>
 </section>
+<app-footer></app-footer>

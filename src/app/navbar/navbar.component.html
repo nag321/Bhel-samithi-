@@ -10,26 +10,27 @@
         <li>
           <a routerLink="/home" [skipLocationChange]="true" routerLinkActive="active" (click)="closeMenu()">Home</a>
         </li>
-        <li>
-          <a routerLink="/balvikas" [skipLocationChange]="true" routerLinkActive="active" (click)="closeMenu()">Balavikas</a>
-        </li>
-        <li>
+         <li>
           <a routerLink="/aboutus" [skipLocationChange]="true" routerLinkActive="active" (click)="closeMenu()">About Us</a>
         </li>
         <li>
+          <a routerLink="/balvikas" [skipLocationChange]="true" routerLinkActive="active" (click)="closeMenu()">Balavikas</a>
+        </li>
+       
+        <li>
           <a routerLink="/contactus" [skipLocationChange]="true" routerLinkActive="active" (click)="closeMenu()">Contact Us</a>
         </li>
-        <li>
+        <!-- <li>
           <a routerLink="/login" [skipLocationChange]="true" routerLinkActive="active" (click)="closeMenu()">Login</a>
-        </li>
+        </li> -->
       </ul>
 
-      <button class="nav-bell-btn" (click)="toggleUpdates()">
+      <!-- <button class="nav-bell-btn" (click)="toggleUpdates()">
         <i class="fas fa-bell"></i>
         <span class="nav-badge" *ngIf="updates.length > 0 && showBadge">
           {{ updates.length }}
         </span>
-      </button>
+      </button> -->
 
       <button class="menu-toggle" (click)="isMenuOpen = !isMenuOpen">
         <i class="fas" [ngClass]="isMenuOpen ? 'fa-times' : 'fa-bars'"></i>

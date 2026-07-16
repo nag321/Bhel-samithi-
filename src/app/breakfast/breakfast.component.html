@@ -1,204 +1,254 @@
 <div class="management-container">
+  
   <header class="dashboard-header">
     <div class="brand">
-      <h2 class="title"><i class="fas fa-layer-group"></i> Breakfast Portal</h2>
-      <p class="subtitle">BHEL Samithi Inventory Management</p>
+      <h2 class="title"><i class="fas fa-utensils"></i> Breakfast Management</h2>
+      <p class="subtitle">BHEL Samithi Tracker</p>
     </div>
-    <div class="export-group">
-      <button class="btn-export pdf" (click)="exportToPDF()"><i class="fas fa-file-pdf"></i> Download PDF</button>
-      <button class="btn-export excel" (click)="exportToExcel()"><i class="fas fa-file-excel"></i> Export Excel</button>
+
+    <div class="voice-search-container">
+      <button type="button" class="google-mic-btn" [class.active]="isListening" (click)="toggleVoice()">
+        <i class="fas" [ngClass]="isListening ? 'fa-microphone-alt' : 'fa-microphone'"></i>
+        <div class="pulse-ring" *ngIf="isListening"></div>
+      </button>
+      <div class="voice-text-hint" *ngIf="isListening">Listening... Try "Menu is Poha"</div>
     </div>
   </header>
 
-  <div class="stats-container">
-    <div class="stat-card luxury-blue">
-      <div class="card-icon">
-        <span class="material-icons">account_balance_wallet</span>
-      </div>
-      <div class="card-content">
-        <small>Monthly Expenditure</small>
-        <div class="value-row">
-          <h3>₹{{ monthlyReport?.totalSpend || 0 | number:'1.0-0' }}</h3>
-          <span class="trend up">
-            <span class="material-icons">analytics</span>
-            {{ monthlyReport?.entryCount || 0 }} Logs
-          </span>
-        </div>
-        <div class="card-footer">
-          <span>Targeting: {{ currentMonthName }} {{ currentYear }}</span>
-          <button class="pdf-btn" (click)="downloadMonthlyPDF()" [disabled]="!monthlyReport">
-            <span class="material-icons">download</span>
-            PDF
-          </button>
-        </div>
-      </div>
+  <div class="ai-suggestion-bar" *ngIf="suggestedMenu">
+    <div class="suggestion-tag">
+      <i class="fas fa-magic"></i> 
+      <span>Suggested for Today: <strong>{{ suggestedMenu }}</strong></span>
     </div>
+    <button type="button" class="chip-btn" (click)="quickFill(suggestedMenu)">Apply Template</button>
   </div>
 
+  <div class="top-dashboard-grid">
+    <section class="admin-card stats-card">
+      <div class="card-header-flex">
+        <div class="card-title"><i class="fas fa-chart-line"></i> Expenditure Summary</div>
+        <div class="export-actions">
+          <button (click)="exportToPDF()" class="mini-icon-btn pdf"><i class="fas fa-file-pdf"></i></button>
+          <button (click)="exportToExcel()" class="mini-icon-btn excel"><i class="fas fa-file-excel"></i></button>
+        </div>
+      </div>
+      <div class="stats-row">
+        <div class="stat-box">
+          <span class="stat-label">Total Expenditure</span>
+          <h3 class="stat-value primary-color">₹{{ totalExpenditure | number:'1.2-2' }}</h3>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Monthly Average</span>
+          <h3 class="stat-value success-color">₹{{ monthlyExpenditure | number:'1.2-2' }}</h3>
+        </div>
+      </div>
+    </section>
 
-
-
-
-
-
-
-
-
-  <div class="stats-row" *ngIf="filteredTotalCost > 0">
-    <div class="stat-card">
-      <small>Total Students Served</small>
-      <span>{{ totalStudentsCount }}</span>
-    </div>
-    <div class="stat-card highlight">
-      <small>Avg. Cost Per Student</small>
-      <span>₹{{ avgCostPerStudent | number:'1.2-2' }}</span>
-    </div>
-    <div class="stat-card cost">
-      <small>Total Expenditure</small>
-      <span>₹{{ filteredTotalCost | number:'1.2-2' }}</span>
-    </div>
+    <section class="admin-card menu-card">
+      <div class="card-title"><i class="fas fa-calendar-day"></i> Weekly Menu</div>
+      <div class="menu-grid">
+        <div *ngFor="let m of weeklyMenu" class="menu-tile">
+          <span class="tile-day">{{ m.day }}</span>
+          <span class="tile-item">{{ m.tiffin }}</span>
+        </div>
+      </div>
+    </section>
   </div>
-
-  <div class="admin-card entry-card">
-    <div class="card-title"><i class="fas fa-plus-circle"></i> New Daily Entry</div>
-    <form (ngSubmit)="submitIngredients()" class="modern-form">
-      <div class="form-grid">
-        <div class="input-box">
-          <label>Menu Item</label>
-          <select [(ngModel)]="newEntry.itemName" name="itemName">
-            <option value="" disabled>Select Breakfast</option>
-            <option *ngFor="let b of breakfastNamesFromDB" [value]="b.itemName">{{ b.itemName }}</option>
-          </select>
-        </div>
-        <div class="input-box">
-          <label>Date</label>
-          <input type="date" [(ngModel)]="newEntry.entryDate" name="date">
-        </div>
-        <div class="input-box">
-          <label>Program Name</label>
-          <select [(ngModel)]="newEntry.programId" name="prog">
-            <option value="" disabled>Select Program</option>
-            <option *ngFor="let p of programList" [value]="p.programName">{{ p.programName }}</option>
-          </select>
-        </div>
-        <div class="input-box">
-          <label>Student Count</label>
-          <input type="number" [(ngModel)]="newEntry.totalStudents" name="students" placeholder="0">
-        </div>
+  <main class="main-workspace-grid">
+    <aside class="admin-card entry-card">
+      <div class="card-title">
+        <i class="fas fa-magic"></i> AI-Powered Entry
       </div>
-      <div class="button-row">
-        <button type="button" class="btn-outline" (click)="openPopup()">
-          <i class="fas fa-mortar-pestle"></i> Ingredients
-        </button>
-        <button type="submit" class="btn-save">Confirm & Save <i class="fas fa-check-double"></i></button>
+  
+      <div class="terminal-bar">
+        <i class="fas fa-terminal"></i>
+        <input type="text" placeholder="Quick command (e.g. poha 100)..." (keyup.enter)="parseQuickCommand($event)">
       </div>
-    </form>
-  </div>
-
-  <div class="admin-card table-card">
-    <div class="table-controls">
-      <div class="search-bar">
-        <i class="fas fa-search"></i>
-        <input type="text" [(ngModel)]="searchText" placeholder="Filter by program or item...">
-      </div>
-      <div class="range-picker">
-        <input type="date" [(ngModel)]="reportStartDate">
-        <span>to</span>
-        <input type="date" [(ngModel)]="reportEndDate">
-        <button (click)="generateReport()" class="btn-go">Generate</button>
-      </div>
-    </div>
-
-    <div class="table-wrapper">
-      <table class="modern-table" id="reportTable">
-        <thead>
-          <tr>
-            <th>Date</th>
-            <th>Menu Item</th>
-            <th>Program Center</th>
-            <th>Students</th>
-            <th>Total Cost</th>
-            <th class="text-success">Cost/Student</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let entry of paginatedList">
-            <td class="date-col">{{ entry.entryDate | date:'dd-MM-yyyy' }}</td>
-            <td class="bold-text">{{ entry.itemName || 'N/A' }}</td>
-            <td><span class="chip">{{ entry.programId || 'General' }}</span></td>
-            <td>{{ entry.totalStudents }}</td>
-            <td class="cost-text">₹{{ entry.totalPrice | number:'1.2-2' }}</td>
-            <td class="avg-text">
-              <strong>₹{{ (entry.totalPrice / (entry.totalStudents || 1)) | number:'1.2-2' }}</strong>
-            </td>
-          </tr>
-        </tbody>
-        <tfoot *ngIf="filteredTotalCost > 0">
-          <tr class="grand-total-row">
-            <td colspan="4"></td>
-            <td class="total-label">Grand Total</td>
-            <td class="total-value">₹{{ filteredTotalCost | number:'1.2-2' }}</td>
-          </tr>
-        </tfoot>
-      </table>
-    </div>
-  </div>
-</div>
-
-<div class="modal-overlay" *ngIf="showIngredientPopup">
-  <div class="modal-card">
-    <div class="modal-header">
-      <h3><i class="fas fa-list-check"></i> Select Ingredients</h3>
-      <button class="modal-close-x" (click)="closePopup()">&times;</button>
-    </div>
-
-    <div class="popup-search-container">
-      <div class="search-wrapper">
-        <i class="fas fa-search search-icon"></i>
-        <input 
-          type="text" 
-          [(ngModel)]="popupSearchText" 
-          placeholder="Search ingredients (e.g. Rava, Onion...)"
-          class="popup-search-input"
-        >
-        <button *ngIf="popupSearchText" (click)="popupSearchText = ''" class="clear-search">
-          &times;
-        </button>
-      </div>
-    </div>
-
-    <div class="modal-body">
-      <div class="category-section" *ngIf="getFilteredIngredients(vegetables).length > 0">
-        <div class="category-header">
-          <span class="category-title">Vegetables</span>
-        </div>
-        <div class="ingredient-grid">
-          <div class="ingredient-card" *ngFor="let item of getFilteredIngredients(vegetables)">
-            <input type="checkbox" [(ngModel)]="item.selected" (change)="calculateRunningTotal()">
-            <div class="item-details">
-              <span class="item-name">{{ item.name }}</span>
-              <div class="input-row">
-                <input type="number" [(ngModel)]="item.quantity" (input)="calculateRunningTotal()" [disabled]="!item.selected">
-                <span class="unit-tag">kg (₹{{ item.unitPrice }}/kg)</span>
+  
+      <form (ngSubmit)="submitIngredients()" #entryForm="ngForm" class="modern-form">
+        <div class="form-grid-layout">
+          
+          <div class="input-group">
+            <label><i class="fas fa-layer-group"></i> Program</label>
+            <select [(ngModel)]="selectedProgram" name="program" required>
+              <option value="" disabled>Select Program</option>
+              <option *ngFor="let p of programs" [value]="p.programName">{{ p.programName }}</option>
+            </select>
+          </div>
+      
+          <div class="input-group">
+            <label><i class="fas fa-school"></i> Center</label>
+            <select [(ngModel)]="selectedSchool" name="school" required>
+              <option value="" disabled>Select School</option>
+              <option *ngFor="let s of schools" [value]="s.schoolName">{{ s.schoolName }}</option>
+            </select>
+          </div>
+      
+          <div class="input-group">
+            <label><i class="fas fa-utensils"></i> Menu Item</label>
+            <select [(ngModel)]="newEntry.itemName" name="itemName" required (change)="applyTemplate()">
+              <option *ngFor="let b of breakfastNamesFromDB" [value]="b.itemName">{{ b.itemName }}</option>
+            </select>
+          </div>
+      
+          <div class="input-group">
+            <label><i class="fas fa-users"></i> Students</label>
+            <input type="number" [(ngModel)]="newEntry.totalStudents" name="students" placeholder="0" (input)="calculateGrandTotal()">
+          </div>
+      
+          <div class="input-group">
+            <label><i class="fas fa-calendar-alt"></i> Date</label>
+            <input type="date" [(ngModel)]="newEntry.entryDate" name="entryDate">
+          </div>
+      
+          <div class="input-group">
+            <label><i class="fas fa-robot"></i> Smart Scan</label>
+            <div class="photo-upload-zone ai-scan-box" (click)="fileInput.click()">
+              <div class="ai-loader" *ngIf="showSnackbar && snackbarMessage.includes('reading')">
+                <div class="spinner"></div>
               </div>
+              <ng-container *ngIf="!imagePreview">
+                <i class="fas fa-camera-retro"></i>
+                <span>Scan Bill/Photo</span>
+              </ng-container>
+              <img *ngIf="imagePreview" [src]="imagePreview" class="preview-img">
+              <input type="file" #fileInput (change)="onPhotoUpload($event)" hidden accept="image/*">
             </div>
           </div>
+      
+          <div class="input-group">
+            <label><i class="fas fa-hand-holding-usd"></i> Labour Cost</label>
+            <input type="number" [(ngModel)]="newEntry.labourCost" name="labourCost" placeholder="₹ 0.00" (input)="calculateGrandTotal()">
+          </div>
+      
+          <div class="input-group">
+            <label><i class="fas fa-fire"></i> Gas Cost</label>
+            <input type="number" [(ngModel)]="newEntry.gasCost" name="gasCost" placeholder="₹ 0.00" (input)="calculateGrandTotal()">
+          </div>
+      
+          <div class="input-group info-box">
+            <label><i class="fas fa-info-circle"></i> Summary</label>
+            <p class="helper-text">Costs update the grand total automatically.</p>
+          </div>
+      
+        </div>
+      
+        <div class="form-action-footer">
+          <button type="button" class="btn-config" (click)="openPopup()">
+            <i class="fas fa-mortar-pestle"></i> Ingredients
+          </button>
+          
+          <div class="total-badge">
+            <small>Estimated Total</small>
+            <strong>₹{{ newEntry.totalPrice | number:'1.2-2' }}</strong>
+          </div>
+          
+          <button type="submit" class="btn-save" [disabled]="!entryForm.valid">
+            <i class="fas fa-cloud-upload-alt"></i> Save
+          </button>
+        </div>
+      </form>
+    </aside>
+  
+    <section class="admin-card table-card">
+      <div class="table-header">
+        <div class="card-title"><i class="fas fa-list-ul"></i> Recent Records</div>
+        <div class="search-wrapper">
+          <i class="fas fa-search"></i>
+          <input type="text" placeholder="Search center or program...">
         </div>
       </div>
+  
+      <div class="table-container">
+        <table class="modern-table">
+          <thead>
+            <tr>
+              <th>Timeline</th>
+              <th>Program & Location</th>
+              <th>Breakfast Item</th>
+              <th class="text-right">Investment</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let entry of breakfastList | paginate: { itemsPerPage: pageSize, currentPage: p }">
+              <td>
+                <div class="date-chip">
+                  <span class="day">{{ entry.entryDate | date:'dd' }}</span>
+                  <span class="month">{{ entry.entryDate | date:'MMM' }}</span>
+                </div>
+              </td>
+              <td>
+                <div class="program-name"><i class="fas fa-tag"></i> {{ entry.programName }}</div>
+                <div class="school-subtext"><i class="fas fa-map-pin"></i> {{ entry.schoolName }}</div>
+              </td>
+              <td>
+                <span class="item-pill">{{ entry.itemName }}</span>
+                <div class="student-count">{{ entry.totalStudents }} Students</div>
+              </td>
+              <td class="text-right">
+                <span class="price-text">₹{{ entry.totalPrice | number:'1.2-2' }}</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pagination-area">
+        <pagination-controls (pageChange)="p = $event"></pagination-controls>
+      </div>
+    </section>
+  </main>
+ 
+</div>
 
-      <div class="category-section" *ngIf="getFilteredIngredients(provisions).length > 0">
-        <div class="category-header">
-          <span class="category-title">Provisions</span>
+
+  
+  
+
+<div class="modal-overlay" *ngIf="showIngredientPopup" (click)="closePopup()">
+  <div class="modal-card" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <div class="header-main">
+       
+         
+        <div class="suggestion-group">
+          <small>Quantity (KG/Units)</small>
+          <div class="chip-container">
+            <button type="button" class="sugg-chip" (click)="newEntry.totalStudents = 0.25; calculateGrandTotal()">
+              <span class="chip-label">Pav KG</span>
+              <span class="chip-value">0.25</span>
+            </button>
+            <button type="button" class="sugg-chip" (click)="newEntry.totalStudents = 0.50; calculateGrandTotal()">
+              <span class="chip-label">Half KG</span>
+              <span class="chip-value">0.50</span>
+            </button>
+            <button type="button" class="sugg-chip" (click)="newEntry.totalStudents = 0.75; calculateGrandTotal()">
+              <span class="chip-label">3/4 KG</span>
+              <span class="chip-value">0.75</span>
+            </button>
+            <button type="button" class="sugg-chip" (click)="newEntry.totalStudents = 1.00; calculateGrandTotal()">
+              <span class="chip-label">Full KG</span>
+              <span class="chip-value">1.00</span>
+            </button>
+          </div>
         </div>
+        <i class="fas fa-mortar-pestle"></i>
+        <h3>Configure Ingredients <small>{{ newEntry.itemName }}</small></h3>
+      </div>
+      <button class="close-btn" (click)="closePopup()">&times;</button>
+    </div>
+
+    <div class="modal-body custom-scrollbar">
+      <div class="ingredient-section">
+        <h4 class="section-label"><i class="fas fa-leaf"></i> Essentials</h4>
         <div class="ingredient-grid">
-          <div class="ingredient-card" *ngFor="let item of getFilteredIngredients(provisions)">
-            <input type="checkbox" [(ngModel)]="item.selected" (change)="calculateRunningTotal()">
-            <div class="item-details">
-              <span class="item-name">{{ item.name }}</span>
-              <div class="input-row">
-                <input type="number" [(ngModel)]="item.quantity" (input)="calculateRunningTotal()" [disabled]="!item.selected">
-                <span class="unit-tag">unit (₹{{ item.unitPrice }})</span>
-              </div>
+          <div *ngFor="let item of vegetables" class="ingredient-tile" [class.active]="item.selected">
+            <div class="tile-top">
+              <span>{{ item.name }}</span>
+              <input type="checkbox" step="0.01" [(ngModel)]="item.selected" (change)="calculateGrandTotal()">
+            </div>
+            <div class="tile-inputs" *ngIf="item.selected">
+              <input type="number" step="0.01" [(ngModel)]="item.quantity" (input)="calculateGrandTotal()">
+              <span class="unit">kg</span>
             </div>
           </div>
         </div>
@@ -206,13 +256,18 @@
     </div>
 
     <div class="modal-footer">
-      <div class="summary-details">
-        <div class="grand-total">
-          <span class="label">Running Total:</span>
-          <span class="total-val">₹{{ (vegSubTotal + provSubTotal) | number:'1.2-2' }}</span>
-        </div>
+      <div class="footer-totals">
+        <span>Ingredients: ₹{{ newEntry.ingredientsTotal | number:'1.2-2' }}</span>
+        <strong>Total: ₹{{ newEntry.totalPrice | number:'1.2-2' }}</strong>
       </div>
-      <button class="btn-save-modal" (click)="closePopup()">Save & Close</button>
+      <button class="btn-apply" (click)="closePopup()">Apply Changes</button>
     </div>
+  </div>
+</div>
+
+<div class="snackbar" [class.show]="showSnackbar">
+  <div class="snackbar-content">
+    <i class="fas fa-info-circle"></i>
+    <span>{{ snackbarMessage }}</span>
   </div>
 </div>

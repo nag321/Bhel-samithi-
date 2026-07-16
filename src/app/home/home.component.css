@@ -329,3 +329,240 @@ img {
     padding: 6px 12px;
   }
 }
+
+
+
+
+/* newcss */
+
+/* ==========================================================================
+   DIVINE PROGRAMS MODERNISED DASHBOARD COMPONENT
+   ========================================================================== */
+.programs-section {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: #f8fafc;
+  padding: 80px 0;
+}
+
+.programs-section .container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* --- Redesigned Section Header --- */
+.section-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.modern-badge {
+  display: inline-block;
+  padding: 6px 16px;
+  background: #fef3c7;
+  color: #d97706;
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  border-radius: 50px;
+  margin-bottom: 12px;
+}
+
+.section-header h2 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #831843; /* Unified Rich Spiritual Maroon */
+  margin: 0;
+}
+
+/* Beautiful Elegant Underline Structure */
+.heading-underline-structure {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 14px 0 16px 0;
+}
+
+.heading-underline-structure .line-main {
+  width: 50px;
+  height: 3px;
+  background: linear-gradient(90deg, #831843, #d97706);
+  border-radius: 10px;
+}
+
+.heading-underline-structure .line-dot {
+  width: 6px;
+  height: 6px;
+  background-color: #d97706;
+  border-radius: 50%;
+}
+
+.text-muted {
+  color: #64748b;
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+/* --- Program Grid --- */
+.program-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+  align-items: stretch;
+}
+
+/* --- Re-aligned Centered Cards --- */
+.program-card {
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 35px 25px;
+  box-shadow: 0 10px 30px rgba(131, 24, 67, 0.02);
+  border: 1px solid rgba(131, 24, 67, 0.03);
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  display: flex;
+  flex-direction: column;
+}
+
+.program-card.shadow-accent {
+  border: 1px solid rgba(217, 119, 6, 0.15);
+  box-shadow: 0 10px 35px rgba(217, 119, 6, 0.04);
+}
+
+.program-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(131, 24, 67, 0.07);
+}
+
+/* --- Top Center Icon & Headings with Background Animation --- */
+.card-header-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 30px;
+  position: relative;
+}
+
+.card-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin-bottom: 16px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+  transition: transform 0.3s ease;
+}
+
+.pink-bg {
+  background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);
+  color: #be185d;
+}
+
+.blue-bg {
+  background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%);
+  color: #0d9488;
+}
+
+.program-card:hover .card-icon {
+  transform: scale(1.1) rotate(4deg);
+}
+
+/* Centered heading with ambient background color pulse */
+.card-header-block h3 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0;
+  padding: 6px 16px;
+  border-radius: 30px;
+  position: relative;
+  z-index: 1;
+  transition: all 0.4s ease;
+}
+
+/* Clean micro-glow text backdrop on hover */
+.program-card:hover .card-header-block h3 {
+  color: #831843;
+  background-color: #fff5f7;
+}
+
+/* --- Clean Modern Schedule Lists --- */
+.program-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  flex-grow: 1;
+}
+
+.program-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px dashed #f1f5f9;
+}
+
+.program-list li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.icon-container {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+  background-color: #f1f5f9;
+  color: #64748b;
+}
+
+/* Subtle styling variables for specific row identities */
+.icon-container.morning { background: #fff7ed; color: #ea580c; }
+.icon-container.evening { background: #fff1f2; color: #e11d48; }
+.icon-container.thursday { background: #f0fdf4; color: #16a34a; }
+.icon-container.sunday { background: #e0f2fe; color: #0284c7; }
+.icon-container.orange { background: #fff7ed; }
+
+.emoji-icon {
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.program-details {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.program-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #d97706;
+}
+
+.program-name {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #334155;
+  line-height: 1.4;
+}
+
+/* Responsive Customisations */
+@media (max-width: 768px) {
+  .section-header h2 { font-size: 2rem; }
+  .program-grid { grid-template-columns: 1fr; }
+}

@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
+import { AuthService } from '../services/auth.service';
 
 @Component({
   selector: 'app-reset-password',
@@ -22,19 +23,22 @@ export class ResetPasswordComponent {
   constructor(
     private route: ActivatedRoute, 
     private http: HttpClient, 
-    private router: Router
+    private router: Router,
+    private authService: AuthService // Ensure this is injected
   ) {}
 
   ngOnInit(): void {
-    // Grabs the ?token=... from the URL
     this.token = this.route.snapshot.queryParamMap.get('token') || '';
     
     if (!this.token) {
       this.message = "Invalid reset link. Please request a new one.";
       this.isError = true;
+    } else {
+      // Logic to validate token with backend goes here
     }
-  }
+  } // <--- MAKE SURE THIS BRACE CLOSES ngOnInit
 
+  // THIS FUNCTION MUST BE OUTSIDE ngOnInit
   onResetPassword(): void {
     if (this.newPassword !== this.confirmPassword) {
       this.message = "Passwords do not match!";

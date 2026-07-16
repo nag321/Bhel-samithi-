@@ -4,58 +4,184 @@
 
     <app-sliders></app-sliders>
     <app-updates></app-updates>
-    <section class="programs-section">
-        <div class="container">
-          <div class="section-header text-center">
-            <h2 class="text-blue">Divine Programs</h2>
-            <p class="text-muted">Join us in our journey of devotion and service</p>
+  
+
+<section class="programs-section">
+  <div class="container">
+    
+    <!-- Premium Section Header with Dynamic Underline -->
+    <div class="section-header text-center">
+      <span class="modern-badge">Spiritual Activities</span>
+      <h2>Divine Programs</h2>
+      <div class="heading-underline-structure">
+        <div class="line-main"></div>
+        <div class="line-dot"></div>
+        <div class="line-dot" style="opacity: 0.6;"></div>
+      </div>
+      <p class="text-muted">Join us in our journey of devotion and service</p>
+    </div>
+
+    <div class="program-grid">
+      
+      <!-- 1. WEEKLY SCHEDULE CARD -->
+      <div class="program-card">
+        <div class="card-header-block">
+          <div class="card-icon pink-bg">
+            <i class="bi bi-calendar3"></i>
           </div>
-      
-          <div class="program-grid">
-            <div class="program-card">
-              <div class="card-icon pink-bg">
-                <i class="fas fa-calendar-week"></i>
-              </div>
-              <h3 class="text-blue">Weekly Schedule</h3>
-              <ul class="program-list">
-                <li><strong>Daily (05:30 - 06:00):</strong> Omkaram, Suprabhatam & Nagaraseva</li>
-                <li><strong>Daily (18:30 - 19:00):</strong> Bhajan & Mangala Harathi</li>
-                <li><strong>Thursday (18:30 - 20:00):</strong> Vedam Chanting (18:30) & Bhajan (19:00)</li>
-                <li><strong>Sunday (18:00 - 19:30):</strong> Vedam (18:00) & Bhajan (18:30)</li>
-              </ul>
-            </div>
-      
-            <div class="program-card shadow-accent">
-              <div class="card-icon blue-bg">
-                <i class="fas fa-moon"></i>
-              </div>
-              <h3 class="text-blue">Monthly Seva</h3>
-              <ul class="program-list">
-                <li><strong>1st Sunday:</strong> Narayana Seva</li>
-                <li><strong>2nd Sunday:</strong> Temple Cleaning (Vigraha Seva)</li>
-                <li><strong>3rd Sunday:</strong> Samarpan Program</li>
-                <li><strong>4th Sunday:</strong> Sri Rudra Parayanam</li>
-              </ul>
-            </div>
-      
-            <div class="program-card">
-              <div class="card-icon pink-bg">
-                <i class="fas fa-star"></i>
-              </div>
-              <h3 class="text-blue">Yearly Celebrations</h3>
-              <ul class="program-list">
-                <li><strong>April 24:</strong> Aradhana Mahotsavam</li>
-                <li><strong>May 6:</strong> Easwaramma Day</li>
-                <li><strong>Oct 20:</strong> Avatar Declaration Day</li>
-                <li><strong>Nov (2nd Sat):</strong> Akhanda Bhajan</li>
-                <li><strong>Nov 18 - 23:</strong> Bhagawan's Birthday Celebrations</li>
-              </ul>
-            </div>
-          </div>
+          <h3>Weekly Schedule</h3>
         </div>
-      </section>
+        
+        <ul class="program-list">
+          <li>
+            <div class="icon-container morning">
+              <i class="bi bi-sunrise-fill"></i>
+            </div>
+            <div class="program-details">
+              <span class="program-label">Daily (5:15 AM - 6:00 AM)</span>
+              <span class="program-name">Omkaram, Suprabhatam & Nagarasankeerthana</span>
+            </div>
+          </li>
+          <li>
+            <div class="icon-container evening">
+              <i class="bi bi-fire"></i>
+            </div>
+            <div class="program-details">
+              <span class="program-label">Daily (6:30 PM - 7:00 PM)</span>
+              <span class="program-name">Bhajan & Mangala Harathi</span>
+            </div>
+          </li>
+          <li>
+            <div class="icon-container thursday">
+              <i class="bi bi-book-half"></i>
+            </div>
+            <div class="program-details">
+              <span class="program-label">Thursday (6:30 PM - 8:00 PM)</span>
+              <span class="program-name">Vedam Chanting (6:30 PM) & Bhajan (7:00 PM)</span>
+            </div>
+          </li>
+          <li>
+            <div class="icon-container sunday">
+              <i class="bi bi-music-note-beamed"></i>
+            </div>
+            <div class="program-details">
+              <span class="program-label">Sunday (6:00 PM - 7:30 PM)</span>
+              <span class="program-name">Vedam (6:00 PM) & Bhajan (6:30 PM)</span>
+            </div>
+          </li>
+        </ul>
+      </div>
 
+      <!-- 2. MONTHLY SEVA CARD (Highlight Card) -->
+      <div class="program-card shadow-accent">
+        <div class="card-header-block">
+          <div class="card-icon blue-bg">
+            <i class="bi bi-heart-pulse-fill"></i>
+          </div>
+          <h3>Monthly Seva</h3>
+        </div>
+        
+        <ul class="program-list">
+          <li>
+            <div class="icon-container orange">
+              <span class="emoji-icon">🍛</span>
+            </div>
+            <div class="program-details">
+              <span class="program-label">1st Sunday</span>
+              <span class="program-name">Narayana Seva</span>
+            </div>
+          </li>
+          <li>
+            <div class="icon-container clean">
+              <i class="bi bi-stars"></i>
+            </div>
+            <div class="program-details">
+              <span class="program-label">2nd Sunday</span>
+              <span class="program-name">Temple Cleaning</span>
+            </div>
+          </li>
+          <li>
+            <div class="icon-container community">
+              <i class="bi bi-people-fill"></i>
+            </div>
+            <div class="program-details">
+              <span class="program-label">3rd Sunday</span>
+              <span class="program-name">Samarpan Program</span>
+            </div>
+          </li>
+          <li>
+            <div class="icon-container chant">
+              <i class="bi bi-bell-fill"></i>
+            </div>
+            <div class="program-details">
+              <span class="program-label">4th Sunday</span>
+              <span class="program-name">Sri Rudra Parayanam</span>
+            </div>
+          </li>
+        </ul>
+      </div>
 
+      <!-- 3. YEARLY CELEBRATIONS CARD -->
+      <div class="program-card">
+        <div class="card-header-block">
+          <div class="card-icon pink-bg">
+            <i class="bi bi-trophy-fill"></i>
+          </div>
+          <h3>Yearly Celebrations</h3>
+        </div>
+        
+        <ul class="program-list">
+          <li>
+            <div class="icon-container aradhana">
+              <i class="bi bi-flower1"></i>
+            </div>
+            <div class="program-details">
+              <span class="program-label">April 24</span>
+              <span class="program-name">Aradhana Mahotsavam</span>
+            </div>
+          </li>
+          <li>
+            <div class="icon-container mother">
+              <i class="bi bi-heart-fill"></i>
+            </div>
+            <div class="program-details">
+              <span class="program-label">May 6</span>
+              <span class="program-name">Easwaramma Day</span>
+            </div>
+          </li>
+          <li>
+            <div class="icon-container avatar">
+              <i class="bi bi-lightning-charge-fill"></i>
+            </div>
+            <div class="program-details">
+              <span class="program-label">Oct 20</span>
+              <span class="program-name">Avatar Declaration Day</span>
+            </div>
+          </li>
+          <li>
+            <div class="icon-container bhajan">
+              <i class="bi bi-hourglass-split"></i>
+            </div>
+            <div class="program-details">
+              <span class="program-label">Nov (2nd Sat)</span>
+              <span class="program-name">Akhanda Bhajan</span>
+            </div>
+          </li>
+          <li>
+            <div class="icon-container birthday">
+              <i class="bi bi-gift-fill"></i>
+            </div>
+            <div class="program-details">
+              <span class="program-label">Nov 18 - 23</span>
+              <span class="program-name">Bhawan's Birthday Celebrations</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
       <!-- grama seva section -->
 
       <section class="grama-seva-section">
@@ -82,9 +208,19 @@
             <div class="col-lg-6">
               <div class="seva-slider-viewport">
                 <div class="seva-track" [style.transform]="'translateX(' + -(sevaIndex * 100) + '%)'">
-                  <div class="seva-slide" *ngFor="let img of [1,2,3]">
-                    <img [src]="'assets/grama-seva-' + img + '.jpg'" alt="Grama Seva Action">
+                  <div class="seva-slide" >
+                     <img src="../assets/images/gramaseva.jpeg" alt="Seva 1">
+                    <!-- <img [src]="'assets/grama-seva-' + img + '.jpg'" alt="Grama Seva Action"> -->
                     <div class="image-caption">Selfless Service in Action</div>
+                  </div>
+                   <div class="seva-slide">
+                    <img src="../assets/images/gramaseva2.jpeg" alt="Seva 2">
+                  </div>
+                   <div class="seva-slide">
+                    <img src="../assets/images/gramaseva3.jpeg" alt="Seva 3">
+                  </div>
+                   <div class="seva-slide">
+                    <img src="../assets/images/gramaseva5.jpeg" alt="Seva 5">
                   </div>
                 </div>
                 <button class="seva-arrow prev" (click)="moveSeva(-1)">&#10094;</button>
@@ -124,10 +260,13 @@
               <div class="seva-slider-viewport">
                 <div class="seva-track" [style.transform]="'translateX(' + (narayanaIndex * -100) + '%)'">
                   <div class="seva-slide">
-                    <img src="assets/narayana-seva-1.jpg" alt="Seva 1">
+                    <img src="../assets/images/narayanaSeva.jpeg" alt="Seva 1">
                   </div>
                   <div class="seva-slide">
-                    <img src="assets/narayana-seva-2.jpg" alt="Seva 2">
+                    <img src="../assets/images/narayanaSeva2.jpeg" alt="Seva 2">
+                  </div>
+                   <div class="seva-slide">
+                    <img src="../assets/images/narayanaseva4.jpeg" alt="Seva 2">
                   </div>
                 </div>
                 <button class="seva-arrow prev" (click)="moveNarayana(-1)">&#10094;</button>

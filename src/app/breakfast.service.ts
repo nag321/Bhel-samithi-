@@ -11,6 +11,8 @@ export interface IngredientItem {
   selected: boolean;
   totalStockPrice: number;  // Mandatory
   totalStockWeight: number; 
+  voiceUpdated?: boolean;
+  
   // Mandatory
   
 }
@@ -20,8 +22,12 @@ export interface BreakfastEntry {
   itemName: string;
   totalPrice: number;
   entryDate: string;
-  programId: string;
+  programId?: string;
+  programName?: string;
   totalStudents: number;
+  schoolName?: string;
+  labourCost?: number;
+  gasCost?: number;
   ingredients: IngredientItem[]; // The backend maps this to List<Ingredient>
 }
 
@@ -85,8 +91,18 @@ export class BreakfastService {
     return this.http.get<any[]>(`${this.baseUrl}/filter`, { params });
 
   }
+  uploadAndScan(formData: FormData): Observable<any> {
+    return this.http.post<any>(`${this.baseUrl}/scan-image`, formData);
+  }
 
-  
+  getMonthlyReport(year: number, month: number): Observable<any> {
+    return this.http.get(`${this.baseUrl}/report/monthly?year=${year}&month=${month}`);
+  }
+
+  // Method to fetch all entries for "Total Expenditure" calculation
+  getAllEntries(): Observable<any[]> {
+    return this.http.get<any[]>(`${this.baseUrl}/all`);
+  }
 
 
 
@@ -121,7 +137,9 @@ export class BreakfastService {
     return this.http.get<any[]>(`${this.programUrl}/active`);
   }
 
-
+  getSchools(): Observable<any[]> {
+    return this.http.get<any[]>('http://localhost:8080/api/schools/active');
+  }
   
 
 }

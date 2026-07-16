@@ -123,6 +123,10 @@ export const routes: Routes = [
             loadComponent: () => import('./stock-history/stock-history.component').then(m => m.StockHistoryComponent) 
           },
           { 
+            path: 'school', 
+            loadComponent: () => import('./school/school.component').then(m => m.SchoolComponent) 
+          },
+          { 
             path: 'stock-audit', 
             loadComponent: () => import('./stock-audit/stock-audit.component').then(m => m.StockAuditComponent) 
           },

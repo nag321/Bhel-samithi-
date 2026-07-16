@@ -4,50 +4,33 @@ import { CommonModule } from '@angular/common';
 import { SlidersComponent } from '../sliders/sliders.component';
 import { NavbarComponent } from '../navbar/navbar.component';
 import { UpdatesComponent } from '../updates/updates.component';
+import { FooterComponent } from '../footer/footer.component';
 
   @Component({
   selector: 'app-balavikas',
   standalone: true,  // Set to true if you are using Angular 17+
-  imports: [CommonModule,SlidersComponent,NavbarComponent,UpdatesComponent],
+  imports: [CommonModule,SlidersComponent,NavbarComponent,UpdatesComponent,FooterComponent],
   templateUrl: './balavikas.component.html',
   styleUrl: './balavikas.component.css',
 })
 export class BalavikasComponent   {
-  // images: string[] = [
-  //   'assets/images/N5.png' 
-  // ];
+  
   currentIndex: number = 0;
 
-  // GALLERY SECTION
-  galleryImages: string[] = [
-    
-    'assets/images/N1.png',
-    'assets/images/N2.png',
-   
+// GALLERY SECTION
+galleryImages: string[] = [
+  'assets/images/N1.png',
+  'assets/images/balavikaschiledren.jpg', // Keep the typo if that's exactly how the file is named in Windows
+  'assets/images/balavikaschildren2.jpg'
   ];
-  galleryIndex: number = 0;
+galleryIndex: number = 0;
 
-  // ngOnInit(): void {
-  //   // Only auto-slide if there's more than one image
-  //   if (this.images.length > 1) {
-  //     setInterval(() => this.nextSlide(), 5000);
-  //   }
-  // }
-
-  // Hero Slider Logic
-  // nextSlide() {
-  //   this.currentIndex = (this.currentIndex + 1) % this.images.length;
-  // }
-
-  // prevSlide() {
-  //   this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
-  // }
-
-  // Gallery Slider Logic
-  moveGallery(direction: number) {
-    const total = this.galleryImages.length;
-    this.galleryIndex = (this.galleryIndex + direction + total) % total;
-  }
+// Gallery Slider Logic
+moveGallery(direction: number) {
+  const total = this.galleryImages.length;
+  // Safely loops backward and forward without out-of-bounds errors
+  this.galleryIndex = (this.galleryIndex + direction + total) % total;
+}
   centersList = [
     { sNo: 1, location: 'Beeramguda', centreName: 'BHEL Metro Enclave', guru: 'Smt. Komala', timings: 'Sunday 9 am', mobile: '9640333xxx' },
     { sNo: 2, location: 'BHEL', centreName: 'Near Ramalayam, Old MIG', guru: 'Smt. Sai Monika', timings: 'Sunday 9 am', mobile: '9032838xxx' },

@@ -1,6 +1,6 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Observable, retry, timer } from 'rxjs';
 
 export interface ProvisionEntry {
   id?: string;
@@ -11,6 +11,8 @@ export interface ProvisionEntry {
   programName: string;
   type: string;
   mode: 'PURCHASE' | 'CONSUMPTION';
+  isUncertain?: boolean;      
+  isSelected?: boolean;
 }
 
 
@@ -129,8 +131,42 @@ getMonthlySummary(month: number, year: number): Observable<any> {
 
 
 
+update(id: string, data: any): Observable<any> {
+  return this.http.put(`${this.PROVISION_API}/${id}`, data);
+}
 
+getLatestByItem(itemName: string): Observable<any> {
+  return this.http.get(`${this.PROVISION_API}/latest/${itemName}`);
+}
 
+getAll(): Observable<any[]> {
+  return this.http.get<any[]>(this.PROVISION_API);
+}
+
+/**
+   * Sends a bill image to the AI scanner backend with automatic retry
+   * @param file The image file captured from the input or camera
+   */
+scanBill(file: File): Observable<ProvisionEntry[]> {
+  const formData = new FormData();
+  formData.append('file', file);
+
+  return this.http.post<ProvisionEntry[]>(
+    `${this.PROVISION_API}/scan-bill`, 
+    formData
+  ).pipe(
+    // --- RETRY LOGIC START ---
+    retry({
+      count: 2, // Total 3 attempts: 1 initial + 2 retries
+      delay: (error, retryCount) => {
+        console.warn(`Retry attempt ${retryCount} for AI Bill Scan...`);
+        // Exponential backoff: waits 1s for 1st retry, 2s for 2nd retry
+        return timer(retryCount * 1000); 
+      }
+    })
+    // --- RETRY LOGIC END ---
+  );
+}
   
   
 }
